@@ -1,0 +1,5 @@
+# Optional local research conversion. No TensorFlow or model-weight download required.
+numpy>=2.0
+tifffile==2026.11.12
+imagecodecs==2026.11.11
+pyshp==3.1.8

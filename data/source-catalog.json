@@ -1,0 +1,62 @@
+[
+  {
+    "id": "kaggle-wildfires",
+    "name": "Kaggle · WildFires",
+    "coverage": "258 countries and regions · historical aggregates",
+    "kind": "Country statistics",
+    "format": "CSV",
+    "url": "https://www.kaggle.com/datasets/imtkaggleteam/wildfires",
+    "status": "Fully imported",
+    "note": "All five CSVs match the uploaded ZIP (CRC and size verified). Imported once: 27,241 rows. Final-year completeness is unknown."
+  },
+  {
+    "id": "wildfirespreadts",
+    "name": "WildfireSpreadTS",
+    "coverage": "United States · 2018–2021 · 607 events",
+    "kind": "Daily fire/weather rasters",
+    "format": "GeoTIFF ZIP · 48.4 GB full archive",
+    "url": "https://zenodo.org/records/8006177",
+    "status": "Sample imported",
+    "note": "One real 23-band GeoTIFF imported via bounded range extraction (3.7 MB transferred). Band descriptions preserved, wind converted from m/s to km/h, direction summarized circularly. Full 48.4 GB archive not downloaded. CC BY 4.0; Gerard, Zhao and Sullivan (2023)."
+  },
+  {
+    "id": "nirops",
+    "name": "NIROPS Fire Perimeter Progression",
+    "coverage": "Western United States · 2020–2024 · 737 incidents",
+    "kind": "Timestamped aerial fire perimeters",
+    "format": "Shapefile ZIP · 1.29 GB",
+    "url": "https://data.mendeley.com/datasets/95rj5d379g/2",
+    "status": "Import available",
+    "note": "Published release: 12,705 snapshots. Full polygons not downloaded. Import GeoJSON or use the local shapefile converter. Irregular time intervals. CC BY 4.0; Magstadt et al."
+  },
+  {
+    "id": "nasa-firms",
+    "name": "NASA FIRMS",
+    "coverage": "Global archive · imported NOAA-20 California neighborhood sample",
+    "kind": "Thermal hotspot detections",
+    "format": "CSV · 24h snapshot",
+    "url": "https://firms.modaps.eosdis.nasa.gov/active_fire/",
+    "status": "Sample imported",
+    "note": "200 real NOAA-20 detections within 36–41° N, 124–119° W at acquisition. Hotspots are not confirmed wildfires or perimeters. Snapshot, not a live fire feed. See actual observation times below. NASA LANCE FIRMS."
+  },
+  {
+    "id": "google-next-day",
+    "name": "Next Day Wildfire Spread · Google Research",
+    "coverage": "United States · 2012–2020",
+    "kind": "Weather + next-day active-fire masks",
+    "format": "TFRecord · training-shard sample",
+    "url": "https://github.com/google-research/google-research/tree/master/simulation_research/next_day_wildfire_spread",
+    "status": "Sample imported",
+    "note": "16 real training examples from the authors’ linked Kaggle repository. CRC32C checks verified. Weather summaries can be supplied to the LLM as examples; no fine-tuning performed. Specific humidity is not relative humidity."
+  },
+  {
+    "id": "uci-cecs",
+    "name": "UC Irvine / CECS Fire Progression",
+    "coverage": "Large multi-day California fires · 2012–2021",
+    "kind": "VIIRS-derived daily fire progression",
+    "format": "Provider viewer / exported GeoJSON",
+    "url": "https://cecs.ess.uci.edu/fire-progression/",
+    "status": "Import available",
+    "note": "CECS host did not respond during acquisition. No CECS observations imported. Import an exported file here. Related UCI FEDS releases have different coverage and are not silently substituted."
+  }
+]

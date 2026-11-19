@@ -1,28 +1,77 @@
-# Wildfire Simulation
+# Ember — Wildfire Wind Simulator
 
-Experimental wildfire movement simulator using WeatherAPI forecasts, Hugging Face LLM predictions, real terrain elevation, and historical wildfire datasets. Starts in Davis, California.
+A barebones wildfire movement research prototype, starting in **Davis, California**. Built with React, Vinext/Vite and a Cloudflare Worker.
 
-## Download and run
+For teammate setup, see [TEAM_SETUP.md](TEAM_SETUP.md). Run locally with `pnpm install` and `pnpm dev`; API credentials must be supplied separately.
 
-The complete source tree is packaged in **[wildfire_sim-source.zip](wildfire_sim-source.zip)**. Download and extract it, then open a terminal inside the extracted `ember-wildfire` folder.
+## Use the app
 
-Requires Node.js 22.13+ and pnpm 11.25:
+1. The local app automatically uses WEATHERAPI_KEY from its ignored `.dev.vars` file when configured. Otherwise, select **Connect WeatherAPI** and enter your WeatherAPI.com key. Search for a city or latitude,longitude. The server requests current conditions and hourly forecasts over HTTPS; the open page refreshes every five minutes.
+2. Enter a **Hugging Face token** with **Inference Providers** permission in the movement panel. The configured model is [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct), routed through Featherless AI by Hugging Face.
+3. Select **Generate prediction**. The LLM reads the current/hourly weather, fuel settings, a short national history and up to four imported examples matched by wind similarity. It returns movement bearing, head spread rate, angular uncertainty, and an explanation for 60/120/180 minutes.
+4. Enable the LLM scenario to drive the grid animation; compare it with the weather baseline, move ignition, change fuel, scrub time, or run playback. Changing scenario inputs invalidates prior model output.
+
+Without credentials, the app shows explicit **demo weather** and no fabricated model prediction. Demo LLM requests require a checked opt-in. Credentials remain in page memory and are sent through same-origin server proxies; they are not written to localStorage, sessionStorage, source, or URLs in the browser. Weather/location/scenario data is sent to WeatherAPI and Hugging Face/its selected inference provider as appropriate. Provider credits/limits apply. Live WeatherAPI retrieval has been verified for Davis using the supplied local key. Authenticated Hugging Face inference remains unverified because its token has not been supplied.
+
+## Data included
+
+| Source | Included in this checkout |
+|---|---|
+| [Kaggle WildFires](https://www.kaggle.com/datasets/imtkaggleteam/wildfires) / uploaded archive | All five original CSVs: **27,241 rows, 258 entities**. Identical archive content retained once. |
+| [WildfireSpreadTS](https://zenodo.org/records/8006177) | One real 23-band GeoTIFF summarized from the official ZIP with bounded range reads. Provider band names and provenance retained. Full 48.4 GB archive not downloaded. |
+| [NIROPS](https://data.mendeley.com/datasets/95rj5d379g/2) | Source catalog + shapefile/DBF/GeoJSON import adapter. **Observations not downloaded**; repository file API rejected access. Full shapefile ZIP is approximately 1.29 GB. |
+| [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/active_fire/) | 200 actual NOAA-20 VIIRS observations from an acquired 24-hour snapshot in 36–41°N, 124–119°W. These are thermal detections, not confirmed fires or polygons. Snapshot timestamps are preserved. |
+| [Google Next Day Wildfire Spread](https://github.com/google-research/google-research/tree/master/simulation_research/next_day_wildfire_spread) | First 16 complete records from the training shard linked by the authors on Kaggle. TFRecord CRC32C checks verified. Wind/temperature summaries and observed active-mask counts retained. |
+| [UC Irvine / CECS](https://cecs.ess.uci.edu/fire-progression/) | Source catalog + exported GeoJSON/CSV importer. **Observations not downloaded**; source host timed out. Related FEDS products are not substituted. |
+
+The Dataset tab shows exact import status, country charts, weekly cumulative values, land cover, original file downloads and observation details. Additional normalized CSV, JSON, or exported GeoJSON imports remain in the current session; export observations to preserve them. Raw scientific formats can be converted locally and then imported.
+
+### Reproduce imports
+
+```sh
+python scripts/import-wildfires.py /path/to/archive.zip
+python scripts/fetch-public-samples.py
+python scripts/import-public-samples.py
+python scripts/sample-wildfirespreadts.py
+python -m pip install -r requirements-data.txt
+python scripts/convert-research.py --source wildfirespreadts --input data/downloads/wildfirespreadts-sample.tif --output observations.json
+python scripts/convert-research.py --source nirops --input NIROPS.zip --output nirops-observations.json --limit 1000
+```
+
+The local converter reads provider band descriptions; it does not guess channel order. GRIDMET wind m/s is converted to km/h and Kelvin to Celsius. Wind directions are summarized with sine and cosine. Specific humidity remains separate from relative humidity. NIROPS ZIP conversion reads DBF attributes without extracting archive paths, converts acres to hectares, and does not claim to load geometry or local weather. The partial Google sample parser validates complete TFRecords without requiring TensorFlow. Cached research downloads and local scientific dependencies are ignored by Git.
+
+## Development
+
+Requires Node.js 22.13+ and pnpm 11.25.
 
 ```sh
 pnpm install
 pnpm dev
+pnpm test
+pnpm build
 ```
 
-Open http://127.0.0.1:5173/. Use your own WeatherAPI key and Hugging Face Inference Providers token; credentials are excluded from this repository. Demo weather and a numerical baseline are available without credentials. See [TEAM_SETUP.md](TEAM_SETUP.md).
+Local URL: `http://127.0.0.1:5173/`. Source entrypoints: `components/ember/App.jsx`, `lib/fire-model.mjs`, `lib/weather-service.mjs`, `lib/llm-service.mjs`, and `worker/index.ts`. The shared hosting manifest contains no account-specific Site identity.
 
-## Features
+## Interpretation and validation
 
-- Live WeatherAPI forecasts and wind direction/speed patterns.
-- Hugging Face Qwen movement scenarios with validated structured output.
-- Real USGS maps and Mapzen elevation, with terrain slope effects.
-- Trackpad terrain zoom, playback controls, and light/dark themes.
-- Supplied Kaggle CSVs, bounded research samples, source provenance and import tools.
+The numerical baseline is a deterministic eight-neighbor travel-time approximation on a 121×121 computational grid covering the current real geographic extent. Wind affects direction/speed; fuel density, moisture, temperature, humidity and a bounded elevation-derived slope factor affect the exploratory rate. Positive local slope accelerates uphill propagation; the factor is capped to 0.5–2× and is not calibrated. The LLM scenario replaces the directional head rate with its three generated steps. Neither the baseline nor the general-purpose LLM is fitted or validated against observed perimeters. The LLM has **not been fine-tuned on these imported datasets**. Example retrieval is prompt context, not training.
 
-The README inside the ZIP documents dataset availability, source credits, architecture, and limitations. NIROPS and UCI/CECS currently have catalog/import support only. No model fine-tuning has been performed; authenticated Hugging Face inference still needs verification with your token.
+The map uses real USGS topographic tiles and decoded Mapzen elevation tiles from AWS. The fire overlay remains an illustrative simulation, not an observed fire. A point weather forecast is applied uniformly; there is no measured spatial wind field, suppression model or real fuel map. Gusts inform pattern labels; sustained wind drives the baseline. LLM rate/uncertainty estimates are uncalibrated. Full operational prediction requires georeferenced fire history, fuel/slope inputs, defensible training/evaluation, and uncertainty calibration.
 
-24 core and terrain checks pass. This is an unvalidated research prototype and must not be used for emergency or evacuation decisions.
+Verified: 24 core and terrain tests; desktop/mobile UI interactions; schema/error handling; missing-key handling; credential storage behavior; real worker routes; and an explicitly mocked LLM-response UI test. Live Davis weather retrieval is verified. Authenticated Hugging Face inference remains unverified. Research samples and source credits are documented in `data/source-catalog.json`. WildfireSpreadTS and NIROPS are CC BY 4.0. Consult source licenses and cite the original authors before redistribution.
+
+**Exploratory research only. Do not use for evacuation, emergency response or property-safety decisions.**
+
+The local interface remains barebones, with simple controls and collapsed supporting charts. Real terrain replaces the former plain grid. Local secrets are excluded from source ZIP exports.
+
+
+## Terrain, trackpad zoom, and themes
+
+- Real map: [USGS The National Map topographic tile service](https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer). Real elevation: [Mapzen Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/). These endpoints need no additional API key. The local proxy only accepts these fixed providers, caches bounded responses, and sends image bytes to the browser.
+- Elevation is decoded from Terrarium RGB and sampled at the centers of the simulation cells. The map and elevation share Web Mercator coordinates. Physical distances are corrected for latitude at the center of the view. USGS map detail is strongest in the United States; the elevation source has global coverage up to the supported Mercator latitude. Source resolution and observation dates vary.
+- Pinch or two-finger scroll over the map to change its geographic width from **2 to 80 km**. Shift+scroll moves the page. Plus/minus buttons and keys also zoom; Home restores 10 km. The height follows the map’s aspect ratio, maintaining geographic scale. A gesture is debounced to avoid fetching tiles on every wheel event. Only the currently visible map area is requested.
+- Changing area recenters the illustrative ignition and resets playback and prior LLM output. Cell sizes and affected hectares use the new extent. A displayed ignition coordinate and elevation correspond to the selected point on the map.
+- The LLM receives measured elevation ranges, ignition elevation and eight local directional slopes when available. Its reference head rates remain exploratory; the grid applies the local slope multiplier separately. If elevation fails, the app explicitly labels the flat-ground assumption and provides a retry control.
+- **Light / Dark** changes the interface and the topographic-map filter. The choice is saved under `ember-theme` in localStorage; provider credentials are never saved there. Theme changes reuse the same terrain data and do not reset simulation results.
+- Terrain source credits are always visible. USGS topographic data credits: The National Map, 3DEP, GNIS, NHD, NLCD, NTD, U.S. Census Bureau, USFS, Natural Earth, U.S. Department of State, and NOAA. Elevation credits and international source licenses: [Mapzen/Tilezen attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). USGS terrain data is courtesy of the U.S. Geological Survey.
