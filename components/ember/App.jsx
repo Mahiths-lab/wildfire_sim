@@ -1,7 +1,7 @@
 'use client';
 import {useState,useEffect,useMemo,useRef,useCallback} from 'react';
 import Terrain from './Terrain';
-import {terrainSummary} from '../../lib/terrain-geo.mjs';
+import {terrainSummary,resizeTerrainCenter} from '../../lib/terrain-geo.mjs';
 import PredictionPanel from './PredictionPanel';
 import SourceCatalog from './SourceCatalog';
 import {FlameMark,Icon} from './Icons';
@@ -46,7 +46,11 @@ export default function WildfireSimApp(){
  useEffect(()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem("wildfire-sim-theme",theme);}catch{}},[theme]);
  const changeTerrainView=useCallback(value=>{const id=value?.id||null;if(terrainViewId.current===id)return;terrainViewId.current=id;terrainLoadedId.current=null;setTerrainView(value);setTerrain(null);setRunning(false);setMinute(0);},[]);
  const changeTerrain=useCallback(value=>{if(!value||terrainLoadedId.current===value.id)return;terrainLoadedId.current=value.id;setTerrain(value);setRunning(false);setMinute(0);},[]);
- const changeSpan=useCallback(value=>{if(value===spanKm)return;setSpanKm(value);setTerrain(null);setIgnition({x:.5,y:.5});setRunning(false);setMinute(0);},[spanKm]);
+ const changeSpan=useCallback(value=>{
+  if(value===spanKm)return;
+  if(terrainView){try{const next=resizeTerrainCenter(terrainView,ignition,value);setMapCenter({...next,weatherLocationKey});}catch{setError('Cannot resize this terrain area at the current location.');return;}}
+  setSpanKm(value);setTerrain(null);setRunning(false);setMinute(0);
+ },[spanKm,terrainView,ignition,weatherLocationKey]);
  const loadData=useCallback(()=>{setDataError('');fetch('/data/wildfires.json').then(r=>{if(!r.ok)throw new Error('Could not load wildfire history.');return r.json();}).then(setData).catch(()=>setDataError('Could not load your wildfire dataset.'));},[]);
  useEffect(()=>{fetch('/data/research-samples.json').then(r=>r.json()).then(d=>setRecords(d.records||[])).catch(()=>{});},[]);
  useEffect(()=>{setPrediction(null);setLlmActive(false);},[weather,density,moisture,ignition,records,countryName,terrain,terrainView]);

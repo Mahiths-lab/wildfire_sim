@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeTerrainView,panTerrainCenter,worldPoint,locationAt,terrainTiles,decodeTerrarium,zoomTerrainSpan,terrainSummary} from '../lib/terrain-geo.mjs';
+import {makeTerrainView,resizeTerrainCenter,panTerrainCenter,worldPoint,locationAt,terrainTiles,decodeTerrarium,zoomTerrainSpan,terrainSummary} from '../lib/terrain-geo.mjs';
 import {terrainTileEndpoint} from '../lib/terrain-service.mjs';
 import {GRID,buildArrivalTimes,summarizeFire,makeDemoWeather} from '../lib/fire-model.mjs';
 import {predictionEndpoint} from '../lib/llm-service.mjs';
@@ -24,6 +24,12 @@ test('pan wraps the date line and bounds extreme drags to a loadable polar viewp
 test('map and elevation use a shared geographic footprint and bounded tile counts',()=>{const view=makeTerrainView(38.545,-121.7394,10,700,360);for(const z of [view.demZoom,view.mapZoom]){const tiles=terrainTiles(view,z);assert.ok(tiles.length>0&&tiles.length<=36);assert.ok(tiles.every(t=>t.x>=0&&t.x<2**z&&t.y>=0&&t.y<2**z));}const dateLine=makeTerrainView(35,179.99,80,700,360);assert.ok(terrainTiles(dateLine,dateLine.demZoom).every(t=>t.x>=0&&t.x<2**t.z));assert.ok(Math.abs(locationAt(dateLine,.5,.5).lon-179.99)<1e-8);});
 test('Terrarium RGB decodes exact positive and negative meter values',()=>{assert.equal(decodeTerrarium(128,0,0),0);assert.equal(decodeTerrarium(128,22,128),22.5);assert.equal(decodeTerrarium(127,255,0),-1);});
 test('trackpad wheel and pinch change terrain size within 2–80 km',()=>{assert.ok(zoomTerrainSpan(10,-50)<10);assert.ok(zoomTerrainSpan(10,50)>10);assert.ok(zoomTerrainSpan(10,-5,true)<zoomTerrainSpan(10,-5,false));assert.equal(zoomTerrainSpan(2,-100,true),2);assert.equal(zoomTerrainSpan(80,100,true),80);});
+test('resizing around an off-center ignition preserves its geographic location at every zoom',()=>{
+ for(const lon of [-121.7394,179.99])for(const ignition of [{x:.24,y:.31},{x:.87,y:.83},{x:.5,y:.5}]){
+  let view=makeTerrainView(38.545,lon,10,700,360);const point=locationAt(view,ignition.x,ignition.y);
+  for(const span of [2,80,8.2,10]){const center=resizeTerrainCenter(view,ignition,span);view=makeTerrainView(center.lat,center.lon,span,700,360);const after=locationAt(view,ignition.x,ignition.y);assert.ok(Math.abs(after.lat-point.lat)<1e-9);assert.ok(Math.abs(after.lon-point.lon)<1e-9);assert.equal(view.spanKm,span);}
+ }
+});
 test('model distance and hectares reflect a changing rectangular terrain area',()=>{const w={...makeDemoWeather(),hours:[]},a=buildArrivalTimes(w,65,12,{x:.5,y:.5},null,{widthMeters:10000,heightMeters:5000}),b=buildArrivalTimes(w,65,12,{x:.5,y:.5},null,{widthMeters:20000,heightMeters:10000}),center=60*GRID+60;assert.ok(b[center+1]>a[center+1]*1.8);assert.ok(Math.abs(summarizeFire(a,0,{widthMeters:10000,heightMeters:5000}).hectares-10000*5000/(GRID*GRID)/10000)<1e-6);});
 test('real upslope elevations accelerate uphill propagation in the exploratory model',()=>{const base=makeDemoWeather(),w={...base,hours:[],current:{...base.current,windKph:0}},elevations=Float32Array.from({length:GRID*GRID},(_,i)=>(i%GRID)*8),terrain={widthMeters:10000,heightMeters:10000,elevations,grid:GRID},a=buildArrivalTimes(w,65,12,{x:.5,y:.5},null,terrain),center=60*GRID+60;assert.ok(a[center+2]<a[center-2]);});
 test('terrain context preserves measured height, compass slope and correct ignition coordinates',()=>{const view=makeTerrainView(38.545,-121.7394,10,700,360),elevations=Float32Array.from({length:GRID*GRID},(_,i)=>(i%GRID)*2),summary=terrainSummary({...view,grid:GRID,elevations,minElevation:0,maxElevation:240},{x:.5,y:.5});assert.equal(summary.ignition_elevation_m,120);assert.ok(summary.slope_percent_from_ignition.E>0);assert.ok(summary.slope_percent_from_ignition.W<0);assert.ok(Math.abs(summary.ignition_location.lon+121.7394)<1e-6);});
