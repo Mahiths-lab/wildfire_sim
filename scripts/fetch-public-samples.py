@@ -11,7 +11,7 @@ urls={
 }
 for name,url in urls.items():
  try:
-  req=urllib.request.Request(url,headers={'Range':'bytes=0-2097151','User-Agent':'Ember/1.0 (dataset research)'})
+  req=urllib.request.Request(url,headers={'Range':'bytes=0-2097151','User-Agent':'WildfireSim/1.0 (dataset research)'})
   with urllib.request.urlopen(req,timeout=20) as r:
    data=r.read(2097152);print(name,r.status,r.headers.get('Content-Type'),r.headers.get('Content-Range'),len(data),data[:60])
   (OUT/(name+'.sample')).write_bytes(data)

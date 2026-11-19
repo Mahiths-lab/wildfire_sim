@@ -1,2 +1,2 @@
-import EmberApp from '../components/ember/App';
-export default function Page(){return <EmberApp/>;}
+import WildfireSimApp from '../components/ember/App';
+export default function Page(){return <WildfireSimApp/>;}

@@ -1,11 +1,26 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeTerrainView,worldPoint,locationAt,terrainTiles,decodeTerrarium,zoomTerrainSpan,terrainSummary} from '../lib/terrain-geo.mjs';
+import {makeTerrainView,panTerrainCenter,worldPoint,locationAt,terrainTiles,decodeTerrarium,zoomTerrainSpan,terrainSummary} from '../lib/terrain-geo.mjs';
 import {terrainTileEndpoint} from '../lib/terrain-service.mjs';
 import {GRID,buildArrivalTimes,summarizeFire,makeDemoWeather} from '../lib/fire-model.mjs';
 import {predictionEndpoint} from '../lib/llm-service.mjs';
 
 test('Mercator center round-trips to Davis, including west longitude',()=>{const view=makeTerrainView(38.545,-121.7394,10,700,360),p=locationAt(view,.5,.5);assert.ok(Math.abs(p.lat-38.545)<1e-8);assert.ok(Math.abs(p.lon+121.7394)<1e-8);assert.equal(view.widthMeters,10000);assert.ok(Math.abs(view.heightMeters-10000*360/700)<1e-8);assert.throws(()=>worldPoint(89,0));});
+
+test('right-drag moves the geographic center opposite to cursor motion without changing scale',()=>{
+ const view=makeTerrainView(38.545,-121.7394,10,700,360),next=panTerrainCenter(view,175,90,700,360),expected=locationAt(view,.25,.25);
+ assert.ok(next.lon<view.lon&&next.lat>view.lat);
+ assert.ok(Math.abs(next.lon-expected.lon)<1e-9&&Math.abs(next.lat-expected.lat)<1e-9);
+ const moved=makeTerrainView(next.lat,next.lon,view.spanKm,700,360);
+ assert.equal(moved.widthMeters,view.widthMeters);assert.equal(moved.heightMeters,view.heightMeters);assert.notEqual(moved.id,view.id);
+});
+
+test('pan wraps the date line and bounds extreme drags to a loadable polar viewport',()=>{
+ const view=makeTerrainView(35,179.99,80,700,360),wrapped=panTerrainCenter(view,-350,0,700,360);
+ assert.ok(wrapped.lon<0&&wrapped.lon>=-180);
+ for(const dy of [-1e7,1e7]){const next=panTerrainCenter(view,0,dy,700,360);assert.ok(Math.abs(next.lat)<=85);const moved=makeTerrainView(next.lat,next.lon,80,700,360);assert.ok(moved.top>=0&&moved.top+moved.worldHeight<=1);}
+ assert.throws(()=>panTerrainCenter(view,NaN,0,700,360));assert.throws(()=>panTerrainCenter(view,0,0,0,360));
+});
 test('map and elevation use a shared geographic footprint and bounded tile counts',()=>{const view=makeTerrainView(38.545,-121.7394,10,700,360);for(const z of [view.demZoom,view.mapZoom]){const tiles=terrainTiles(view,z);assert.ok(tiles.length>0&&tiles.length<=36);assert.ok(tiles.every(t=>t.x>=0&&t.x<2**z&&t.y>=0&&t.y<2**z));}const dateLine=makeTerrainView(35,179.99,80,700,360);assert.ok(terrainTiles(dateLine,dateLine.demZoom).every(t=>t.x>=0&&t.x<2**t.z));assert.ok(Math.abs(locationAt(dateLine,.5,.5).lon-179.99)<1e-8);});
 test('Terrarium RGB decodes exact positive and negative meter values',()=>{assert.equal(decodeTerrarium(128,0,0),0);assert.equal(decodeTerrarium(128,22,128),22.5);assert.equal(decodeTerrarium(127,255,0),-1);});
 test('trackpad wheel and pinch change terrain size within 2–80 km',()=>{assert.ok(zoomTerrainSpan(10,-50)<10);assert.ok(zoomTerrainSpan(10,50)>10);assert.ok(zoomTerrainSpan(10,-5,true)<zoomTerrainSpan(10,-5,false));assert.equal(zoomTerrainSpan(2,-100,true),2);assert.equal(zoomTerrainSpan(80,100,true),80);});

@@ -9,7 +9,7 @@ class RemoteFile(io.RawIOBase):
   with self.request(0,0) as r:
    if r.status!=206:raise ValueError('Server does not support bounded range reads')
    self.size=int(r.headers['Content-Range'].split('/')[-1]);r.read()
- def request(self,a,b):return urllib.request.urlopen(urllib.request.Request(self.url,headers={'Range':f'bytes={a}-{b}','User-Agent':'Ember-dataset-sample/1.0'}),timeout=40)
+ def request(self,a,b):return urllib.request.urlopen(urllib.request.Request(self.url,headers={'Range':f'bytes={a}-{b}','User-Agent':'WildfireSim-dataset-sample/1.0'}),timeout=40)
  def seek(self,offset,whence=0):self.at=offset if whence==0 else self.at+offset if whence==1 else self.size+offset;return self.at
  def tell(self):return self.at
  def seekable(self):return True

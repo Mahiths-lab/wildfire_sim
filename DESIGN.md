@@ -1,4 +1,4 @@
-# Ember visual specification
+# Wildfire Sim visual specification
 
 Primary reference: full-screen generated concept, retained in the chat's visualization directory as ember-design.png. Adopted automatically for this action request. Changes required by the supplied data: start at Davis, California; chart area burned, not fabricated event counts; use actual archive years; make demo status explicit. The map initially displays a paused 90-minute illustrative simulation so its purpose is visible.
 

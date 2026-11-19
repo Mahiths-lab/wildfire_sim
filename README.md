@@ -1,8 +1,8 @@
-# Ember — Wildfire Wind Simulator
+# Wildfire Sim
 
 A barebones wildfire movement research prototype, starting in **Davis, California**. Built with React, Vinext/Vite and a Cloudflare Worker.
 
-For teammate setup, see [TEAM_SETUP.md](TEAM_SETUP.md). Run locally with `pnpm install` and `pnpm dev`; API credentials must be supplied separately.
+Source is versioned in the private GitHub repository. Clone it, run `pnpm install` and `pnpm dev`, then open `http://127.0.0.1:5173/`. On Windows, `Start-Wildfire-Sim.cmd` starts an installed checkout. See [TEAM_SETUP.md](TEAM_SETUP.md). API credentials are supplied separately.
 
 ## Use the app
 
@@ -59,7 +59,7 @@ The numerical baseline is a deterministic eight-neighbor travel-time approximati
 
 The map uses real USGS topographic tiles and decoded Mapzen elevation tiles from AWS. The fire overlay remains an illustrative simulation, not an observed fire. A point weather forecast is applied uniformly; there is no measured spatial wind field, suppression model or real fuel map. Gusts inform pattern labels; sustained wind drives the baseline. LLM rate/uncertainty estimates are uncalibrated. Full operational prediction requires georeferenced fire history, fuel/slope inputs, defensible training/evaluation, and uncertainty calibration.
 
-Verified: 24 core and terrain tests; desktop/mobile UI interactions; schema/error handling; missing-key handling; credential storage behavior; real worker routes; and an explicitly mocked LLM-response UI test. Live Davis weather retrieval is verified. Authenticated Hugging Face inference remains unverified. Research samples and source credits are documented in `data/source-catalog.json`. WildfireSpreadTS and NIROPS are CC BY 4.0. Consult source licenses and cite the original authors before redistribution.
+Verified: 26 core and terrain tests; desktop/mobile UI interactions; schema/error handling; missing-key handling; credential storage behavior; real worker routes; and an explicitly mocked LLM-response UI test. Live Davis weather retrieval is verified. Authenticated Hugging Face inference remains unverified. Research samples and source credits are documented in `data/source-catalog.json`. WildfireSpreadTS and NIROPS are CC BY 4.0. Consult source licenses and cite the original authors before redistribution.
 
 **Exploratory research only. Do not use for evacuation, emergency response or property-safety decisions.**
 
@@ -73,5 +73,7 @@ The local interface remains barebones, with simple controls and collapsed suppor
 - Pinch or two-finger scroll over the map to change its geographic width from **2 to 80 km**. Shift+scroll moves the page. Plus/minus buttons and keys also zoom; Home restores 10 km. The height follows the map’s aspect ratio, maintaining geographic scale. A gesture is debounced to avoid fetching tiles on every wheel event. Only the currently visible map area is requested.
 - Changing area recenters the illustrative ignition and resets playback and prior LLM output. Cell sizes and affected hectares use the new extent. A displayed ignition coordinate and elevation correspond to the selected point on the map.
 - The LLM receives measured elevation ranges, ignition elevation and eight local directional slopes when available. Its reference head rates remain exploratory; the grid applies the local slope multiplier separately. If elevation fails, the app explicitly labels the flat-ground assumption and provides a retry control.
-- **Light / Dark** changes the interface and the topographic-map filter. The choice is saved under `ember-theme` in localStorage; provider credentials are never saved there. Theme changes reuse the same terrain data and do not reset simulation results.
+- **Light / Dark** changes the interface and the topographic-map filter. The choice is saved under `wildfire-sim-theme` in localStorage; provider credentials are never saved there. Theme changes reuse the same terrain data and do not reset simulation results.
 - Terrain source credits are always visible. USGS topographic data credits: The National Map, 3DEP, GNIS, NHD, NLCD, NTD, U.S. Census Bureau, USFS, Natural Earth, U.S. Department of State, and NOAA. Elevation credits and international source licenses: [Mapzen/Tilezen attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). USGS terrain data is courtesy of the U.S. Geological Survey.
+
+Right-click and hold while dragging the map to pan; the terrain follows the cursor. Release to load the new map/elevation area, recenter ignition, and reset playback and prior predictions. Left-click still moves ignition; arrow keys pan when the map is focused. The displayed weather location stays unchanged until you search for another location.

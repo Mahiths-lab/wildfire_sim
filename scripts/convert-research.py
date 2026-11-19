@@ -1,4 +1,4 @@
-"""Convert bounded raw research samples to Ember observation JSON.
+"""Convert bounded raw research samples to Wildfire Sim observation JSON.
 
 Examples:
  python scripts/convert-research.py --source wildfirespreadts --input selected.tif --output observations.json

@@ -4,7 +4,7 @@ import "./barebones.css";
 import "./themes.css";
 
 export const metadata: Metadata = {
-  title: "Ember — Wildfire Wind Simulator",
+  title: "Wildfire Sim",
   description: "Explore wind-driven wildfire spread in Davis, California with WeatherAPI conditions and your uploaded historical wildfire dataset.",
   icons: {
     icon: "/favicon.svg",
