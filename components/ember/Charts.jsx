@@ -9,7 +9,7 @@ export function ForecastChart({weather}){
  const max=Math.max(20,...points.map(p=>p.gustKph))*1.2,W=620,H=138,left=34,right=14,top=12,bottom=29;
  const x=i=>left+i*(W-left-right)/Math.max(1,points.length-1),y=v=>top+(1-v/max)*(H-top-bottom);
  const path=points.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p.windKph)}`).join(' '),gust=points.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p.gustKph)}`).join(' ');
- return <><svg className="forecast-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${weather.mode==='demo'?'Illustrative':'WeatherAPI'} hourly wind speed and gust forecast in kilometers per hour`}>
+ return <><svg className="forecast-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${weather.mode==='demo'?'Illustrative':weather.source||'WeatherAPI'} hourly wind speed and gust forecast in kilometers per hour`}>
   {[0,1,2,3].map(i=><g key={i}><line x1={left} y1={y(max*i/3)} x2={W-right} y2={y(max*i/3)} stroke="#e3e8e1"/><text x={left-8} y={y(max*i/3)+4} textAnchor="end" fill="#768277" fontSize="10">{Math.round(max*i/3)}</text></g>)}
   <path d={`${path} L${x(points.length-1)},${y(0)} L${left},${y(0)} Z`} fill="#e1edcf" opacity=".65"/><path d={gust} fill="none" stroke="#a9b79b" strokeWidth="1.3" strokeDasharray="4 4"/><path d={path} fill="none" stroke="#4f7f39" strokeWidth="2.2"/>
   {points.map((p,i)=><g key={i}><circle cx={x(i)} cy={y(p.windKph)} r="2.8" fill="#4f7f39"><title>{`${p.label}: ${p.windKph} km/h, gust ${number(p.gustKph)}, from ${compass(p.windDegree)}`}</title></circle>{(i%2===0||i===points.length-1)&&<text x={x(i)} y={H-7} textAnchor="middle" fill="#677568" fontSize="10">{p.label}</text>}</g>)}

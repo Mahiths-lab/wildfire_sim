@@ -4,6 +4,12 @@ A barebones wildfire movement research prototype, starting in **Davis, Californi
 
 Source is versioned in the private GitHub repository. Clone it, run `pnpm install` and `pnpm dev`, then open `http://127.0.0.1:5173/`. On Windows, `Start-Wildfire-Sim.cmd` starts an installed checkout. See [TEAM_SETUP.md](TEAM_SETUP.md). API credentials are supplied separately.
 
+## Open-Meteo regional weather
+
+Open the **Weather** tab. Search for a place, enter coordinates, or click the existing terrain map. Wind, gust, humidity and five soil-depth layers support a 24/48/72-hour forecast slider. Select **Use selected weather in simulation** to pass the selected point and time to the existing baseline/LLM pipeline. No Open-Meteo key is needed for the non-commercial endpoint. Your WeatherAPI integration remains available.
+
+See [Open-Meteo implementation and API guide](docs/OPEN_METEO.md) for variables, caching, model resolution, missing-data handling, JSON schema, and validation.
+
 ## Use the app
 
 1. The local app automatically uses WEATHERAPI_KEY from its ignored `.dev.vars` file when configured. Otherwise, select **Connect WeatherAPI** and enter your WeatherAPI.com key. Search for a city or latitude,longitude. The server requests current conditions and hourly forecasts over HTTPS; the open page refreshes every five minutes.
@@ -11,7 +17,7 @@ Source is versioned in the private GitHub repository. Clone it, run `pnpm instal
 3. Select **Generate prediction**. The LLM reads the current/hourly weather, fuel settings, a short national history and up to four imported examples matched by wind similarity. It returns movement bearing, head spread rate, angular uncertainty, and an explanation for 60/120/180 minutes.
 4. Enable the LLM scenario to drive the grid animation; compare it with the weather baseline, move ignition, change fuel, scrub time, or run playback. Changing scenario inputs invalidates prior model output.
 
-Without credentials, the app shows explicit **demo weather** and no fabricated model prediction. Demo LLM requests require a checked opt-in. Credentials remain in page memory and are sent through same-origin server proxies; they are not written to localStorage, sessionStorage, source, or URLs in the browser. Weather/location/scenario data is sent to WeatherAPI and Hugging Face/its selected inference provider as appropriate. Provider credits/limits apply. Live WeatherAPI retrieval has been verified for Davis using the supplied local key. Authenticated Hugging Face inference remains unverified because its token has not been supplied.
+Without WeatherAPI credentials, the Simulation tab starts with explicit **demo weather**; the Weather tab provides real Open-Meteo modeled estimates without a key. No model prediction is fabricated. Demo LLM requests require a checked opt-in. Credentials remain in page memory and are sent through same-origin server proxies; they are not written to localStorage, sessionStorage, source, or URLs in the browser. Weather/location/scenario data is sent to WeatherAPI and Hugging Face/its selected inference provider as appropriate. Provider credits/limits apply. Live WeatherAPI retrieval has been verified for Davis using the supplied local key. Authenticated Hugging Face inference remains unverified because its token has not been supplied.
 
 ## Data included
 
@@ -59,7 +65,7 @@ The numerical baseline is a deterministic eight-neighbor travel-time approximati
 
 The map uses real USGS topographic tiles and decoded Mapzen elevation tiles from AWS. The fire overlay remains an illustrative simulation, not an observed fire. A point weather forecast is applied uniformly; there is no measured spatial wind field, suppression model or real fuel map. Gusts inform pattern labels; sustained wind drives the baseline. LLM rate/uncertainty estimates are uncalibrated. Full operational prediction requires georeferenced fire history, fuel/slope inputs, defensible training/evaluation, and uncertainty calibration.
 
-Verified: 27 core and terrain tests; desktop/mobile UI interactions; schema/error handling; missing-key handling; credential storage behavior; real worker routes; and an explicitly mocked LLM-response UI test. Live Davis weather retrieval is verified. Authenticated Hugging Face inference remains unverified. Research samples and source credits are documented in `data/source-catalog.json`. WildfireSpreadTS and NIROPS are CC BY 4.0. Consult source licenses and cite the original authors before redistribution.
+Verified: 39 core, terrain and Open-Meteo tests; desktop/mobile UI interactions; schema/error handling; missing-key handling; credential storage behavior; real worker routes; and an explicitly mocked LLM-response UI test. Live Davis weather retrieval is verified. Authenticated Hugging Face inference remains unverified. Research samples and source credits are documented in `data/source-catalog.json`. WildfireSpreadTS and NIROPS are CC BY 4.0. Consult source licenses and cite the original authors before redistribution.
 
 **Exploratory research only. Do not use for evacuation, emergency response or property-safety decisions.**
 

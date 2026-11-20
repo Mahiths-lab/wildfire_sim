@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./barebones.css";
 import "./themes.css";
+import "./weather.css";
 
 export const metadata: Metadata = {
   title: "Wildfire Sim",
-  description: "Explore wind-driven wildfire spread in Davis, California with WeatherAPI conditions and your uploaded historical wildfire dataset.",
+  description: "Explore wind-driven wildfire spread in Davis, California with Open-Meteo modeled weather, moisture and WeatherAPI conditions and your uploaded historical wildfire dataset.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

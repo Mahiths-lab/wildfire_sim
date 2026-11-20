@@ -4,9 +4,11 @@ import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 import { weatherEndpoint } from "../lib/weather-service.mjs";
 import { predictionEndpoint } from "../lib/llm-service.mjs";
 import { terrainTileEndpoint } from "../lib/terrain-service.mjs";
+import { openMeteoEndpoint } from "../lib/open-meteo-service.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if (["/api/open-meteo", "/api/open-meteo/search"].includes(new URL(request.url).pathname)) return openMeteoEndpoint(request);
     if (new URL(request.url).pathname.startsWith("/api/terrain/")) return terrainTileEndpoint(request);
     if (new URL(request.url).pathname === "/api/config") {
       if (request.method !== "GET") return new Response(null, { status: 405 });
