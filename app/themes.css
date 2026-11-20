@@ -19,3 +19,5 @@
 @media(max-width:650px){.header-actions{grid-column:2;grid-row:1;gap:5px}.header-actions button{font-size:10px!important;padding:6px 7px}.theme-button{min-width:39px}.brand>strong{font-size:15px}.terrain-label{font-size:8px}.terrain-information{font-size:9px;gap:4px}.terrain-attribution{font-size:8px;display:block}.terrain-attribution>span{display:block}.terrain-zoom{right:8px;top:50px}.terrain-loading{max-width:calc(100% - 60px);font-size:10px}}
 
 .terrain-canvas{cursor:grab;user-select:none}.terrain-canvas.is-panning{cursor:grabbing}
+
+.weather-key-options{margin-top:18px}.weather-key-options>summary{cursor:pointer;font-size:12px;color:var(--muted)}.weather-key-options[open]>summary{margin-bottom:14px}
