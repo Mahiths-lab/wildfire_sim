@@ -36,6 +36,8 @@ yarn-error.log*
 /.sites-runtime/
 /data/downloads/
 __pycache__/
+/ml/local/
+/.venv-ml/
 
 # Workspace scaffolding and publication archives
 /.agents/

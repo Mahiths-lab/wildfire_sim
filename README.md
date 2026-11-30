@@ -12,6 +12,8 @@ See [Open-Meteo implementation and API guide](docs/OPEN_METEO.md) for variables,
 
 ## Use the app
 
+The separate [local DETR and material CNN experiment](ml/README.md) downloads real research fire frames, proposes object labels, trains on the first half and evaluates the held-out half against thermal proxies. It does not replace the web simulation or establish real-world spread accuracy.
+
 1. The local app automatically uses WEATHERAPI_KEY from its ignored `.dev.vars` file when configured. Otherwise, select **Connect WeatherAPI** and enter your WeatherAPI.com key. Search for a city or latitude,longitude. The server requests current conditions and hourly forecasts over HTTPS; the open page refreshes every five minutes.
 2. Enter a **Hugging Face token** with **Inference Providers** permission in the movement panel. The configured model is [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct), routed through Featherless AI by Hugging Face.
 3. Select **Generate prediction**. The LLM reads the current/hourly weather, fuel settings, a short national history and up to four imported examples matched by wind similarity. It returns movement bearing, head spread rate, angular uncertainty, and an explanation for 60/120/180 minutes.

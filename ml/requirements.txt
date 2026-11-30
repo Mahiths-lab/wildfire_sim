@@ -1,0 +1,8 @@
+# Python 3.12; install GPU torch/torchvision from the PyTorch cu128 index first.
+transformers>=4.50,<5
+timm
+scipy
+opencv-python-headless
+pillow
+huggingface_hub
+requests

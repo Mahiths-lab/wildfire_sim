@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-30",
+  "models": [
+    {
+      "repository": "facebook/detr-resnet-50",
+      "revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b",
+      "files": {
+        "config.json": "e7bcf3992363f27717a863f14b193140ad2e41d4338ee012730e58a92cae17e6",
+        "preprocessor_config.json": "0673fea2a6d3cf92cdbab3c7426c0ecdf8a4729a2a4d5199033dcd66a2b8759b",
+        "model.safetensors": "830f5e2eeaada8c8c8281779dcc8ab12833972eb8514ed0a35be6c1d4420ad81"
+      }
+    },
+    {
+      "repository": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "files": {
+        "config.json": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+        "preprocessor_config.json": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+        "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+        "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "tokenizer_config.json": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+        "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+      }
+    }
+  ],
+  "detector": {
+    "status": "proxy_agreement_only",
+    "box_iou_threshold": 0.5,
+    "confidence_threshold": 0.3,
+    "classes": {
+      "smoke": {
+        "matched": 0,
+        "predicted": 0,
+        "pseudo_targets": 43,
+        "precision_against_proxy": null,
+        "recall_against_proxy": 0.0
+      },
+      "rock": {
+        "matched": 0,
+        "predicted": 0,
+        "pseudo_targets": 3,
+        "precision_against_proxy": null,
+        "recall_against_proxy": 0.0
+      },
+      "tree": {
+        "matched": 0,
+        "predicted": 0,
+        "pseudo_targets": 43,
+        "precision_against_proxy": null,
+        "recall_against_proxy": 0.0
+      },
+      "shrub": {
+        "matched": 0,
+        "predicted": 0,
+        "pseudo_targets": 18,
+        "precision_against_proxy": null,
+        "recall_against_proxy": 0.0
+      },
+      "house": {
+        "matched": 0,
+        "predicted": 0,
+        "pseudo_targets": 21,
+        "precision_against_proxy": null,
+        "recall_against_proxy": 0.0
+      },
+      "thermal_hotspot": {
+        "matched": 8,
+        "predicted": 587,
+        "pseudo_targets": 403,
+        "precision_against_proxy": 0.013628620102214651,
+        "recall_against_proxy": 0.019851116625310174
+      }
+    },
+    "warning": "Teacher agreement is not independent detection accuracy. Thermal hotspots are not verified flames. Unrepresented classes cannot be evaluated."
+  },
+  "sequence1_spread": {
+    "status": "blocked_by_training_data",
+    "training_pairs": 7,
+    "positive_changing_pairs": 0,
+    "movement_accuracy": null,
+    "reason": "Fewer than three aligned training pairs contain existing heat and changing targets. No claim of learned material spread is possible. Any earlier checkpoint in this folder is invalid for spread use."
+  },
+  "sequence3_cnn": {
+    "training_pairs": 7,
+    "positive_changing_pairs": 5,
+    "training_frame_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      23,
+      24
+    ],
+    "epochs": 100,
+    "seed": 1701,
+    "weather_inputs": null,
+    "terrain_elevation": null,
+    "target": "80C thermal proxy; not verified burned area",
+    "material_inputs": "unreviewed box-confidence proxies, not fuel segmentation",
+    "status": "trained_evaluation_blocked",
+    "test_frames_with_global_registration": 0,
+    "reason": "The actual last training frame cannot be reliably aligned with held-out views. Adjacent first-half pairs trained the CNN, but a frozen second-half spatial forecast cannot be scored honestly.",
+    "movement_accuracy": null,
+    "loss_first": 0.7204798609018326,
+    "loss_last": 0.6442309617996216
+  }
+}
