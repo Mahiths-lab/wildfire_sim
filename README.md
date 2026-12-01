@@ -27,6 +27,10 @@ The separate [local DETR and material CNN experiment](ml/README.md) downloads re
 
 Without WeatherAPI credentials, the Simulation tab starts with explicit **demo weather**; the Weather tab provides real Open-Meteo modeled estimates without a key. No model prediction is fabricated. Demo LLM requests require a checked opt-in. Credentials remain in page memory and are sent through same-origin server proxies; they are not written to localStorage, sessionStorage, source, or URLs in the browser. Weather/location/scenario data is sent to WeatherAPI and Hugging Face/its selected inference provider as appropriate. Provider credits/limits apply. Live WeatherAPI retrieval has been verified for Davis using the supplied local key. Authenticated Hugging Face inference remains unverified because its token has not been supplied.
 
+## California fuels, moisture and spread pipeline
+
+A reproducible Python pipeline in `pipeline/` builds an aligned California dataset from WildfireSpreadTS (132 events, 2018–2021, daily 375 m VIIRS detections and weather), pre-fire LANDFIRE 2016 fuels and disturbance, gridMET dead fuel moisture, and independent NIROPS / FEDS perimeters. It compares persistence, the app's existing solver (ported and verified against `lib/fire-model.mjs`), a Rothermel physical baseline, logistic regression and CNNs on whole held-out 2021 events, with feature ablations, multi-day rollouts and a separate dead-fuel-moisture check. The **Evaluation** tab replays held-out fires; the **Weather** tab now shows LANDFIRE 2025 fuel models, canopy fuels and modelled 1-h / 10-h dead fuel moisture. See [the pipeline, source inventory and gap matrix](docs/DATA_PIPELINE.md) and [generated results](ml/RESULTS_PIPELINE.md). Raw data (~13 GB) stays in ignored `data/pipeline/`; the committed manifest and example records are in `data/pilot/`.
+
 ## Data included
 
 | Source | Included in this checkout |
