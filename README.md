@@ -10,6 +10,8 @@ Open the **Weather** tab. Search for a place, enter coordinates, or click the ex
 
 See [Open-Meteo implementation and API guide](docs/OPEN_METEO.md) for variables, caching, model resolution, missing-data handling, JSON schema, and validation.
 
+The Weather tab also shows **Area fuels & burning conditions**, combining real 2025 USGS land-cover samples with location-matched weather. Export the context for ML; actual flammability remains unquantified without measured fuel properties and a validated model. See [fuel context and stock-video review](docs/FUEL_ASSESSMENT.md).
+
 ## Use the app
 
 The separate [local DETR and material CNN experiment](ml/README.md) downloads real research fire frames, proposes object labels, trains on the first half and evaluates the held-out half against thermal proxies. It does not replace the web simulation or establish real-world spread accuracy.

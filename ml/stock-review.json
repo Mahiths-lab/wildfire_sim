@@ -1,0 +1,24 @@
+{
+  "checked_on": "2026-11-30",
+  "source_url": "https://www.pexels.com/video/wildfire-in-a-forest-7533265/",
+  "source_sha256": "7c2360c36b92b7781e001ae22ca27255760234b941bcfee62d8048bd4602a318",
+  "duration_seconds": 14.9149,
+  "sampled_frames": 30,
+  "accepted_adjacent_camera_pairs": 29,
+  "total_adjacent_camera_pairs": 29,
+  "model": "facebook/detr-resnet-50 with local pilot head",
+  "labels": {
+    "fire-like region (unverified)": 1536
+  },
+  "label_quality": "Rejected for automatic admission to training: overlapping fire-like predictions, requested material classes absent at fixed 0.30 confidence threshold",
+  "thermal_observations": null,
+  "geographic_coordinates": null,
+  "capture_timestamp": null,
+  "training_performed": false,
+  "movement_accuracy": null,
+  "getty": {
+    "used": false,
+    "reason": "Separate ML authorization required by section 3(k) of standard Getty license",
+    "license_url": "https://www.gettyimages.com/eula"
+  }
+}

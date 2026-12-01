@@ -3,6 +3,7 @@ import numpy as np
 import torch
 from experiment import MaterialSpreadCNN, material_maps, overlap, box_iou
 from fetch_assets import temporal_split
+from label_video import camera_match
 
 class SpreadTests(unittest.TestCase):
     def setUp(self):
@@ -53,6 +54,16 @@ class SpreadTests(unittest.TestCase):
         self.assertEqual(temporal_split(55,50),'test')
         groups = {s:[t for t in range(101) if temporal_split(t,50)==s] for s in ['train','gap','test']}
         self.assertLess(max(groups['train']),min(groups['test']))
+
+    def test_blank_video_frames_cannot_support_camera_registration(self):
+        image = np.zeros((240,320,3),dtype=np.uint8)
+        self.assertFalse(camera_match(image,image)['accepted'])
+
+    def test_textured_static_video_has_stable_camera_alignment(self):
+        image = np.random.default_rng(1).integers(0,256,(240,320,3),dtype=np.uint8)
+        result = camera_match(image,image)
+        self.assertTrue(result['accepted'])
+        self.assertLess(result['median_reprojection_pixels'],.01)
 
 if __name__=='__main__':
     unittest.main()

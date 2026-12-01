@@ -5,9 +5,11 @@ import { weatherEndpoint } from "../lib/weather-service.mjs";
 import { predictionEndpoint } from "../lib/llm-service.mjs";
 import { terrainTileEndpoint } from "../lib/terrain-service.mjs";
 import { openMeteoEndpoint } from "../lib/open-meteo-service.mjs";
+import { landCoverEndpoint } from "../lib/land-cover-service.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if (new URL(request.url).pathname === "/api/land-cover") return landCoverEndpoint(request);
     if (["/api/open-meteo", "/api/open-meteo/search"].includes(new URL(request.url).pathname)) return openMeteoEndpoint(request);
     if (new URL(request.url).pathname.startsWith("/api/terrain/")) return terrainTileEndpoint(request);
     if (new URL(request.url).pathname === "/api/config") {
