@@ -24,6 +24,8 @@ The original CNN-only recorded-scene rollout cools from 29 active pixels at its 
 
 No building materials, structure-to-structure transfer, embers, suppression or urban fuel connectivity are modeled. The training image is a different prescribed-fire scene, not imagery of the map preset. No new training occurs when the user presses Run.
 
+The CNN does **not** receive real elevation, weather or a geographic water mask. Real elevation and weather affect the separate solver. The simulator now retrieves an aligned NLCD raster for geographic **water / ice barriers**, described in `docs/BURN_BARRIERS.md`. This deterministic constraint blocks water, perennial ice / snow and unknown cells, including at ignition; it does not retrain the CNN or establish prediction accuracy. The uniform forest CNN response applies only on the remaining mapped land cells.
+
 ## Local execution and files
 
 Run the existing project with `pnpm install` and `pnpm dev`. The included browser model and runtime allow teammates to use the mode after cloning, without downloading the training archives.

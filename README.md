@@ -16,6 +16,8 @@ The Weather tab also shows **Area fuels & burning conditions**, combining real 2
 
 For the integrated ML experiment, select **Load forest ML scenario** on the Simulation tab, then **Run simulation**. It uses the real trained CNN in your browser with an explicit contribution slider and the existing weather/terrain baseline. Urban training is unavailable, so a mapped forest preset is used. The checkpoint is weak and the coupling is unvalidated; see [Forest ML implementation](docs/FOREST_ML.md).
 
+The simulator loads a separate geographic NLCD raster to block mapped water, perennial ice / snow and unknown cells. Spread pauses until mapped land is available, and ignition on water gives zero burned area. Shorelines are approximate at the displayed resolution. These barriers and real elevation belong to the geographic solver; they were not learned by the CNN. See [burn-barrier implementation and limits](docs/BURN_BARRIERS.md).
+
 The separate [local DETR and material CNN experiment](ml/README.md) downloads real research fire frames, proposes object labels, trains on the first half and evaluates the held-out half against thermal proxies. It does not replace the web simulation or establish real-world spread accuracy.
 
 1. The local app automatically uses WEATHERAPI_KEY from its ignored `.dev.vars` file when configured. Otherwise, select **Connect WeatherAPI** and enter your WeatherAPI.com key. Search for a city or latitude,longitude. The server requests current conditions and hourly forecasts over HTTPS; the open page refreshes every five minutes.
@@ -71,7 +73,7 @@ The numerical baseline is a deterministic eight-neighbor travel-time approximati
 
 The map uses real USGS topographic tiles and decoded Mapzen elevation tiles from AWS. The fire overlay remains an illustrative simulation, not an observed fire. A point weather forecast is applied uniformly; there is no measured spatial wind field, suppression model or real fuel map. Gusts inform pattern labels; sustained wind drives the baseline. LLM rate/uncertainty estimates are uncalibrated. Full operational prediction requires georeferenced fire history, fuel/slope inputs, defensible training/evaluation, and uncertainty calibration.
 
-Verified: 39 core, terrain and Open-Meteo tests; desktop/mobile UI interactions; schema/error handling; missing-key handling; credential storage behavior; real worker routes; and an explicitly mocked LLM-response UI test. Live Davis weather retrieval is verified. Authenticated Hugging Face inference remains unverified. Research samples and source credits are documented in `data/source-catalog.json`. WildfireSpreadTS and NIROPS are CC BY 4.0. Consult source licenses and cite the original authors before redistribution.
+Verified: 55 core, terrain, Open-Meteo, fuel-context, CNN integration and burn-barrier tests; desktop/mobile UI interactions; schema/error handling; missing-key handling; credential storage behavior; real worker routes; and an explicitly mocked LLM-response UI test. Live Davis weather retrieval, actual browser CNN inference, and Folsom Lake water/land ignition behavior are verified. Authenticated Hugging Face inference remains unverified. Research samples and source credits are documented in `data/source-catalog.json`. WildfireSpreadTS and NIROPS are CC BY 4.0. Consult source licenses and cite the original authors before redistribution.
 
 **Exploratory research only. Do not use for evacuation, emergency response or property-safety decisions.**
 
