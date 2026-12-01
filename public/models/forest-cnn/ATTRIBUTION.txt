@@ -1,0 +1,15 @@
+Source data: IGNITE / Fire Data Colocation dataset, Ding Research Lab,
+Yiding Wang and collaborators, 2026.
+https://github.com/Ding-Research-Lab/IGNITE
+https://huggingface.co/datasets/Kyoma001/IGNITE-fire-dataset
+
+Data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes: uniformly sampled frames, automatic unreviewed box-confidence
+material proposals, image-plane CNN training, ONNX model export and
+browser visualization. The frame shown is from the prescribed-fire
+training sequence, not the Foresthill map preset.
+
+The model is an unvalidated pilot. Its output does not establish
+real-world fire movement, material combustibility or emergency safety.

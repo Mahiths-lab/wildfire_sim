@@ -3,6 +3,7 @@ import "./globals.css";
 import "./barebones.css";
 import "./themes.css";
 import "./weather.css";
+import "./forest-ml.css";
 
 export const metadata: Metadata = {
   title: "Wildfire Sim",

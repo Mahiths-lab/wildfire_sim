@@ -1,0 +1,219 @@
+{
+  "id": "forest-material-cnn-pilot-v1",
+  "title": "Material-conditioned forest CNN",
+  "width": 160,
+  "height": 128,
+  "channels": [
+    "smoke_context",
+    "rock",
+    "tree",
+    "shrub",
+    "house",
+    "unknown"
+  ],
+  "stepSeconds": 2,
+  "maxSeconds": 60,
+  "checkpointSha256": "89a5379217956f8cc17208c494f181a7094b994410bc492b56c11e7b5cf6e587",
+  "onnxSha256": "ef0766bdcfc1ef6c4042575a8d4a4eac00023529f8797c11fc0981a581b13def",
+  "pytorchOnnxMaxError": 5.960464477539063e-08,
+  "training": {
+    "dataset": "Kyoma001/IGNITE-fire-dataset",
+    "revision": "bc2608919fd3ae120f28d7d2b9786154d45a7e61",
+    "sequence": "0003",
+    "adjacentPairs": 7,
+    "positiveChangingPairs": 5,
+    "epochs": 100,
+    "seedFrame": 24,
+    "seedVideoTimeSeconds": 163.67930283224402
+  },
+  "source": "https://github.com/Ding-Research-Lab/IGNITE",
+  "license": "CC-BY-4.0",
+  "credit": "IGNITE / Ding Research Lab / Yiding Wang and collaborators, 2026",
+  "changes": "Frame subsampling, automatic unreviewed box-confidence material maps, trained CNN, ONNX export and heat visualization",
+  "domain": "registered image-plane thermal-hot-area proxy from a prescribed forest burn",
+  "urbanSupported": false,
+  "windInputs": false,
+  "terrainInputs": false,
+  "weatherInputs": false,
+  "geographicScaleCalibrated": false,
+  "accuracy": null,
+  "limitations": [
+    "Only seven training pairs, five with changing hot areas",
+    "Material labels are unreviewed box-confidence proxies",
+    "Thermal >=80C seed is not verified burned area",
+    "Model output is uncalibrated activation, not calibrated probability",
+    "Seconds are model input time; pixel distances have no meter conversion",
+    "Urban structures, embers, wind, weather and terrain were not learned",
+    "Long recursive forecasts are unvalidated"
+  ],
+  "verificationProfile": [
+    {
+      "seconds": 0,
+      "active_pixels": 29,
+      "mean_heat": 0.0018432617653161287
+    },
+    {
+      "seconds": 2,
+      "active_pixels": 22,
+      "mean_heat": 0.0018130566459149122
+    },
+    {
+      "seconds": 4,
+      "active_pixels": 18,
+      "mean_heat": 0.0017421540105715394
+    },
+    {
+      "seconds": 6,
+      "active_pixels": 10,
+      "mean_heat": 0.0016548935091122985
+    },
+    {
+      "seconds": 8,
+      "active_pixels": 10,
+      "mean_heat": 0.001559518277645111
+    },
+    {
+      "seconds": 10,
+      "active_pixels": 10,
+      "mean_heat": 0.0014611798105761409
+    },
+    {
+      "seconds": 12,
+      "active_pixels": 7,
+      "mean_heat": 0.0013632470509037375
+    },
+    {
+      "seconds": 14,
+      "active_pixels": 2,
+      "mean_heat": 0.0012679731007665396
+    },
+    {
+      "seconds": 16,
+      "active_pixels": 0,
+      "mean_heat": 0.0011768386466428638
+    },
+    {
+      "seconds": 18,
+      "active_pixels": 0,
+      "mean_heat": 0.0010907151736319065
+    },
+    {
+      "seconds": 20,
+      "active_pixels": 0,
+      "mean_heat": 0.0010099936043843627
+    },
+    {
+      "seconds": 22,
+      "active_pixels": 0,
+      "mean_heat": 0.000934730633161962
+    },
+    {
+      "seconds": 24,
+      "active_pixels": 0,
+      "mean_heat": 0.000864785339217633
+    },
+    {
+      "seconds": 26,
+      "active_pixels": 0,
+      "mean_heat": 0.0007999132503755391
+    },
+    {
+      "seconds": 28,
+      "active_pixels": 0,
+      "mean_heat": 0.000739823910407722
+    },
+    {
+      "seconds": 30,
+      "active_pixels": 0,
+      "mean_heat": 0.0006842122529633343
+    },
+    {
+      "seconds": 32,
+      "active_pixels": 0,
+      "mean_heat": 0.0006327737937681377
+    },
+    {
+      "seconds": 34,
+      "active_pixels": 0,
+      "mean_heat": 0.00058521464234218
+    },
+    {
+      "seconds": 36,
+      "active_pixels": 0,
+      "mean_heat": 0.0005412548780441284
+    },
+    {
+      "seconds": 38,
+      "active_pixels": 0,
+      "mean_heat": 0.0005006307037547231
+    },
+    {
+      "seconds": 40,
+      "active_pixels": 0,
+      "mean_heat": 0.000463094882434234
+    },
+    {
+      "seconds": 42,
+      "active_pixels": 0,
+      "mean_heat": 0.00042841691174544394
+    },
+    {
+      "seconds": 44,
+      "active_pixels": 0,
+      "mean_heat": 0.0003963821509387344
+    },
+    {
+      "seconds": 46,
+      "active_pixels": 0,
+      "mean_heat": 0.0003667912969831377
+    },
+    {
+      "seconds": 48,
+      "active_pixels": 0,
+      "mean_heat": 0.0003394595696590841
+    },
+    {
+      "seconds": 50,
+      "active_pixels": 0,
+      "mean_heat": 0.0003142158966511488
+    },
+    {
+      "seconds": 52,
+      "active_pixels": 0,
+      "mean_heat": 0.00029090174939483404
+    },
+    {
+      "seconds": 54,
+      "active_pixels": 0,
+      "mean_heat": 0.0002693702990654856
+    },
+    {
+      "seconds": 56,
+      "active_pixels": 0,
+      "mean_heat": 0.00024948580539785326
+    },
+    {
+      "seconds": 58,
+      "active_pixels": 0,
+      "mean_heat": 0.0002311227872269228
+    },
+    {
+      "seconds": 60,
+      "active_pixels": 0,
+      "mean_heat": 0.00021416504750959575
+    }
+  ],
+  "hybridAssist": {
+    "method": "Mean interior growth response for uniform tree confidence / uniform unknown confidence; cap response at 2 and blend explicitly with the baseline",
+    "responsesPerSecond": {
+      "forest": 0.0,
+      "unknown": 4.394054030854022e-06
+    },
+    "rawRatio": 0.0,
+    "cappedResponse": 0.0,
+    "defaultContributionPercent": 25,
+    "defaultBlendedFactor": 0.75,
+    "validated": false,
+    "note": "The blend is a user-controlled experiment, not a trained confidence weight or pixel-to-meter calibration. The current forest response is zero: 100% CNN contribution stops new propagation. Geographic movement comes from the existing exploratory weather/terrain solver."
+  }
+}

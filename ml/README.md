@@ -2,6 +2,8 @@
 
 This is a local Python research pipeline alongside the existing React/Vite/Worker application. It does not replace or silently change the web simulation. The browser cannot train PyTorch models in the Cloudflare Worker.
 
+An explicit **Forest ML** hybrid mode now packages a derivative ONNX checkpoint for browser inference. It is available in Simulation and uses a visible blend with the weather/terrain baseline. Original PyTorch checkpoints and raw caches remain local. See [the integration and its limits](../docs/FOREST_ML.md).
+
 ## Data and labels
 
 The authors' [IGNITE release](https://github.com/Ding-Research-Lab/IGNITE) and [Hugging Face dataset](https://huggingface.co/datasets/Kyoma001/IGNITE-fire-dataset) provide aligned visible frames and thermal masks from a prescribed burn, under [CC BY 4.0](https://github.com/Ding-Research-Lab/IGNITE/blob/main/DATA_LICENSE). Credit: Ding Research Lab / Yiding Wang and collaborators, IGNITE, 2026. Changes: temporal subsampling, automatic object boxes, approximate planar registration, trained models and comparison renders.

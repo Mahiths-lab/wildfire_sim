@@ -14,6 +14,8 @@ The Weather tab also shows **Area fuels & burning conditions**, combining real 2
 
 ## Use the app
 
+For the integrated ML experiment, select **Load forest ML scenario** on the Simulation tab, then **Run simulation**. It uses the real trained CNN in your browser with an explicit contribution slider and the existing weather/terrain baseline. Urban training is unavailable, so a mapped forest preset is used. The checkpoint is weak and the coupling is unvalidated; see [Forest ML implementation](docs/FOREST_ML.md).
+
 The separate [local DETR and material CNN experiment](ml/README.md) downloads real research fire frames, proposes object labels, trains on the first half and evaluates the held-out half against thermal proxies. It does not replace the web simulation or establish real-world spread accuracy.
 
 1. The local app automatically uses WEATHERAPI_KEY from its ignored `.dev.vars` file when configured. Otherwise, select **Connect WeatherAPI** and enter your WeatherAPI.com key. Search for a city or latitude,longitude. The server requests current conditions and hourly forecasts over HTTPS; the open page refreshes every five minutes.
