@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     ".sites-runtime/**",
     "outputs/**",
     "work/**",
+    // local research environments and raw data (ignored by Git)
+    ".venv-data/**",
+    ".venv-ml/**",
+    ".tools/**",
+    "data/pipeline/**",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],

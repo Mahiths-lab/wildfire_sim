@@ -1,0 +1,26 @@
+/* Held-out pilot evaluation view and LANDFIRE fuel tables (barebones style) */
+.pilot-page{display:flex;flex-direction:column;gap:18px}
+.pilot-section{border-top:1px solid var(--line,#ddd);padding-top:14px}
+.pilot-section h2{font-size:17px!important;margin-bottom:8px}
+.pilot-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;font-size:12px;margin-bottom:10px}
+.pilot-controls label{display:flex;flex-direction:column;gap:4px}
+.pilot-controls select{min-width:220px;max-width:100%}
+.pilot-day{flex:1 1 260px}
+.pilot-view{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:16px;align-items:start}
+.pilot-canvas{width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--line,#ccc);background:#fff}
+.pilot-legend p{font-size:12px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.pilot-legend i{display:inline-block;width:14px;height:14px;border:1px solid #888;flex:none}
+.pilot-legend small{color:var(--muted,#666)}
+.k-burned{background:#6b5b5b}.k-hit{background:#7828a0}.k-miss{background:#c81428}.k-false{background:#faaa3c}.k-nirops{background:#fff;border:2px solid #145ae6!important}.k-water{background:#96b9d7}
+.pilot-pair{font-weight:600}
+.pilot-notes{font-size:12px;padding-left:18px}
+.pilot-notes li{margin-bottom:4px}
+.pilot-page table,.landfire-table{font-size:11px;border-collapse:collapse;width:100%}
+.pilot-page th,.pilot-page td,.landfire-table th,.landfire-table td{border-bottom:1px solid var(--line,#ddd);padding:4px 6px;text-align:left;vertical-align:top}
+.landfire-table th small{display:block;font-weight:400;color:var(--muted,#666)}
+.landfire-fuels,.dead-fuel-moisture{margin:12px 0;padding-top:10px;border-top:1px solid var(--line,#ddd)}
+.landfire-fuels h3,.dead-fuel-moisture h3{font-size:14px;margin-bottom:6px}
+@media (max-width:760px){.pilot-view{grid-template-columns:1fr}.pilot-controls select{min-width:0;width:100%}}
+/* Five navigation tabs: let the header and nav wrap instead of overflowing horizontally */
+.app-header{flex-wrap:wrap;row-gap:6px}
+.app-header nav{flex-wrap:wrap}

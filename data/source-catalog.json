@@ -12,12 +12,12 @@
   {
     "id": "wildfirespreadts",
     "name": "WildfireSpreadTS",
-    "coverage": "United States · 2018–2021 · 607 events",
+    "coverage": "Western United States · 2018–2021 · 607 events (132 in California used)",
     "kind": "Daily fire/weather rasters",
     "format": "GeoTIFF ZIP · 48.4 GB full archive",
     "url": "https://zenodo.org/records/8006177",
-    "status": "Sample imported",
-    "note": "One real 23-band GeoTIFF imported via bounded range extraction (3.7 MB transferred). Band descriptions preserved, wind converted from m/s to km/h, direction summarized circularly. Full 48.4 GB archive not downloaded. CC BY 4.0; Gerard, Zhao and Sullivan (2023)."
+    "status": "Pilot downloaded",
+    "note": "All 3,363 daily 23-band GeoTIFFs for 132 California events extracted from the official 48.4 GB ZIP with HTTP range reads, CRC-checked. VIIRS detections are the training target; GFS forecast wind direction (±90°) and forecast precipitation (mixed aggregation) are excluded as uncalibrated. Rasters stay local. CC BY 4.0; Gerard, Zhao and Sullivan (2023)."
   },
   {
     "id": "nirops",
@@ -26,8 +26,8 @@
     "kind": "Timestamped aerial fire perimeters",
     "format": "Shapefile ZIP · 1.29 GB",
     "url": "https://data.mendeley.com/datasets/95rj5d379g/2",
-    "status": "Import available",
-    "note": "Published release: 12,705 snapshots. Full polygons not downloaded. Import GeoJSON or use the local shapefile converter. Irregular time intervals. CC BY 4.0; Magstadt et al."
+    "status": "Pilot downloaded",
+    "note": "Mendeley v2 (CC BY 4.0) read with range requests; 1,899 California perimeters for 2020–2021 extracted (CRC-verified) and used as independent evaluation of 2021 held-out fires. Interpreted airborne-infrared extents with irregular flight days. Magstadt et al."
   },
   {
     "id": "nasa-firms",
@@ -56,7 +56,95 @@
     "kind": "VIIRS-derived daily fire progression",
     "format": "Provider viewer / exported GeoJSON",
     "url": "https://cecs.ess.uci.edu/fire-progression/",
-    "status": "Import available",
-    "note": "CECS host did not respond during acquisition. No CECS observations imported. Import an exported file here. Related UCI FEDS releases have different coverage and are not silently substituted."
+    "status": "Pilot downloaded (FEDS)",
+    "note": "The same group's FEDS California 2012–2020 half-daily perimeters (Chen et al. 2022, figshare, CC0 metadata; readme: research use) are downloaded and used to evaluate 2018–2020 events. They are hulls of VIIRS detections, not independent observations. The CECS viewer host itself still timed out."
+  },
+  {
+    "id": "landfire",
+    "name": "LANDFIRE fuels (LF2016 Remap, LF2025)",
+    "coverage": "CONUS · 30 m",
+    "kind": "Fuel models, canopy fuels, disturbance",
+    "format": "ImageServer exportImage / getSamples",
+    "url": "https://landfire.gov/fuel",
+    "status": "Integrated",
+    "importable": false,
+    "note": "Pilot: LF2016 FBFM40, CC, CH, CBH, CBD, FCCS, EVT and annual disturbance 2017–2021 (pre-fire for 2018–2021 events; LF2022+ excluded because it contains those fires). App: LF2025 samples in the Weather tab. Fuel-model loads are table parameters, canopy values are modelled estimates. U.S. Government work."
+  },
+  {
+    "id": "gridmet",
+    "name": "gridMET dead fuel moisture & humidity",
+    "coverage": "CONUS · 1/24° (~4 km) · daily 1979–present",
+    "kind": "Modelled 100-h/1000-h dead fuel moisture, RH, VPD, radiation",
+    "format": "NetCDF subset (THREDDS)",
+    "url": "https://www.climatologylab.org/gridmet.html",
+    "status": "Integrated",
+    "importable": false,
+    "note": "fm100, fm1000, rmin, rmax, vpd, srad subset per event. NFDRS model output, not field measurements. Abatzoglou (2013)."
+  },
+  {
+    "id": "dfm-reanalysis",
+    "name": "California dead fuel moisture reanalysis",
+    "coverage": "California · 2 km · hourly 2000–2020",
+    "kind": "1/10/100/1000-h dead fuel moisture, RAWS-assimilated",
+    "format": "NetCDF, 1.1 GB/month (range-read)",
+    "url": "https://doi.org/10.31979/data.fg9p-zqbx",
+    "status": "Evaluation only",
+    "importable": false,
+    "note": "Assimilates RAWS 10-h fuel-stick observations (Farguell et al. 2024). Licence not stated, so used locally to evaluate moisture estimates and not redistributed."
+  },
+  {
+    "id": "lfmc-dryad",
+    "name": "Southern California chaparral live fuel moisture",
+    "coverage": "San Luis Obispo–Los Angeles · 1987–2019",
+    "kind": "Observed LFMC by species and date",
+    "format": "CSV 0.8 MB + NetCDF 2.4 GB",
+    "url": "https://doi.org/10.5061/dryad.rjdfn2zkw",
+    "status": "Blocked (scripted access)",
+    "importable": false,
+    "note": "CC0 (Varga & Jones 2026). Dryad refuses scripted downloads (401/403); place the CSV manually and pipeline/lfmc.py verifies its SHA-256. No overlap with the pilot forest fires."
+  },
+  {
+    "id": "nfmd-fems",
+    "name": "National Fuel Moisture Database (FEMS)",
+    "coverage": "US sampling sites · decades",
+    "kind": "Observed live/dead fuel moisture samples",
+    "format": "FEMS web application",
+    "url": "https://fems.fs2c.usda.gov/ui",
+    "status": "Blocked (no bulk API)",
+    "importable": false,
+    "note": "Public through the FEMS interface; no documented public bulk API, so not automated. RAWS hourly fuel-stick data also require registered access (WRCC/FEMS)."
+  },
+  {
+    "id": "konings-lfmc",
+    "name": "Stanford/Konings Lab LFMC maps",
+    "coverage": "Western US · 250 m · 15-day",
+    "kind": "Modelled live fuel moisture",
+    "format": "Google Earth Engine asset",
+    "url": "https://github.com/kkraoj/lfmc_from_sar",
+    "status": "Blocked (account)",
+    "importable": false,
+    "note": "Hosted as an Earth Engine asset that requires a Google account; not accessed. Rao et al. (2020)."
+  },
+  {
+    "id": "cal-fire-dins",
+    "name": "CAL FIRE Damage Inspection (DINS)",
+    "coverage": "California · 2013–present",
+    "kind": "Structure damage points",
+    "format": "ArcGIS FeatureServer",
+    "url": "https://catalog.data.gov/dataset/cal-fire-damage-inspection-dins-data",
+    "status": "Inspected, unsuitable for spread",
+    "importable": false,
+    "note": "Damage class and construction attributes, but no time of ignition or destruction, so structure-to-structure spread cannot be supervised. The evaluation is wildland-only."
+  },
+  {
+    "id": "kaggle-mndws",
+    "name": "Kaggle · modified Next Day Wildfire Spread (and mirrors)",
+    "coverage": "CONUS West · 500 m",
+    "kind": "Next-day fire masks + covariates",
+    "format": "TFRecord · 7.6 GB",
+    "url": "https://www.kaggle.com/datasets/georgehulsey/modified-next-day-wildfire-spread",
+    "status": "Inspected (metadata)",
+    "importable": false,
+    "note": "Kaggle download needs an account token (not stored here). Mirrors were checked against originals: a Kaggle WildfireSpreadTS copy is relabelled Apache 2.0 while the original is CC BY 4.0, so the original is used."
   }
 ]
