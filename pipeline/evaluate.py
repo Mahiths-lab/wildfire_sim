@@ -410,18 +410,29 @@ def _binned_ap(pos, neg):
     return float(np.sum(np.diff(np.r_[0.0, rec]) * (tp / n)))
 
 
-def bootstrap(rows, th, mode="all", n=300, seed=0, bins=1000):
-    """Event-cluster bootstrap. AP uses 1000-bin score histograms per event
-    (exact AP is reported separately); IoU uses per-event confusion counts."""
+def bootstrap(rows, th, mode="all", n=300, seed=0, bins=2000):
+    """Event-cluster bootstrap. AP uses per-event histograms over bin edges taken
+    from quantiles of the pooled scores (rank-preserving even when scores crowd
+    near 0, as exp(-arrival/horizon) does). The binned AP of the full sample is
+    recorded next to the exact AP so binning error is visible."""
     rng = np.random.default_rng(seed)
     evs = sorted({r["event"] for r in rows})
+    s_all, y_all = _flat(rows, mode)
+    edges = np.unique(np.quantile(s_all, np.linspace(0, 1, bins + 1)))
+    nb = len(edges)
+
+    def idx(s):
+        return np.clip(np.searchsorted(edges, s, side="right") - 1, 0, nb - 1)
+
     H = {}
     for e in evs:
         s, y = _flat([r for r in rows if r["event"] == e], mode)
-        b = np.clip((s * bins).astype(np.int64), 0, bins - 1)
+        b = idx(s)
         p = s >= th
-        H[e] = (np.bincount(b[y], minlength=bins), np.bincount(b[~y], minlength=bins),
+        H[e] = (np.bincount(b[y], minlength=nb), np.bincount(b[~y], minlength=nb),
                 np.array([int((p & y).sum()), int((p & ~y).sum()), int((~p & y).sum())]))
+    full_binned = _binned_ap(sum(h[0] for h in H.values()), sum(h[1] for h in H.values()))
+    exact = average_precision(s_all, y_all)
     ap, iou = [], []
     for _ in range(n):
         pick = rng.choice(evs, size=len(evs), replace=True)
@@ -433,7 +444,8 @@ def bootstrap(rows, th, mode="all", n=300, seed=0, bins=1000):
             ap.append(a)
         iou.append(c[0] / max(1, c.sum()))
     q = lambda v: [round(float(np.quantile(v, 0.025)), 4), round(float(np.quantile(v, 0.975)), 4)] if v else None
-    return {"ap95": q(ap), "iou95": q(iou), "resamples": n, "unit": "event (cluster bootstrap)", "apBins": bins}
+    return {"ap95": q(ap), "iou95": q(iou), "resamples": n, "unit": "event (cluster bootstrap)",
+            "apBins": int(nb), "binnedMinusExactAP": None if exact is None or full_binned is None else round(full_binned - exact, 5)}
 
 
 def evaluate_model(name, fn, store, val_keys, test_keys, th=None, threshold_mode="all"):
@@ -613,25 +625,32 @@ def moisture_eval(store, keys):
 
 # ------------------------------------------------------------------ main
 def fit_horizon(store, keys, kind):
-    """Pick the daily horizon (hours) maximising F1 on training pairs (streams events)."""
-    tp = {h: 0 for h in baselines.HORIZONS_H}
-    pp = dict(tp)
+    """Pick the daily horizon (hours) maximising F1 for NEW growth on training pairs
+    (pixels outside the day-t burned area). The first full run maximised F1 on all
+    detections; that objective rewards predicting no spread and selected the grid
+    minimum (0.5 h), making both solvers identical to persistence. Changed and
+    documented; the full F1 curve is returned for transparency."""
+    hs = baselines.HORIZONS_H
+    tp = {h: 0 for h in hs}
+    pp = {h: 0 for h in hs}
     yy, n = 0, 0
     for k in keys:
         ev = store.get(k)
         if ev.phys is None:
             continue
         for t in usable_pairs(ev):
-            y = (dataset.target(ev, t) > 0) & ~ev.blocked
+            dom = ~ev.blocked & ~(ev.x["burned_so_far"][t] > 0)
+            y = (dataset.target(ev, t) > 0) & dom
             yy += int(y.sum())
             n += 1
-            for h in baselines.HORIZONS_H:
-                s = baselines.score_from_arrival(ev.phys[kind][t].astype(np.float32), ev, t, h) >= baselines.threshold_for(h)
+            arr = ev.phys[kind][t].astype(np.float32)
+            for h in hs:
+                s = (arr <= h * 60) & dom
                 tp[h] += int((s & y).sum())
                 pp[h] += int(s.sum())
-    f1 = {h: 2 * tp[h] / max(1, pp[h] + yy) for h in baselines.HORIZONS_H}
+    f1 = {h: 2 * tp[h] / max(1, pp[h] + yy) for h in hs}
     best = max(f1, key=f1.get)
-    return best, f1[best], n
+    return best, f1[best], n, {str(h): round(v, 4) for h, v in f1.items()}
 
 
 def cmd_run(epochs, seeds, quick):
@@ -657,14 +676,16 @@ def cmd_run(epochs, seeds, quick):
     R["models"]["persistence"] = evaluate_model("persistence", baselines.persistence, store, va, te, th=0.5)
     app24 = lambda ev, t: baselines.score_from_arrival(ev.phys["app"][t], ev, t, 24)
     R["models"]["app_solver_as_is_24h"] = evaluate_model("app_solver (24 h, as-is)", app24, store, va, te, th=baselines.threshold_for(24))
-    h_app, f1_app, n_app = fit_horizon(store, tr, "app")
+    h_app, f1_app, n_app, curve_app = fit_horizon(store, tr, "app")
     appf = lambda ev, t: baselines.score_from_arrival(ev.phys["app"][t], ev, t, h_app)
     R["models"]["app_solver_fitted_horizon"] = evaluate_model(f"app_solver ({h_app} h fitted)", appf, store, va, te, th=baselines.threshold_for(h_app))
-    R["models"]["app_solver_fitted_horizon"]["fit"] = {"horizonH": h_app, "trainF1": f1_app, "trainPairs": n_app}
-    h_rot, f1_rot, n_rot = fit_horizon(store, tr, "rothermel")
+    R["models"]["app_solver_fitted_horizon"]["fit"] = {"horizonH": h_app, "trainNewGrowthF1": f1_app, "trainPairs": n_app,
+                                                       "newGrowthF1ByHorizonH": curve_app}
+    h_rot, f1_rot, n_rot, curve_rot = fit_horizon(store, tr, "rothermel")
     rot = lambda ev, t: baselines.score_from_arrival(ev.phys["rothermel"][t], ev, t, h_rot)
     R["models"]["rothermel"] = evaluate_model(f"rothermel ({h_rot} h fitted)", rot, store, va, te, th=baselines.threshold_for(h_rot))
-    R["models"]["rothermel"]["fit"] = {"burningPeriodH": h_rot, "trainF1": f1_rot, "trainPairs": n_rot,
+    R["models"]["rothermel"]["fit"] = {"burningPeriodH": h_rot, "trainNewGrowthF1": f1_rot, "trainPairs": n_rot,
+                                       "newGrowthF1ByHorizonH": curve_rot,
                                        "assumptions": {"liveHerbPct": 60, "liveWoodyPct": 90}}
 
     # one shared training-crop cache (crop positions fixed by seed 0); runs differ in

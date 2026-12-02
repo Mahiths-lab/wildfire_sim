@@ -97,7 +97,7 @@ Rejected for this pilot: NDWS and its variants (no event identity, so no defensi
 - Water barrier at 375 m: cells whose LANDFIRE area is ≥ 50 % open water (NB8) block spread. The app blocks any of its ~30–80 m cells that touch water, but at 375 m that rule would fence every river.
 - True pixel area uses the UTM-10N scale factor at the event centre (≤ 0.7 % distortion in California).
 
-**Leakage controls.** Pre-fire fuels only (LF2016 plus disturbance before the event year). No future perimeters, detections or post-fire vegetation in inputs. Forecast inputs are restricted to the GFS temperature and humidity forecast for *t*+1 plus day-*t* observed reanalysis. Multi-day rollouts use observed later-day weather ("perfect prognosis"), labelled as such.
+**Leakage controls.** Pre-fire fuels only (LF2016 plus disturbance before the event year). No future perimeters, detections or post-fire vegetation in inputs. Forecast inputs are restricted to the GFS temperature and humidity forecast for *t*+1 plus day-*t* observed reanalysis. Multi-day rollouts use observed later-day weather ("perfect prognosis"), labelled as such. One residual risk: WildfireSpreadTS's NDVI/EVI2 "last" composite is a 16-day VIIRS VNP13A1 product, and its compositing window can extend past day *t*. These two indices sit in the *fuels* input group, so the all-minus-fuels ablation shows how much the models depend on them.
 
 **Interface.** `data/pilot/manifest.json` lists every event file with SHA-256, grid, days, pairs, split, perimeter coverage and per-channel missingness, plus a channel dictionary (units, source, version, provenance class, resampling). `data/pilot/example-records.json` holds real per-pixel records (event ID, lon/lat, date, all fields, missing list, next-day target, barrier flag). The aligned tensors (`data/pipeline/pilot/*.npz`) are rebuilt locally and kept out of Git.
 
@@ -113,7 +113,7 @@ Rejected for this pilot: NDWS and its variants (no event identity, so no defensi
 Models compared (`pipeline/evaluate.py`):
 - **Persistence**: no growth.
 - **Existing app solver**: a faithful Python port of `lib/fire-model.mjs`, verified against the real JS solver to within 0.05 min (`pipeline/test_pipeline.py`). Run as-is (24 h) and with a horizon fitted on training events.
-- **Rothermel physical baseline** (`pipeline/rothermel.py`, `pipeline/spread.py`): Rothermel (1972) / Albini (1976) surface ROS from the FBFM40 parameters, dead moisture classes, assumed live moisture, Andrews (2012) wind adjustment from canopy, and SRTM slope. Travel time on the 375 m graph. One fitted parameter: the effective burning period per day.
+- **Rothermel physical baseline** (`pipeline/rothermel.py`, `pipeline/spread.py`): Rothermel (1972) / Albini (1976) surface ROS from the FBFM40 parameters, dead moisture classes, assumed live moisture, Andrews (2012) wind adjustment from canopy, and SRTM slope. Travel time on the 375 m graph. One fitted parameter: the effective burning period per day, chosen to maximise new-growth F1 on training events. The cell's *majority* fuel model is used, so a 375 m cell that is mostly non-burnable (urban, agriculture, bare) does not burn even if part of it is vegetated. On the 2021 test events this affects 1.8 % of new-growth detections (2,137 of 119,440, mostly NB9 bare ground). It is not the main limitation; the larger one is that the baseline is surface-only, with no crown fire or spotting, so it spreads slowly in timber-litter fuel models.
 - **Logistic regression**: per-pixel weights plus a learned 9×9 kernel on fire state; a transparent learned correction.
 - **CNN**: a small dilated residual network (16 channels, ~13 km receptive field) on all input groups; a variant also receives the Rothermel score as a "physics prior". Training uses 64×64 crops around day-*t* or day-*t*+1 fire (two per pair, positions fixed once), class-weighted BCE that ignores barrier cells, AdamW and a cosine schedule on CPU. Seed runs differ in initialisation and shuffling.
 - **Ablations**: CNNs retrained with fire state only, fire + each group, and all minus each group. A network is only described as using weather, terrain, fuels or moisture when that group was in its training inputs.
@@ -123,12 +123,32 @@ Models compared (`pipeline/evaluate.py`):
 - **Splits by whole event.** Events within 60 km and overlapping in time (±30 days) form groups that never straddle splits. Test = every group containing a 2021 event (temporal hold-out). Validation = a fixed 20 % of 2018–2020 groups. Training = the rest.
 - **Targets reported separately**: all next-day detections; *new growth* only (pixels outside the area already detected, where persistence cannot score); and cumulative footprint IoU against NIROPS (test) / FEDS (validation) perimeters within the observed incidents' region of interest.
 - **Scoring domain**: pixels within ~10 km (27 cells) of the day-*t* fire. Detections farther away are new ignitions no model here can forecast; their share is reported.
-- **Metrics**: average precision with tied scores grouped (identical to scikit-learn's definition; verified in tests), precision/recall/F1/IoU and area bias at a validation-chosen threshold, 95 % event-cluster bootstrap intervals (AP from 1,000-bin score histograms per event), per-event scores, and 1–3-day rollouts.
+- **Metrics**: average precision with tied scores grouped (identical to scikit-learn's definition; verified in tests), precision/recall/F1/IoU and area bias at a validation-chosen threshold, 95 % event-cluster bootstrap intervals (AP from per-event histograms over 2,000 score-quantile bins; binned-minus-exact AP is recorded), per-event scores, and 1–3-day rollouts.
 - **Moisture**: evaluated separately against the reanalysis; never through fire masks.
+
+## 6a. Changes made after the first full evaluation run
+
+These were made after seeing first-run numbers and are recorded so they can be judged:
+
+1. **Six 2021 test events had been dropped.** LANDFIRE requests for them failed during a network outage (timeouts, DNS failures, and a TLS certificate that did not match `lfps.usgs.gov`; certificate checks were never bypassed). They were reprocessed once the service was reachable, so the test set grew from 22 to 28 events.
+2. **The bootstrap intervals were wrong for the physics baselines.** Their scores, `exp(-arrival/horizon)`, crowd near zero, and fixed-width histogram bins merged them, so some intervals excluded the point estimate. Bins now follow score quantiles. Each result records the difference between binned and exact AP, and a regression test covers the case.
+3. **The physics-baseline horizon fit was degenerate.** Maximising F1 on *all* detections chose the smallest horizon on the grid (0.5 h), which made both solvers identical to persistence. The horizon is now fitted to maximise **new-growth** F1 on training events, over 0.25–48 h, and the full F1 curve is stored with the result.
+
+The neural models, their inputs, thresholds and training settings were **not** changed after seeing test results.
 
 ## 7. Results
 
-See section 7 in `ml/RESULTS_PIPELINE.md` (generated numbers) and the in-app **Evaluation** tab.
+Full tables with intervals are in [`ml/RESULTS_PIPELINE.md`](../ml/RESULTS_PIPELINE.md), generated from `ml/pipeline-results.json`, and in the app's **Evaluation** tab. Test set: 28 events (742 day pairs) from 2021, never seen in training (82 events) or threshold selection (22 events). Brackets are 95 % event-cluster bootstrap intervals.
+
+**Training is valid and the data are sufficient for a pilot, but the gains are narrow.**
+
+- **Ranking next-day detections.** Learned models beat both baselines. Average precision: CNN + Rothermel prior 0.611 [0.577–0.638], CNN on all inputs 0.580 [0.544–0.603], logistic regression 0.483, existing app solver 0.475 [0.452–0.495], Rothermel 0.452, persistence 0.366 [0.337–0.390]. At a single threshold, IoU is only slightly above persistence (0.42–0.44 vs 0.424), because most next-day detections are already burning.
+- **New growth only**, where persistence scores the base rate of 0.010. The best models are fire-state-only CNNs: 0.300 [0.282–0.307], and 0.317 [0.298–0.323] with the Rothermel prior. Then CNN + prior on all inputs 0.301, logistic regression 0.283, app solver 0.255, CNN on all inputs 0.237 [0.201–0.261], Rothermel 0.183 [0.153–0.202].
+- **Inputs.** By the pre-stated rule, an effect counts only if it is larger than the CNN's seed-to-seed spread for both targets. Adding **weather** measurably *hurt* (new-growth AP −0.110). **Terrain, fuels, moisture** and the **Rothermel prior** showed no effect beyond that spread. With 82 training events, these networks learned mainly from fire state. Daily 375 m weather, and fuels assigned from 2016 classes, did not generalise to 2021 fires. This is a property of this pilot, not evidence that weather or fuels don't matter physically.
+- **Against independent perimeters (NIROPS)**, no model beats persistence for next-day cumulative footprint (0.790 vs 0.766–0.780). The VIIRS detection union itself agrees with NIROPS only at IoU 0.784, so day-ahead footprint differences sit inside observation disagreement.
+- **Area.** The existing app solver as-is overpredicts next-day fire area by +1,696 %. With its horizon fitted (1 h), the bias is +40 %. Rothermel with a fitted 24 h burning period is +50 %. In 3-day rollouts the fitted app solver has the best new-area IoU (0.18–0.21), Rothermel overpredicts increasingly (+132 % to +168 %), and the CNN is lower (0.10–0.14) but less biased than Rothermel.
+- **Dead fuel moisture** (103 events, 2018–2020, against the RAWS-assimilated reanalysis): gridMET 100-h MAE 1.71 points; gridMET 1000-h runs 3.7 points drier than the reference. The simple 10-h timelag update is *worse* than carrying the previous day's value (MAE 2.25 vs 1.11). An afternoon-matched variant, added after seeing that, is also worse (2.22). For 100-h, the update and persistence tie (0.49). So the dead-fuel-moisture time-stepper is not validated as an improvement, and the app labels its estimate as modelled.
+- **Not evaluated, because no reference data exist:** live fuel moisture, fuel consumption and remaining fuel.
 
 ## 8. Integration into the simulator
 

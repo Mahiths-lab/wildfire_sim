@@ -84,6 +84,34 @@ def main():
             w(f"| {k} | {f(a['testAP'])}{ci(a['ci']['ap95'])} | {f(a['testNewAP'])}{ci(a['ciNew']['ap95'])} | {f(a['testIoU'])} | {f(nir['footprintIoU']) if nir else '—'} |")
         w("\nRead ablation differences against the seed-to-seed spread of the full CNN above. A group is said to help only if adding it "
           "raises held-out AP by more than that spread and the bootstrap intervals support it.\n")
+        seeds = R["models"].get("cnn_all", {}).get("seedRuns", [])
+        if len(seeds) >= 2 and "fire_only" in R["ablations"]:
+            spread_all = max(r["testAP"] for r in seeds) - min(r["testAP"] for r in seeds)
+            spread_new = max(r["testNewAP"] for r in seeds) - min(r["testNewAP"] for r in seeds)
+            base = R["ablations"]["fire_only"]
+            w(f"**Rule-based reading** (full-CNN seed spread: AP {spread_all:.3f}, new-growth AP {spread_new:.3f}; "
+              f"an effect counts only if it exceeds the spread in the same direction for both targets):\n")
+            for g in ("weather", "terrain", "fuels", "moisture"):
+                add, rem = R["ablations"].get(f"fire+{g}"), R["ablations"].get(f"all-minus-{g}")
+                full = R["models"]["cnn_all"]["seedRuns"]
+                if not add or not rem:
+                    continue
+                d_add = (add["testAP"] - base["testAP"], add["testNewAP"] - base["testNewAP"])
+                full_mean = (sum(r["testAP"] for r in full) / len(full), sum(r["testNewAP"] for r in full) / len(full))
+                d_rem = (full_mean[0] - rem["testAP"], full_mean[1] - rem["testNewAP"])  # gain from having the group
+                def verdict(d):
+                    if d[0] > spread_all and d[1] > spread_new:
+                        return "helps"
+                    if d[0] < -spread_all and d[1] < -spread_new:
+                        return "hurts"
+                    return "not established"
+                w(f"- **{g}**: adding to fire state changes AP by {d_add[0]:+.3f} / new-growth AP {d_add[1]:+.3f} ({verdict(d_add)}); "
+                  f"removing from all inputs costs {d_rem[0]:+.3f} / {d_rem[1]:+.3f} ({verdict(d_rem)}).")
+            p = R["ablations"].get("fire+physics_prior")
+            if p:
+                d = (p["testAP"] - base["testAP"], p["testNewAP"] - base["testNewAP"])
+                w(f"- **Rothermel prior**: adding to fire state changes AP by {d[0]:+.3f} / new-growth AP {d[1]:+.3f}.")
+            w("")
     if R.get("rollout"):
         w("## Multi-day rollouts (test events)\n")
         w("| Model | Day 1 new-area IoU / bias | Day 2 | Day 3 | NIROPS footprint IoU day 1 / 2 / 3 |")
@@ -97,16 +125,13 @@ def main():
         d1 = next(iter(v for k, v in R["rollout"].items() if not k.startswith("_")))["day1"]
         w(f"\nStarts: {d1['starts']} across {d1['events']} test events. {R['rollout']['_note']}\n")
     if R.get("observationAgreement"):
-        w("## Agreement between observation types
-")
+        w("## Agreement between observation types\n")
         w("| Perimeter source | Days | Events | IoU with VIIRS detection union | Detection / perimeter area |")
         w("|---|---|---|---|---|")
         for k, o in R["observationAgreement"].items():
             if not k.startswith("_"):
                 w(f"| {k.upper()} | {o['days']} | {o['events']} | {f(o['iou'])} | {f(o['detectionToPerimeterAreaRatio'], 2)} |")
-        w(f"
-{R['observationAgreement']['_note']} Model footprint IoUs against NIROPS should be read against this agreement.
-")
+        w(f"\n{R['observationAgreement']['_note']} Model footprint IoUs against NIROPS should be read against this agreement.\n")
     if R.get("moisture"):
         w("## Dead fuel moisture checks (separate from spread)\n")
         w("| Comparison | MAE (% dry mass) | Bias | r | Pixel-days | Events |")

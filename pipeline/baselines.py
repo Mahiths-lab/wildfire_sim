@@ -22,7 +22,7 @@ import numpy as np
 
 from . import spread
 
-HORIZONS_H = [0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24]
+HORIZONS_H = [0.25, 0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 36, 48]  # physics cache stores arrivals up to 48 h
 
 
 def persistence(ev, t):

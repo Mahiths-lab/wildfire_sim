@@ -1,0 +1,2402 @@
+{
+ "createdAt": "2026-12-02T05:48:11+00:00",
+ "events": {
+  "train": 82,
+  "val": 22,
+  "test": 28
+ },
+ "eventIds": {
+  "train": [
+   "2018/fire_21458798",
+   "2018/fire_21458806",
+   "2018/fire_21538827",
+   "2018/fire_21748766",
+   "2018/fire_21804577",
+   "2018/fire_21804582",
+   "2018/fire_21889717",
+   "2018/fire_21889719",
+   "2018/fire_21889734",
+   "2018/fire_21889744",
+   "2018/fire_21889754",
+   "2018/fire_21889763",
+   "2018/fire_21889826",
+   "2018/fire_21997770",
+   "2018/fire_21997775",
+   "2018/fire_21997854",
+   "2018/fire_22141195",
+   "2018/fire_22257911",
+   "2018/fire_22257961",
+   "2018/fire_22343661",
+   "2018/fire_22343666",
+   "2018/fire_22343688",
+   "2018/fire_22343689",
+   "2019/fire_23036523",
+   "2019/fire_23300665",
+   "2019/fire_23300668",
+   "2019/fire_23300669",
+   "2019/fire_23300689",
+   "2019/fire_23300699",
+   "2019/fire_23300712",
+   "2019/fire_23300744",
+   "2019/fire_23410594",
+   "2019/fire_23410616",
+   "2019/fire_23410617",
+   "2019/fire_23410619",
+   "2020/fire_23756984",
+   "2020/fire_24103584",
+   "2020/fire_24103590",
+   "2020/fire_24191347",
+   "2020/fire_24191360",
+   "2020/fire_24191395",
+   "2020/fire_24191402",
+   "2020/fire_24191418",
+   "2020/fire_24332592",
+   "2020/fire_24332622",
+   "2020/fire_24332628",
+   "2020/fire_24332647",
+   "2020/fire_24332676",
+   "2020/fire_24332700",
+   "2020/fire_24332702",
+   "2020/fire_24332704",
+   "2020/fire_24332728",
+   "2020/fire_24332731",
+   "2020/fire_24332760",
+   "2020/fire_24332761",
+   "2020/fire_24332763",
+   "2020/fire_24332764",
+   "2020/fire_24332768",
+   "2020/fire_24332779",
+   "2020/fire_24332783",
+   "2020/fire_24332787",
+   "2020/fire_24332791",
+   "2020/fire_24461328",
+   "2020/fire_24461347",
+   "2020/fire_24461421",
+   "2020/fire_24461607",
+   "2020/fire_24461618",
+   "2020/fire_24461623",
+   "2020/fire_24461771",
+   "2020/fire_24461780",
+   "2020/fire_24604435",
+   "2020/fire_24604462",
+   "2020/fire_24604463",
+   "2020/fire_24695413",
+   "2020/fire_24695430",
+   "2020/fire_24695442",
+   "2020/fire_24695447",
+   "2020/fire_24695497",
+   "2020/fire_24695557",
+   "2020/fire_24695566",
+   "2020/fire_24695584",
+   "2020/fire_24695627"
+  ],
+  "val": [
+   "2018/fire_21458836",
+   "2018/fire_21804572",
+   "2018/fire_21804588",
+   "2018/fire_21804590",
+   "2018/fire_21889779",
+   "2018/fire_21889798",
+   "2018/fire_21997828",
+   "2018/fire_21997844",
+   "2018/fire_21997864",
+   "2018/fire_22141243",
+   "2019/fire_22863125",
+   "2019/fire_23410601",
+   "2020/fire_24025601",
+   "2020/fire_24103561",
+   "2020/fire_24191357",
+   "2020/fire_24191384",
+   "2020/fire_24191393",
+   "2020/fire_24332591",
+   "2020/fire_24332600",
+   "2020/fire_24332608",
+   "2020/fire_24332732",
+   "2020/fire_24332746"
+  ],
+  "test": [
+   "2021/fire_24935867",
+   "2021/fire_24935874",
+   "2021/fire_24935885",
+   "2021/fire_25204812",
+   "2021/fire_25204815",
+   "2021/fire_25204820",
+   "2021/fire_25204848",
+   "2021/fire_25294687",
+   "2021/fire_25294691",
+   "2021/fire_25294692",
+   "2021/fire_25294706",
+   "2021/fire_25294714",
+   "2021/fire_25294735",
+   "2021/fire_25294746",
+   "2021/fire_25294754",
+   "2021/fire_25410444",
+   "2021/fire_25410445",
+   "2021/fire_25410483",
+   "2021/fire_25410659",
+   "2021/fire_25410700",
+   "2021/fire_25410735",
+   "2021/fire_25410746",
+   "2021/fire_25547912",
+   "2021/fire_25547988",
+   "2021/fire_25548047",
+   "2021/fire_25548063",
+   "2021/fire_25548074",
+   "2021/fire_25639187"
+  ]
+ },
+ "pairs": {
+  "train": 1352,
+  "val": 375,
+  "test": 742
+ },
+ "target": "VIIRS active-fire detections on day t+1, 375 m (WildfireSpreadTS)",
+ "models": {
+  "persistence": {
+   "threshold": 0.5,
+   "test": {
+    "ap": 0.36558958218827997,
+    "baseRate": 0.02732510580223816,
+    "precision": 0.585671772998114,
+    "recall": 0.6058323551654226,
+    "f1": 0.5955815027451696,
+    "iou": 0.4240769428125112,
+    "areaBias": 0.03442300465345019,
+    "pairs": 742,
+    "events": 28,
+    "positives": 431078
+   },
+   "testNew": {
+    "ap": 0.009681702149493947,
+    "baseRate": 0.009681702149493947,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "iou": 0.0,
+    "areaBias": -1.0,
+    "pairs": 742,
+    "events": 28,
+    "positives": 117741
+   },
+   "ci": {
+    "ap95": [
+     0.3365,
+     0.3901
+    ],
+    "iou95": [
+     0.3997,
+     0.4455
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2,
+    "binnedMinusExactAP": 0.0
+   },
+   "ciNew": {
+    "ap95": [
+     0.0078,
+     0.0113
+    ],
+    "iou95": [
+     0.0,
+     0.0
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1,
+    "binnedMinusExactAP": 0.0
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7900816405082924,
+     "growthAreaBias": -1.0,
+     "observedGrowthPixels": 152657
+    }
+   },
+   "domain": {
+    "positivesOutsideDomain": 1699,
+    "positivesTotal": 432777
+   },
+   "valPerimeter": {
+    "nirops": {
+     "pairs": 151,
+     "events": 8,
+     "footprintIoU": 0.7370429471850081,
+     "growthAreaBias": -1.0,
+     "observedGrowthPixels": 19410
+    },
+    "feds": {
+     "pairs": 318,
+     "events": 19,
+     "footprintIoU": 0.7719616347158442,
+     "growthAreaBias": -1.0,
+     "observedGrowthPixels": 29822
+    }
+   }
+  },
+  "app_solver_as_is_24h": {
+   "threshold": 0.36787844117144236,
+   "test": {
+    "ap": 0.4753215537278644,
+    "baseRate": 0.02732510580223816,
+    "precision": 0.048848211422962785,
+    "recall": 0.8775418833714548,
+    "f1": 0.09254492614355204,
+    "iou": 0.048517486682633566,
+    "areaBias": 16.964667647154343,
+    "pairs": 742,
+    "events": 28,
+    "positives": 431078
+   },
+   "testNew": {
+    "ap": 0.25463339784595784,
+    "baseRate": 0.009681702149493947,
+    "precision": 0.01604876562291046,
+    "recall": 0.9947936572646742,
+    "f1": 0.03158793079339164,
+    "iou": 0.01604741775746352,
+    "areaBias": 60.98568043417331,
+    "pairs": 742,
+    "events": 28,
+    "positives": 117741
+   },
+   "ci": {
+    "ap95": [
+     0.4516,
+     0.4947
+    ],
+    "iou95": [
+     0.0424,
+     0.0549
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1247,
+    "binnedMinusExactAP": -0.00038
+   },
+   "ciNew": {
+    "ap95": [
+     0.2344,
+     0.2726
+    ],
+    "iou95": [
+     0.0135,
+     0.0198
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1617,
+    "binnedMinusExactAP": -0.00286
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.35833225516474815,
+     "growthAreaBias": 29.976961423321566,
+     "observedGrowthPixels": 152657
+    }
+   },
+   "domain": {
+    "positivesOutsideDomain": 1699,
+    "positivesTotal": 432777
+   },
+   "valPerimeter": {
+    "nirops": {
+     "pairs": 151,
+     "events": 8,
+     "footprintIoU": 0.329731935787872,
+     "growthAreaBias": 32.08974755280783,
+     "observedGrowthPixels": 19410
+    },
+    "feds": {
+     "pairs": 318,
+     "events": 19,
+     "footprintIoU": 0.31082405449203515,
+     "growthAreaBias": 43.71715512038093,
+     "observedGrowthPixels": 29822
+    }
+   }
+  },
+  "app_solver_fitted_horizon": {
+   "threshold": 0.36787844117144236,
+   "test": {
+    "ap": 0.4753215537278644,
+    "baseRate": 0.02732510580223816,
+    "precision": 0.5108408687260924,
+    "recall": 0.7159353991621006,
+    "f1": 0.5962441087800067,
+    "iou": 0.42474914086509413,
+    "areaBias": 0.4014841861565656,
+    "pairs": 742,
+    "events": 28,
+    "positives": 431078
+   },
+   "testNew": {
+    "ap": 0.25463339784595784,
+    "baseRate": 0.009681702149493947,
+    "precision": 0.2999582890944942,
+    "recall": 0.40311361377939714,
+    "f1": 0.3439684316944049,
+    "iou": 0.20770644610739136,
+    "areaBias": 0.3438988967309603,
+    "pairs": 742,
+    "events": 28,
+    "positives": 117741
+   },
+   "ci": {
+    "ap95": [
+     0.4516,
+     0.4947
+    ],
+    "iou95": [
+     0.4069,
+     0.4383
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1247,
+    "binnedMinusExactAP": -0.00038
+   },
+   "ciNew": {
+    "ap95": [
+     0.2344,
+     0.2726
+    ],
+    "iou95": [
+     0.1979,
+     0.2144
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1617,
+    "binnedMinusExactAP": -0.00286
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7720951421264122,
+     "growthAreaBias": -0.1506776629961286,
+     "observedGrowthPixels": 152657
+    }
+   },
+   "domain": {
+    "positivesOutsideDomain": 1699,
+    "positivesTotal": 432777
+   },
+   "valPerimeter": {
+    "nirops": {
+     "pairs": 151,
+     "events": 8,
+     "footprintIoU": 0.7302953907624982,
+     "growthAreaBias": -0.32442040185471405,
+     "observedGrowthPixels": 19410
+    },
+    "feds": {
+     "pairs": 318,
+     "events": 19,
+     "footprintIoU": 0.77453786188241,
+     "growthAreaBias": -0.1706458319361545,
+     "observedGrowthPixels": 29822
+    }
+   },
+   "fit": {
+    "horizonH": 1,
+    "trainNewGrowthF1": 0.2789663079134165,
+    "trainPairs": 1352,
+    "newGrowthF1ByHorizonH": {
+     "0.25": 0.0231,
+     "0.5": 0.163,
+     "1": 0.279,
+     "2": 0.2602,
+     "3": 0.2099,
+     "4": 0.1693,
+     "6": 0.1167,
+     "8": 0.0862,
+     "12": 0.0537,
+     "16": 0.0376,
+     "24": 0.0225,
+     "36": 0.014,
+     "48": 0.0105
+    }
+   }
+  },
+  "rothermel": {
+   "threshold": 0.36787844117144236,
+   "test": {
+    "ap": 0.45214042898136364,
+    "baseRate": 0.02732510580223816,
+    "precision": 0.48331507567926185,
+    "recall": 0.7266689555022525,
+    "f1": 0.5805201592278783,
+    "iou": 0.40896682189731276,
+    "areaBias": 0.5035098056500216,
+    "pairs": 742,
+    "events": 28,
+    "positives": 431078
+   },
+   "testNew": {
+    "ap": 0.182618687134736,
+    "baseRate": 0.009681702149493947,
+    "precision": 0.25759965976470356,
+    "recall": 0.4424117342302172,
+    "f1": 0.32560930633778606,
+    "iou": 0.19446435504584417,
+    "areaBias": 0.7174391248588002,
+    "pairs": 742,
+    "events": 28,
+    "positives": 117741
+   },
+   "ci": {
+    "ap95": [
+     0.4212,
+     0.4755
+    ],
+    "iou95": [
+     0.3831,
+     0.4256
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 65,
+    "binnedMinusExactAP": -0.00062
+   },
+   "ciNew": {
+    "ap95": [
+     0.1534,
+     0.2022
+    ],
+    "iou95": [
+     0.173,
+     0.2071
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 84,
+    "binnedMinusExactAP": -0.00059
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7663190430492048,
+     "growthAreaBias": 0.056034115697282144,
+     "observedGrowthPixels": 152657
+    }
+   },
+   "domain": {
+    "positivesOutsideDomain": 1699,
+    "positivesTotal": 432777
+   },
+   "valPerimeter": {
+    "nirops": {
+     "pairs": 151,
+     "events": 8,
+     "footprintIoU": 0.7124803288019822,
+     "growthAreaBias": 0.48938691396187534,
+     "observedGrowthPixels": 19410
+    },
+    "feds": {
+     "pairs": 318,
+     "events": 19,
+     "footprintIoU": 0.7600548650847908,
+     "growthAreaBias": 0.4571457313392797,
+     "observedGrowthPixels": 29822
+    }
+   },
+   "fit": {
+    "burningPeriodH": 24,
+    "trainNewGrowthF1": 0.2431471795928586,
+    "trainPairs": 1352,
+    "newGrowthF1ByHorizonH": {
+     "0.25": 0.0,
+     "0.5": 0.0006,
+     "1": 0.0067,
+     "2": 0.0217,
+     "3": 0.039,
+     "4": 0.0551,
+     "6": 0.0905,
+     "8": 0.128,
+     "12": 0.1951,
+     "16": 0.2301,
+     "24": 0.2431,
+     "36": 0.2128,
+     "48": 0.1812
+    },
+    "assumptions": {
+     "liveHerbPct": 60,
+     "liveWoodyPct": 90
+    }
+   }
+  },
+  "logistic_all": {
+   "threshold": 0.7748833309246022,
+   "test": {
+    "ap": 0.48270042594053647,
+    "baseRate": 0.02732510580223816,
+    "precision": 0.4772534448522775,
+    "recall": 0.7359665768144048,
+    "f1": 0.5790253668881714,
+    "iou": 0.40748466115834103,
+    "areaBias": 0.5420875108449051,
+    "pairs": 742,
+    "events": 28,
+    "positives": 431078
+   },
+   "testNew": {
+    "ap": 0.28309231034182786,
+    "baseRate": 0.009681702149493947,
+    "precision": 0.36823196344221687,
+    "recall": 0.40652788748184576,
+    "f1": 0.3864334529542601,
+    "iou": 0.23949024827130722,
+    "areaBias": 0.10399945643403742,
+    "pairs": 742,
+    "events": 28,
+    "positives": 117741
+   },
+   "ci": {
+    "ap95": [
+     0.4452,
+     0.5205
+    ],
+    "iou95": [
+     0.39,
+     0.4239
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": 0.00105
+   },
+   "ciNew": {
+    "ap95": [
+     0.2608,
+     0.294
+    ],
+    "iou95": [
+     0.2293,
+     0.2468
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00272
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7762788237162515,
+     "growthAreaBias": -0.2780088695572427,
+     "observedGrowthPixels": 152657
+    }
+   },
+   "domain": {
+    "positivesOutsideDomain": 1699,
+    "positivesTotal": 432777
+   },
+   "valPerimeter": {
+    "nirops": {
+     "pairs": 151,
+     "events": 8,
+     "footprintIoU": 0.7377103099859008,
+     "growthAreaBias": -0.626275115919629,
+     "observedGrowthPixels": 19410
+    },
+    "feds": {
+     "pairs": 318,
+     "events": 19,
+     "footprintIoU": 0.7801656619714076,
+     "growthAreaBias": -0.5752799946348334,
+     "observedGrowthPixels": 29822
+    }
+   },
+   "val": {
+    "ap": 0.36630560482038194,
+    "baseRate": 0.014132755688054891,
+    "precision": 0.441008941735524,
+    "recall": 0.5834140181014523,
+    "f1": 0.5023136122555001,
+    "iou": 0.335393054491187,
+    "areaBias": 0.3229074580790009,
+    "pairs": 375,
+    "events": 22,
+    "positives": 71265
+   },
+   "groups": [
+    "fire",
+    "weather",
+    "terrain",
+    "fuels",
+    "moisture"
+   ],
+   "physicsPrior": false,
+   "channels": [
+    "active_fire",
+    "burned_so_far",
+    "wind_u_ms",
+    "wind_v_ms",
+    "tmax_c",
+    "tmin_c",
+    "precip_mm",
+    "specific_humidity",
+    "rh_min_pct",
+    "rh_max_pct",
+    "vpd_kpa",
+    "srad_wm2",
+    "fcst_temp_c",
+    "fcst_specific_humidity",
+    "pdsi",
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "frac_NB",
+    "frac_GR",
+    "frac_GS",
+    "frac_SH",
+    "frac_TU",
+    "frac_TL",
+    "frac_SB",
+    "frac_water",
+    "sb40_total_load_kg_m2",
+    "sb40_dead_load_kg_m2",
+    "sb40_live_load_kg_m2",
+    "sb40_depth_m",
+    "lf_cc",
+    "lf_ch",
+    "lf_cbh",
+    "lf_cbd",
+    "disturbed_since_2017_frac",
+    "ndvi",
+    "evi2",
+    "fm100_pct",
+    "fm1000_pct",
+    "fm1h_emc_est_pct",
+    "erc",
+    "any_missing"
+   ],
+   "seed": 0,
+   "epochs": 6,
+   "trainCrops": 2700,
+   "trainLoss": [
+    0.9007,
+    0.717,
+    0.6792,
+    0.6634,
+    0.657,
+    0.6541
+   ],
+   "featureNames": [
+    "active_fire",
+    "burned_so_far",
+    "wind_u_ms",
+    "wind_v_ms",
+    "tmax_c",
+    "tmin_c",
+    "precip_mm",
+    "specific_humidity",
+    "rh_min_pct",
+    "rh_max_pct",
+    "vpd_kpa",
+    "srad_wm2",
+    "fcst_temp_c",
+    "fcst_specific_humidity",
+    "pdsi",
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "frac_NB",
+    "frac_GR",
+    "frac_GS",
+    "frac_SH",
+    "frac_TU",
+    "frac_TL",
+    "frac_SB",
+    "frac_water",
+    "sb40_total_load_kg_m2",
+    "sb40_dead_load_kg_m2",
+    "sb40_live_load_kg_m2",
+    "sb40_depth_m",
+    "lf_cc",
+    "lf_ch",
+    "lf_cbh",
+    "lf_cbd",
+    "disturbed_since_2017_frac",
+    "ndvi",
+    "evi2",
+    "fm100_pct",
+    "fm1000_pct",
+    "fm1h_emc_est_pct",
+    "erc"
+   ],
+   "normStats": {
+    "active_fire": [
+     0.0,
+     1.0
+    ],
+    "burned_so_far": [
+     0.0,
+     1.0
+    ],
+    "wind_u_ms": [
+     1.494140625,
+     2.2370205272881134
+    ],
+    "wind_v_ms": [
+     0.70166015625,
+     2.658195908015495
+    ],
+    "tmax_c": [
+     27.34375,
+     7.92770048371654
+    ],
+    "tmin_c": [
+     11.953125,
+     6.777452969160039
+    ],
+    "precip_mm": [
+     0.0,
+     2.734385688965245
+    ],
+    "specific_humidity": [
+     0.005489349365234375,
+     0.002523969023019839
+    ],
+    "rh_min_pct": [
+     18.09375,
+     14.948731255929367
+    ],
+    "rh_max_pct": [
+     57.3125,
+     22.99714959262818
+    ],
+    "vpd_kpa": [
+     1.7099609375,
+     0.9715032515495055
+    ],
+    "srad_wm2": [
+     258.5,
+     79.84028167254097
+    ],
+    "fcst_temp_c": [
+     19.71875,
+     7.016616478945375
+    ],
+    "fcst_specific_humidity": [
+     0.00508880615234375,
+     0.0019403770311865222
+    ],
+    "pdsi": [
+     -1.6796875,
+     2.064182349746589
+    ],
+    "elevation_m": [
+     793.0,
+     765.6376021116758
+    ],
+    "slope_deg": [
+     4.7393553256988525,
+     6.642665146738082
+    ],
+    "aspect_sin": [
+     -8.742277657347586e-08,
+     0.716115566363758
+    ],
+    "aspect_cos": [
+     -0.05818653479218483,
+     0.696549807985883
+    ],
+    "frac_NB": [
+     0.0076913065277040005,
+     0.3276422369310685
+    ],
+    "frac_GR": [
+     0.052032243460416794,
+     0.31327943676813935
+    ],
+    "frac_GS": [
+     0.0993671789765358,
+     0.28122106456895185
+    ],
+    "frac_SH": [
+     0.0,
+     0.18998063421225198
+    ],
+    "frac_TU": [
+     0.0,
+     0.26107657663210504
+    ],
+    "frac_TL": [
+     0.009709151461720467,
+     0.19987707788952883
+    ],
+    "frac_SB": [
+     0.0,
+     0.0034506434569767396
+    ],
+    "frac_water": [
+     0.0,
+     0.16296836076349358
+    ],
+    "sb40_total_load_kg_m2": [
+     0.5931740999221802,
+     0.9213362013179752
+    ],
+    "sb40_dead_load_kg_m2": [
+     0.29446400701999664,
+     0.782835124308793
+    ],
+    "sb40_live_load_kg_m2": [
+     0.25682175159454346,
+     0.1849549641694896
+    ],
+    "sb40_depth_m": [
+     0.295869380235672,
+     0.27926009217619513
+    ],
+    "lf_cc": [
+     5.316364526748657,
+     20.592543352183554
+    ],
+    "lf_ch": [
+     2.5711408853530884,
+     9.8680673155459
+    ],
+    "lf_cbh": [
+     0.2973620593547821,
+     1.6634445441013912
+    ],
+    "lf_cbd": [
+     0.006261401576921344,
+     0.043706950018008034
+    ],
+    "disturbed_since_2017_frac": [
+     0.0,
+     0.25061637636994394
+    ],
+    "ndvi": [
+     4168.0,
+     2158.834654246448
+    ],
+    "evi2": [
+     2068.0,
+     1073.8541947658553
+    ],
+    "fm100_pct": [
+     7.6015625,
+     4.208800145280066
+    ],
+    "fm1000_pct": [
+     8.3984375,
+     3.348829541526777
+    ],
+    "fm1h_emc_est_pct": [
+     3.908203125,
+     2.7289319038089865
+    ],
+    "erc": [
+     71.0,
+     20.511976049540824
+    ]
+   },
+   "priorHorizonH": null,
+   "seedRuns": [
+    {
+     "seed": 0,
+     "testAP": 0.48270042594053647,
+     "testIoU": 0.40748466115834103,
+     "testNewAP": 0.28309231034182786
+    }
+   ]
+  },
+  "cnn_all": {
+   "threshold": 0.9296484836445584,
+   "test": {
+    "ap": 0.580117765320415,
+    "baseRate": 0.02732510580223816,
+    "precision": 0.5597204967662318,
+    "recall": 0.6291807979066434,
+    "f1": 0.5924215750088462,
+    "iou": 0.420879976909684,
+    "areaBias": 0.12409819104663193,
+    "pairs": 742,
+    "events": 28,
+    "positives": 431078
+   },
+   "testNew": {
+    "ap": 0.23745581148897452,
+    "baseRate": 0.009681702149493947,
+    "precision": 0.32069945054404986,
+    "recall": 0.27710822907908034,
+    "f1": 0.2973145372201314,
+    "iou": 0.17461506762072454,
+    "areaBias": -0.13592546351738138,
+    "pairs": 742,
+    "events": 28,
+    "positives": 117741
+   },
+   "ci": {
+    "ap95": [
+     0.5441,
+     0.6033
+    ],
+    "iou95": [
+     0.3963,
+     0.4422
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00193
+   },
+   "ciNew": {
+    "ap95": [
+     0.2008,
+     0.2614
+    ],
+    "iou95": [
+     0.1588,
+     0.1863
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00422
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7800538497255226,
+     "growthAreaBias": -0.49279757888599934,
+     "observedGrowthPixels": 152657
+    }
+   },
+   "domain": {
+    "positivesOutsideDomain": 1699,
+    "positivesTotal": 432777
+   },
+   "valPerimeter": {
+    "nirops": {
+     "pairs": 151,
+     "events": 8,
+     "footprintIoU": 0.7218320800447455,
+     "growthAreaBias": -0.14214322514167954,
+     "observedGrowthPixels": 19410
+    },
+    "feds": {
+     "pairs": 318,
+     "events": 19,
+     "footprintIoU": 0.7681220366690458,
+     "growthAreaBias": -0.19522500167661458,
+     "observedGrowthPixels": 29822
+    }
+   },
+   "val": {
+    "ap": 0.46229473439365465,
+    "baseRate": 0.014132755688054891,
+    "precision": 0.4350583917604506,
+    "recall": 0.5755419911597558,
+    "f1": 0.49553587609186794,
+    "iou": 0.32937699757480365,
+    "areaBias": 0.3229074580790009,
+    "pairs": 375,
+    "events": 22,
+    "positives": 71265
+   },
+   "groups": [
+    "fire",
+    "weather",
+    "terrain",
+    "fuels",
+    "moisture"
+   ],
+   "physicsPrior": false,
+   "channels": [
+    "active_fire",
+    "burned_so_far",
+    "wind_u_ms",
+    "wind_v_ms",
+    "tmax_c",
+    "tmin_c",
+    "precip_mm",
+    "specific_humidity",
+    "rh_min_pct",
+    "rh_max_pct",
+    "vpd_kpa",
+    "srad_wm2",
+    "fcst_temp_c",
+    "fcst_specific_humidity",
+    "pdsi",
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "frac_NB",
+    "frac_GR",
+    "frac_GS",
+    "frac_SH",
+    "frac_TU",
+    "frac_TL",
+    "frac_SB",
+    "frac_water",
+    "sb40_total_load_kg_m2",
+    "sb40_dead_load_kg_m2",
+    "sb40_live_load_kg_m2",
+    "sb40_depth_m",
+    "lf_cc",
+    "lf_ch",
+    "lf_cbh",
+    "lf_cbd",
+    "disturbed_since_2017_frac",
+    "ndvi",
+    "evi2",
+    "fm100_pct",
+    "fm1000_pct",
+    "fm1h_emc_est_pct",
+    "erc",
+    "any_missing"
+   ],
+   "seed": 0,
+   "epochs": 6,
+   "trainCrops": 2700,
+   "trainLoss": [
+    0.8148,
+    0.5732,
+    0.5129,
+    0.4749,
+    0.4389,
+    0.423
+   ],
+   "featureNames": [
+    "active_fire",
+    "burned_so_far",
+    "wind_u_ms",
+    "wind_v_ms",
+    "tmax_c",
+    "tmin_c",
+    "precip_mm",
+    "specific_humidity",
+    "rh_min_pct",
+    "rh_max_pct",
+    "vpd_kpa",
+    "srad_wm2",
+    "fcst_temp_c",
+    "fcst_specific_humidity",
+    "pdsi",
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "frac_NB",
+    "frac_GR",
+    "frac_GS",
+    "frac_SH",
+    "frac_TU",
+    "frac_TL",
+    "frac_SB",
+    "frac_water",
+    "sb40_total_load_kg_m2",
+    "sb40_dead_load_kg_m2",
+    "sb40_live_load_kg_m2",
+    "sb40_depth_m",
+    "lf_cc",
+    "lf_ch",
+    "lf_cbh",
+    "lf_cbd",
+    "disturbed_since_2017_frac",
+    "ndvi",
+    "evi2",
+    "fm100_pct",
+    "fm1000_pct",
+    "fm1h_emc_est_pct",
+    "erc"
+   ],
+   "normStats": {
+    "active_fire": [
+     0.0,
+     1.0
+    ],
+    "burned_so_far": [
+     0.0,
+     1.0
+    ],
+    "wind_u_ms": [
+     1.494140625,
+     2.2370205272881134
+    ],
+    "wind_v_ms": [
+     0.70166015625,
+     2.658195908015495
+    ],
+    "tmax_c": [
+     27.34375,
+     7.92770048371654
+    ],
+    "tmin_c": [
+     11.953125,
+     6.777452969160039
+    ],
+    "precip_mm": [
+     0.0,
+     2.734385688965245
+    ],
+    "specific_humidity": [
+     0.005489349365234375,
+     0.002523969023019839
+    ],
+    "rh_min_pct": [
+     18.09375,
+     14.948731255929367
+    ],
+    "rh_max_pct": [
+     57.3125,
+     22.99714959262818
+    ],
+    "vpd_kpa": [
+     1.7099609375,
+     0.9715032515495055
+    ],
+    "srad_wm2": [
+     258.5,
+     79.84028167254097
+    ],
+    "fcst_temp_c": [
+     19.71875,
+     7.016616478945375
+    ],
+    "fcst_specific_humidity": [
+     0.00508880615234375,
+     0.0019403770311865222
+    ],
+    "pdsi": [
+     -1.6796875,
+     2.064182349746589
+    ],
+    "elevation_m": [
+     793.0,
+     765.6376021116758
+    ],
+    "slope_deg": [
+     4.7393553256988525,
+     6.642665146738082
+    ],
+    "aspect_sin": [
+     -8.742277657347586e-08,
+     0.716115566363758
+    ],
+    "aspect_cos": [
+     -0.05818653479218483,
+     0.696549807985883
+    ],
+    "frac_NB": [
+     0.0076913065277040005,
+     0.3276422369310685
+    ],
+    "frac_GR": [
+     0.052032243460416794,
+     0.31327943676813935
+    ],
+    "frac_GS": [
+     0.0993671789765358,
+     0.28122106456895185
+    ],
+    "frac_SH": [
+     0.0,
+     0.18998063421225198
+    ],
+    "frac_TU": [
+     0.0,
+     0.26107657663210504
+    ],
+    "frac_TL": [
+     0.009709151461720467,
+     0.19987707788952883
+    ],
+    "frac_SB": [
+     0.0,
+     0.0034506434569767396
+    ],
+    "frac_water": [
+     0.0,
+     0.16296836076349358
+    ],
+    "sb40_total_load_kg_m2": [
+     0.5931740999221802,
+     0.9213362013179752
+    ],
+    "sb40_dead_load_kg_m2": [
+     0.29446400701999664,
+     0.782835124308793
+    ],
+    "sb40_live_load_kg_m2": [
+     0.25682175159454346,
+     0.1849549641694896
+    ],
+    "sb40_depth_m": [
+     0.295869380235672,
+     0.27926009217619513
+    ],
+    "lf_cc": [
+     5.316364526748657,
+     20.592543352183554
+    ],
+    "lf_ch": [
+     2.5711408853530884,
+     9.8680673155459
+    ],
+    "lf_cbh": [
+     0.2973620593547821,
+     1.6634445441013912
+    ],
+    "lf_cbd": [
+     0.006261401576921344,
+     0.043706950018008034
+    ],
+    "disturbed_since_2017_frac": [
+     0.0,
+     0.25061637636994394
+    ],
+    "ndvi": [
+     4168.0,
+     2158.834654246448
+    ],
+    "evi2": [
+     2068.0,
+     1073.8541947658553
+    ],
+    "fm100_pct": [
+     7.6015625,
+     4.208800145280066
+    ],
+    "fm1000_pct": [
+     8.3984375,
+     3.348829541526777
+    ],
+    "fm1h_emc_est_pct": [
+     3.908203125,
+     2.7289319038089865
+    ],
+    "erc": [
+     71.0,
+     20.511976049540824
+    ]
+   },
+   "priorHorizonH": null,
+   "seedRuns": [
+    {
+     "seed": 0,
+     "testAP": 0.580117765320415,
+     "testIoU": 0.420879976909684,
+     "testNewAP": 0.23745581148897452
+    },
+    {
+     "seed": 1,
+     "testAP": 0.6013769642333784,
+     "testIoU": 0.44120084849563934,
+     "testNewAP": 0.2891122116065765
+    },
+    {
+     "seed": 2,
+     "testAP": 0.5962528811796214,
+     "testIoU": 0.4330951117620053,
+     "testNewAP": 0.28390611553019557
+    }
+   ]
+  },
+  "cnn_all_plus_physics": {
+   "threshold": 0.8980277938933321,
+   "test": {
+    "ap": 0.6112835217716402,
+    "baseRate": 0.02732510580223816,
+    "precision": 0.5310515669481854,
+    "recall": 0.7265552869782267,
+    "f1": 0.6136072213977499,
+    "iou": 0.4425926266121955,
+    "areaBias": 0.36814451213005533,
+    "pairs": 742,
+    "events": 28,
+    "positives": 431078
+   },
+   "testNew": {
+    "ap": 0.3011279754791315,
+    "baseRate": 0.009681702149493947,
+    "precision": 0.34112308194580476,
+    "recall": 0.4437111966095073,
+    "f1": 0.3857123344813966,
+    "iou": 0.23893655555962096,
+    "areaBias": 0.3007363620149311,
+    "pairs": 742,
+    "events": 28,
+    "positives": 117741
+   },
+   "ci": {
+    "ap95": [
+     0.5769,
+     0.6379
+    ],
+    "iou95": [
+     0.4249,
+     0.4572
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00219
+   },
+   "ciNew": {
+    "ap95": [
+     0.2797,
+     0.3101
+    ],
+    "iou95": [
+     0.2266,
+     0.2466
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.0042
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.772887945930094,
+     "growthAreaBias": -0.16225918234997413,
+     "observedGrowthPixels": 152657
+    }
+   },
+   "domain": {
+    "positivesOutsideDomain": 1699,
+    "positivesTotal": 432777
+   },
+   "valPerimeter": {
+    "nirops": {
+     "pairs": 151,
+     "events": 8,
+     "footprintIoU": 0.725052766340265,
+     "growthAreaBias": -0.3704276146316332,
+     "observedGrowthPixels": 19410
+    },
+    "feds": {
+     "pairs": 318,
+     "events": 19,
+     "footprintIoU": 0.7703095178823334,
+     "growthAreaBias": -0.22205083495406075,
+     "observedGrowthPixels": 29822
+    }
+   },
+   "val": {
+    "ap": 0.4980467785738317,
+    "baseRate": 0.014132755688054891,
+    "precision": 0.4584150959406854,
+    "recall": 0.6064407493159335,
+    "f1": 0.5221393966485847,
+    "iou": 0.3533076092998921,
+    "areaBias": 0.3229074580790009,
+    "pairs": 375,
+    "events": 22,
+    "positives": 71265
+   },
+   "groups": [
+    "fire",
+    "weather",
+    "terrain",
+    "fuels",
+    "moisture"
+   ],
+   "physicsPrior": true,
+   "channels": [
+    "active_fire",
+    "burned_so_far",
+    "wind_u_ms",
+    "wind_v_ms",
+    "tmax_c",
+    "tmin_c",
+    "precip_mm",
+    "specific_humidity",
+    "rh_min_pct",
+    "rh_max_pct",
+    "vpd_kpa",
+    "srad_wm2",
+    "fcst_temp_c",
+    "fcst_specific_humidity",
+    "pdsi",
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "frac_NB",
+    "frac_GR",
+    "frac_GS",
+    "frac_SH",
+    "frac_TU",
+    "frac_TL",
+    "frac_SB",
+    "frac_water",
+    "sb40_total_load_kg_m2",
+    "sb40_dead_load_kg_m2",
+    "sb40_live_load_kg_m2",
+    "sb40_depth_m",
+    "lf_cc",
+    "lf_ch",
+    "lf_cbh",
+    "lf_cbd",
+    "disturbed_since_2017_frac",
+    "ndvi",
+    "evi2",
+    "fm100_pct",
+    "fm1000_pct",
+    "fm1h_emc_est_pct",
+    "erc",
+    "any_missing",
+    "rothermel_prior"
+   ],
+   "seed": 0,
+   "epochs": 6,
+   "trainCrops": 2700,
+   "trainLoss": [
+    0.6882,
+    0.5389,
+    0.4962,
+    0.4711,
+    0.4374,
+    0.4224
+   ],
+   "featureNames": [
+    "active_fire",
+    "burned_so_far",
+    "wind_u_ms",
+    "wind_v_ms",
+    "tmax_c",
+    "tmin_c",
+    "precip_mm",
+    "specific_humidity",
+    "rh_min_pct",
+    "rh_max_pct",
+    "vpd_kpa",
+    "srad_wm2",
+    "fcst_temp_c",
+    "fcst_specific_humidity",
+    "pdsi",
+    "elevation_m",
+    "slope_deg",
+    "aspect_sin",
+    "aspect_cos",
+    "frac_NB",
+    "frac_GR",
+    "frac_GS",
+    "frac_SH",
+    "frac_TU",
+    "frac_TL",
+    "frac_SB",
+    "frac_water",
+    "sb40_total_load_kg_m2",
+    "sb40_dead_load_kg_m2",
+    "sb40_live_load_kg_m2",
+    "sb40_depth_m",
+    "lf_cc",
+    "lf_ch",
+    "lf_cbh",
+    "lf_cbd",
+    "disturbed_since_2017_frac",
+    "ndvi",
+    "evi2",
+    "fm100_pct",
+    "fm1000_pct",
+    "fm1h_emc_est_pct",
+    "erc"
+   ],
+   "normStats": {
+    "active_fire": [
+     0.0,
+     1.0
+    ],
+    "burned_so_far": [
+     0.0,
+     1.0
+    ],
+    "wind_u_ms": [
+     1.494140625,
+     2.2370205272881134
+    ],
+    "wind_v_ms": [
+     0.70166015625,
+     2.658195908015495
+    ],
+    "tmax_c": [
+     27.34375,
+     7.92770048371654
+    ],
+    "tmin_c": [
+     11.953125,
+     6.777452969160039
+    ],
+    "precip_mm": [
+     0.0,
+     2.734385688965245
+    ],
+    "specific_humidity": [
+     0.005489349365234375,
+     0.002523969023019839
+    ],
+    "rh_min_pct": [
+     18.09375,
+     14.948731255929367
+    ],
+    "rh_max_pct": [
+     57.3125,
+     22.99714959262818
+    ],
+    "vpd_kpa": [
+     1.7099609375,
+     0.9715032515495055
+    ],
+    "srad_wm2": [
+     258.5,
+     79.84028167254097
+    ],
+    "fcst_temp_c": [
+     19.71875,
+     7.016616478945375
+    ],
+    "fcst_specific_humidity": [
+     0.00508880615234375,
+     0.0019403770311865222
+    ],
+    "pdsi": [
+     -1.6796875,
+     2.064182349746589
+    ],
+    "elevation_m": [
+     793.0,
+     765.6376021116758
+    ],
+    "slope_deg": [
+     4.7393553256988525,
+     6.642665146738082
+    ],
+    "aspect_sin": [
+     -8.742277657347586e-08,
+     0.716115566363758
+    ],
+    "aspect_cos": [
+     -0.05818653479218483,
+     0.696549807985883
+    ],
+    "frac_NB": [
+     0.0076913065277040005,
+     0.3276422369310685
+    ],
+    "frac_GR": [
+     0.052032243460416794,
+     0.31327943676813935
+    ],
+    "frac_GS": [
+     0.0993671789765358,
+     0.28122106456895185
+    ],
+    "frac_SH": [
+     0.0,
+     0.18998063421225198
+    ],
+    "frac_TU": [
+     0.0,
+     0.26107657663210504
+    ],
+    "frac_TL": [
+     0.009709151461720467,
+     0.19987707788952883
+    ],
+    "frac_SB": [
+     0.0,
+     0.0034506434569767396
+    ],
+    "frac_water": [
+     0.0,
+     0.16296836076349358
+    ],
+    "sb40_total_load_kg_m2": [
+     0.5931740999221802,
+     0.9213362013179752
+    ],
+    "sb40_dead_load_kg_m2": [
+     0.29446400701999664,
+     0.782835124308793
+    ],
+    "sb40_live_load_kg_m2": [
+     0.25682175159454346,
+     0.1849549641694896
+    ],
+    "sb40_depth_m": [
+     0.295869380235672,
+     0.27926009217619513
+    ],
+    "lf_cc": [
+     5.316364526748657,
+     20.592543352183554
+    ],
+    "lf_ch": [
+     2.5711408853530884,
+     9.8680673155459
+    ],
+    "lf_cbh": [
+     0.2973620593547821,
+     1.6634445441013912
+    ],
+    "lf_cbd": [
+     0.006261401576921344,
+     0.043706950018008034
+    ],
+    "disturbed_since_2017_frac": [
+     0.0,
+     0.25061637636994394
+    ],
+    "ndvi": [
+     4168.0,
+     2158.834654246448
+    ],
+    "evi2": [
+     2068.0,
+     1073.8541947658553
+    ],
+    "fm100_pct": [
+     7.6015625,
+     4.208800145280066
+    ],
+    "fm1000_pct": [
+     8.3984375,
+     3.348829541526777
+    ],
+    "fm1h_emc_est_pct": [
+     3.908203125,
+     2.7289319038089865
+    ],
+    "erc": [
+     71.0,
+     20.511976049540824
+    ]
+   },
+   "priorHorizonH": 24,
+   "seedRuns": [
+    {
+     "seed": 0,
+     "testAP": 0.6112835217716402,
+     "testIoU": 0.4425926266121955,
+     "testNewAP": 0.3011279754791315
+    },
+    {
+     "seed": 1,
+     "testAP": 0.6044040080872298,
+     "testIoU": 0.4445939116584918,
+     "testNewAP": 0.2891501201591321
+    },
+    {
+     "seed": 2,
+     "testAP": 0.5837343754130069,
+     "testIoU": 0.439177457481748,
+     "testNewAP": 0.27886042013903933
+    }
+   ]
+  }
+ },
+ "ablations": {
+  "fire_only": {
+   "groups": [
+    "fire"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.6004345724089628,
+   "testIoU": 0.44690126346454495,
+   "testNewAP": 0.3000215354217947,
+   "testNewIoU": 0.23071526929772143,
+   "areaBias": 0.2628596216925939,
+   "ci": {
+    "ap95": [
+     0.5675,
+     0.6235
+    ],
+    "iou95": [
+     0.4263,
+     0.4641
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1656,
+    "binnedMinusExactAP": -0.00145
+   },
+   "ciNew": {
+    "ap95": [
+     0.2819,
+     0.3066
+    ],
+    "iou95": [
+     0.2195,
+     0.2394
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1537,
+    "binnedMinusExactAP": -0.00313
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7768509832098249,
+     "growthAreaBias": -0.3490832388950392,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "fire+weather": {
+   "groups": [
+    "fire",
+    "weather"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.5614884792931529,
+   "testIoU": 0.41643389790022917,
+   "testNewAP": 0.1897583189417773,
+   "testNewIoU": 0.16410691852006337,
+   "areaBias": 0.20094043305387888,
+   "ci": {
+    "ap95": [
+     0.5142,
+     0.5937
+    ],
+    "iou95": [
+     0.3757,
+     0.4451
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00212
+   },
+   "ciNew": {
+    "ap95": [
+     0.1347,
+     0.242
+    ],
+    "iou95": [
+     0.1304,
+     0.1955
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00193
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7776649243744722,
+     "growthAreaBias": -0.4358856783508126,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "fire+terrain": {
+   "groups": [
+    "fire",
+    "terrain"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.6060201259423516,
+   "testIoU": 0.44221934869159835,
+   "testNewAP": 0.3038572293717387,
+   "testNewIoU": 0.23668050902939392,
+   "areaBias": 0.3596193728281193,
+   "ci": {
+    "ap95": [
+     0.5793,
+     0.6276
+    ],
+    "iou95": [
+     0.424,
+     0.457
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00173
+   },
+   "ciNew": {
+    "ap95": [
+     0.2842,
+     0.3106
+    ],
+    "iou95": [
+     0.2284,
+     0.2423
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00366
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7740730498638291,
+     "growthAreaBias": -0.2238285830325501,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "fire+fuels": {
+   "groups": [
+    "fire",
+    "fuels"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.5730859409552672,
+   "testIoU": 0.42214930605091,
+   "testNewAP": 0.24843579716302994,
+   "testNewIoU": 0.21484160768849075,
+   "areaBias": 0.4281197370313493,
+   "ci": {
+    "ap95": [
+     0.5409,
+     0.5946
+    ],
+    "iou95": [
+     0.4063,
+     0.4362
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00149
+   },
+   "ciNew": {
+    "ap95": [
+     0.2219,
+     0.2699
+    ],
+    "iou95": [
+     0.1999,
+     0.2252
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00207
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7705759805503147,
+     "growthAreaBias": -0.0972638005463228,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "fire+moisture": {
+   "groups": [
+    "fire",
+    "moisture"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.5869910835161706,
+   "testIoU": 0.43406697821259194,
+   "testNewAP": 0.299068885275727,
+   "testNewIoU": 0.2347102599810181,
+   "areaBias": 0.39828754888906415,
+   "ci": {
+    "ap95": [
+     0.5599,
+     0.6077
+    ],
+    "iou95": [
+     0.4161,
+     0.4488
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00154
+   },
+   "ciNew": {
+    "ap95": [
+     0.2816,
+     0.3065
+    ],
+    "iou95": [
+     0.226,
+     0.241
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00299
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7710601394850964,
+     "growthAreaBias": -0.10424022481772863,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "all-minus-weather": {
+   "groups": [
+    "fire",
+    "terrain",
+    "fuels",
+    "moisture"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.5793600470888399,
+   "testIoU": 0.43012723328574504,
+   "testNewAP": 0.2601227761443264,
+   "testNewIoU": 0.21132206462312816,
+   "areaBias": 0.32611731519585785,
+   "ci": {
+    "ap95": [
+     0.5575,
+     0.5996
+    ],
+    "iou95": [
+     0.4139,
+     0.4443
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00011
+   },
+   "ciNew": {
+    "ap95": [
+     0.2393,
+     0.2728
+    ],
+    "iou95": [
+     0.2024,
+     0.2176
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00387
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.774725007448665,
+     "growthAreaBias": -0.2637219387253778,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "all-minus-terrain": {
+   "groups": [
+    "fire",
+    "weather",
+    "fuels",
+    "moisture"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.5912987208142102,
+   "testIoU": 0.44111497649487774,
+   "testNewAP": 0.28120932067438226,
+   "testNewIoU": 0.21710250314641308,
+   "areaBias": 0.297667707468254,
+   "ci": {
+    "ap95": [
+     0.5553,
+     0.6173
+    ],
+    "iou95": [
+     0.4197,
+     0.4593
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00135
+   },
+   "ciNew": {
+    "ap95": [
+     0.2609,
+     0.2896
+    ],
+    "iou95": [
+     0.206,
+     0.2264
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.0035
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7782303829523454,
+     "growthAreaBias": -0.404488493812927,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "all-minus-fuels": {
+   "groups": [
+    "fire",
+    "weather",
+    "terrain",
+    "moisture"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.6025649218517302,
+   "testIoU": 0.44196845181393996,
+   "testNewAP": 0.2832326826281098,
+   "testNewIoU": 0.19618415847609774,
+   "areaBias": 0.07181066999475733,
+   "ci": {
+    "ap95": [
+     0.5669,
+     0.6288
+    ],
+    "iou95": [
+     0.419,
+     0.4633
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00234
+   },
+   "ciNew": {
+    "ap95": [
+     0.2606,
+     0.294
+    ],
+    "iou95": [
+     0.1875,
+     0.2049
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00431
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7819534280751981,
+     "growthAreaBias": -0.5674682458059571,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "all-minus-moisture": {
+   "groups": [
+    "fire",
+    "weather",
+    "terrain",
+    "fuels"
+   ],
+   "physicsPrior": false,
+   "testAP": 0.5890159281882161,
+   "testIoU": 0.44124633010988873,
+   "testNewAP": 0.26933835004240353,
+   "testNewIoU": 0.18226135402676216,
+   "areaBias": 0.1705120651019073,
+   "ci": {
+    "ap95": [
+     0.5541,
+     0.6135
+    ],
+    "iou95": [
+     0.4151,
+     0.4614
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00186
+   },
+   "ciNew": {
+    "ap95": [
+     0.2284,
+     0.2894
+    ],
+    "iou95": [
+     0.1652,
+     0.1938
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 2001,
+    "binnedMinusExactAP": -0.00386
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7832696688925863,
+     "growthAreaBias": -0.6252710324452858,
+     "observedGrowthPixels": 152657
+    }
+   }
+  },
+  "fire+physics_prior": {
+   "groups": [
+    "fire"
+   ],
+   "physicsPrior": true,
+   "testAP": 0.601972747415173,
+   "testIoU": 0.44477632971423453,
+   "testNewAP": 0.31701347204975727,
+   "testNewIoU": 0.23782950327524852,
+   "areaBias": 0.2833825896937445,
+   "ci": {
+    "ap95": [
+     0.5706,
+     0.6238
+    ],
+    "iou95": [
+     0.4242,
+     0.462
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1739,
+    "binnedMinusExactAP": -0.00185
+   },
+   "ciNew": {
+    "ap95": [
+     0.2984,
+     0.3226
+    ],
+    "iou95": [
+     0.2264,
+     0.2469
+    ],
+    "resamples": 300,
+    "unit": "event (cluster bootstrap)",
+    "apBins": 1638,
+    "binnedMinusExactAP": -0.00413
+   },
+   "perimeter": {
+    "nirops": {
+     "pairs": 631,
+     "events": 25,
+     "footprintIoU": 0.7765312586823517,
+     "growthAreaBias": -0.31275342761877933,
+     "observedGrowthPixels": 152657
+    }
+   }
+  }
+ },
+ "rollout": {
+  "persistence": {
+   "day1": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.0,
+    "newBurnAreaBias": -1.0,
+    "observedNewPixels": 16313,
+    "niropsFootprintIoU": 0.7380409823517834,
+    "niropsPairs": 127
+   },
+   "day2": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.0,
+    "newBurnAreaBias": -1.0,
+    "observedNewPixels": 32167,
+    "niropsFootprintIoU": 0.7386959539091406,
+    "niropsPairs": 127
+   },
+   "day3": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.0,
+    "newBurnAreaBias": -1.0,
+    "observedNewPixels": 46965,
+    "niropsFootprintIoU": 0.7294361816833318,
+    "niropsPairs": 131
+   }
+  },
+  "app_solver_fitted_horizon": {
+   "day1": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.17799175483610574,
+    "newBurnAreaBias": 0.5048121130386808,
+    "observedNewPixels": 16313,
+    "niropsFootprintIoU": 0.7194327852641987,
+    "niropsPairs": 127
+   },
+   "day2": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.20118298666506126,
+    "newBurnAreaBias": 0.481083097584481,
+    "observedNewPixels": 32167,
+    "niropsFootprintIoU": 0.709758370562521,
+    "niropsPairs": 127
+   },
+   "day3": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.20882331759210676,
+    "newBurnAreaBias": 0.501735334823805,
+    "observedNewPixels": 46965,
+    "niropsFootprintIoU": 0.6910350040153054,
+    "niropsPairs": 131
+   }
+  },
+  "rothermel": {
+   "day1": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.158770861380003,
+    "newBurnAreaBias": 1.3241586464782689,
+    "observedNewPixels": 16313,
+    "niropsFootprintIoU": 0.7079255512278849,
+    "niropsPairs": 127
+   },
+   "day2": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.16676468117281357,
+    "newBurnAreaBias": 1.4539745702117077,
+    "observedNewPixels": 32167,
+    "niropsFootprintIoU": 0.684634246542535,
+    "niropsPairs": 127
+   },
+   "day3": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.16050577772400024,
+    "newBurnAreaBias": 1.67588629830725,
+    "observedNewPixels": 46965,
+    "niropsFootprintIoU": 0.6496543782858712,
+    "niropsPairs": 131
+   }
+  },
+  "cnn_all": {
+   "day1": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.09751103093537457,
+    "newBurnAreaBias": 0.7598234536872434,
+    "observedNewPixels": 16313,
+    "niropsFootprintIoU": 0.7268527533192823,
+    "niropsPairs": 127
+   },
+   "day2": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.1366994741809357,
+    "newBurnAreaBias": 0.6209780209531508,
+    "observedNewPixels": 32167,
+    "niropsFootprintIoU": 0.7193864806229605,
+    "niropsPairs": 127
+   },
+   "day3": {
+    "starts": 167,
+    "events": 28,
+    "newBurnIoU": 0.1425799346188137,
+    "newBurnAreaBias": 0.7833067177685511,
+    "observedNewPixels": 46965,
+    "niropsFootprintIoU": 0.6987359999071016,
+    "niropsPairs": 131
+   }
+  },
+  "_note": "Newly burned area vs the union of later VIIRS detections and vs NIROPS perimeters; later-day weather is observed reanalysis (perfect prognosis). The CNN's later days use its own thresholded output as fire state; the physics prior is not recomputed, so the hybrid CNN is not rolled out."
+ },
+ "observationAgreement": {
+  "nirops": {
+   "days": 851,
+   "events": 33,
+   "iou": 0.7844697451831515,
+   "detectionToPerimeterAreaRatio": 1.088051893748213
+  },
+  "feds": {
+   "days": 348,
+   "events": 20,
+   "iou": 0.8008705937466811,
+   "detectionToPerimeterAreaRatio": 0.8618891400843235
+  },
+  "_note": "VIIRS detection union vs same-day perimeter inside the perimeter ROI. FEDS is derived from VIIRS, so its agreement is expected to be high; NIROPS is an independent airborne-IR interpretation."
+ },
+ "moisture": {
+  "gridMET fm100 vs reanalysis 100-h": {
+   "maePct": 1.709,
+   "biasPct": 0.21,
+   "r": 0.83,
+   "pixelDays": 99913528,
+   "events": 103
+  },
+  "gridMET fm1000 vs reanalysis 1000-h": {
+   "maePct": 3.992,
+   "biasPct": -3.7,
+   "r": 0.738,
+   "pixelDays": 99913528,
+   "events": 103
+  },
+  "EMC afternoon estimate vs reanalysis 1-h": {
+   "maePct": 1.955,
+   "biasPct": 0.022,
+   "r": 0.731,
+   "pixelDays": 99913528,
+   "events": 103
+  },
+  "timelag 10h one-day update vs reanalysis 10h": {
+   "maePct": 2.245,
+   "biasPct": 1.521,
+   "r": 0.761,
+   "pixelDays": 96019959,
+   "events": 103
+  },
+  "persistence 10h vs reanalysis 10h": {
+   "maePct": 1.113,
+   "biasPct": 0.002,
+   "r": 0.848,
+   "pixelDays": 96019959,
+   "events": 103
+  },
+  "timelag 100h one-day update vs reanalysis 100h": {
+   "maePct": 0.494,
+   "biasPct": 0.046,
+   "r": 0.98,
+   "pixelDays": 96019959,
+   "events": 103
+  },
+  "persistence 100h vs reanalysis 100h": {
+   "maePct": 0.489,
+   "biasPct": 0.009,
+   "r": 0.974,
+   "pixelDays": 96019959,
+   "events": 103
+  },
+  "timelag 10h one-day update, afternoon EMC (post-hoc variant) vs reanalysis 10h": {
+   "maePct": 2.216,
+   "biasPct": -1.914,
+   "r": 0.776,
+   "pixelDays": 96019959,
+   "events": 103
+  },
+  "_note": "Reference: Farguell et al. (2024) reanalysis, which assimilates RAWS 10-h fuel-stick observations; 1-h, 100-h and 1000-h reference values are model estimates. Units: % of dry mass. Live fuel moisture is not evaluated: no observations co-located with the events were obtainable."
+ },
+ "runtimeMin": 106.2
+}

@@ -31,6 +31,8 @@ Without WeatherAPI credentials, the Simulation tab starts with explicit **demo w
 
 A reproducible Python pipeline in `pipeline/` builds an aligned California dataset from WildfireSpreadTS (132 events, 2018–2021, daily 375 m VIIRS detections and weather), pre-fire LANDFIRE 2016 fuels and disturbance, gridMET dead fuel moisture, and independent NIROPS / FEDS perimeters. It compares persistence, the app's existing solver (ported and verified against `lib/fire-model.mjs`), a Rothermel physical baseline, logistic regression and CNNs on whole held-out 2021 events, with feature ablations, multi-day rollouts and a separate dead-fuel-moisture check. The **Evaluation** tab replays held-out fires; the **Weather** tab now shows LANDFIRE 2025 fuel models, canopy fuels and modelled 1-h / 10-h dead fuel moisture. See [the pipeline, source inventory and gap matrix](docs/DATA_PIPELINE.md) and [generated results](ml/RESULTS_PIPELINE.md). Raw data (~13 GB) stays in ignored `data/pipeline/`; the committed manifest and example records are in `data/pilot/`.
 
+Headline (28 held-out 2021 events): learned models rank next-day fire detections better than persistence and the existing solver (CNN + Rothermel prior AP 0.611 vs 0.366 and 0.475), but no input group beyond fire state measurably improved held-out skill (weather hurt), and no model beat persistence against independent NIROPS perimeters. The simple dead-fuel-moisture update did not beat persistence. Tests: `pnpm test` (62 JS tests, including the LANDFIRE proxy, moisture estimator and evaluation-file decoder) and `python -m unittest pipeline.test_pipeline` (19 Python tests, including a check that the Python solver port matches `lib/fire-model.mjs`).
+
 ## Data included
 
 | Source | Included in this checkout |

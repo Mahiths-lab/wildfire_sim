@@ -136,12 +136,17 @@ def export_event(k, store, cnn, th, h_rot, h_app):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--events", type=int, default=3)
+    p.add_argument("--ids", nargs="*", default=["2021/fire_25294714", "2021/fire_25410700", "2021/fire_25548047"],
+                   help="test events to replay (default: Dixie, Caldor, KNP Complex — north, central, south Sierra)")
     a = p.parse_args()
     results = json.loads((RES / "results.json").read_text(encoding="utf8"))
     store = Store(results["eventIds"]["test"], keep=[])
     cnn, th, h_rot, h_app = load_cnn()
     OUT.mkdir(parents=True, exist_ok=True)
-    events = [export_event(k, store, cnn, th, h_rot, h_app) for k in pick_events(results, store, a.events)]
+    chosen = [k for k in a.ids if k in results["eventIds"]["test"]] or pick_events(results, store, a.events)
+    for old in OUT.glob("2*.json"):
+        old.unlink()  # remove replays from earlier exports
+    events = [export_event(k, store, cnn, th, h_rot, h_app) for k in chosen]
     summary = {k: results[k] for k in ("events", "pairs", "target", "ablations", "rollout", "moisture", "observationAgreement") if k in results}
     summary["models"] = {k: {kk: v[kk] for kk in ("test", "testNew", "ci", "ciNew", "perimeter", "threshold", "fit") if kk in v}
                          for k, v in results["models"].items()}

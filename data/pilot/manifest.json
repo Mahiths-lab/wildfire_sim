@@ -1,0 +1,5252 @@
+{
+ "schema": "wildfire-pilot-manifest/v1",
+ "createdAt": "2026-12-02T07:34:31+00:00",
+ "events": [
+  {
+   "event": "2018/fire_21458798",
+   "file": "data/pipeline/pilot/2018_fire_21458798.npz",
+   "sha256": "b8dc14a65c4b470faa3dafe058e270958fb0030083de1015e1ce4a777d5f73cc",
+   "bytes": 4167567,
+   "split": "train",
+   "centerLonLat": [
+    -120.11483908357333,
+    36.71769957196664
+   ],
+   "shape": [
+    239,
+    174
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-01-01",
+    "2018-01-14"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.140507,
+   "finalDetectedAreaKm2": 9.84,
+   "perimeterDays": {
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0819
+   }
+  },
+  {
+   "event": "2018/fire_21458806",
+   "file": "data/pipeline/pilot/2018_fire_21458806.npz",
+   "sha256": "2b08fd6e29630f0efb1f9ccbdfe47464795c3f44d26f6938ce2d4bdb62330f7f",
+   "bytes": 9007572,
+   "split": "train",
+   "centerLonLat": [
+    -120.1892117693156,
+    36.63499492009266
+   ],
+   "shape": [
+    304,
+    241
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-01-12",
+    "2018-01-30"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140519,
+   "finalDetectedAreaKm2": 47.25,
+   "perimeterDays": {
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0827
+   }
+  },
+  {
+   "event": "2018/fire_21458836",
+   "file": "data/pipeline/pilot/2018_fire_21458836.npz",
+   "sha256": "065c5122c60b6f5746d804a237a6972f0791fa44a829d6dfccef21836e53b785",
+   "bytes": 13148799,
+   "split": "val",
+   "centerLonLat": [
+    -119.17378762540972,
+    35.62351073355669
+   ],
+   "shape": [
+    307,
+    217
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2017-12-29",
+    "2018-02-01"
+   ],
+   "nDays": 35,
+   "nPairs": 34,
+   "pixelAreaKm2": 0.140322,
+   "finalDetectedAreaKm2": 35.44,
+   "perimeterDays": {
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0784
+   }
+  },
+  {
+   "event": "2018/fire_21538827",
+   "file": "data/pipeline/pilot/2018_fire_21538827.npz",
+   "sha256": "31f823fe3533adf0e134bfe1bbe54cc5d8cf2771af13a9e6c08a4fa732af6fe2",
+   "bytes": 390236,
+   "split": "train",
+   "centerLonLat": [
+    -118.40312444746287,
+    37.40686461389903
+   ],
+   "shape": [
+    54,
+    62
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-02-08",
+    "2018-02-23"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.140165,
+   "finalDetectedAreaKm2": 6.47,
+   "perimeterDays": {
+    "feds": 1
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0003
+   }
+  },
+  {
+   "event": "2018/fire_21748766",
+   "file": "data/pipeline/pilot/2018_fire_21748766.npz",
+   "sha256": "0d154aedc6a0da095ce34ea5e9b0e96ca46167c621ad98b819b6270e9213c470",
+   "bytes": 2223225,
+   "split": "train",
+   "centerLonLat": [
+    -122.619014472438,
+    41.97942951119373
+   ],
+   "shape": [
+    162,
+    97
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-05-12",
+    "2018-05-29"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.140734,
+   "finalDetectedAreaKm2": 1.69,
+   "perimeterDays": {
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0015
+   }
+  },
+  {
+   "event": "2018/fire_21804572",
+   "file": "data/pipeline/pilot/2018_fire_21804572.npz",
+   "sha256": "1089044c5f97de6f5bf378f39bbe2ae0f9cbb44e4a235bdcd664871cb2410bbe",
+   "bytes": 1849770,
+   "split": "val",
+   "centerLonLat": [
+    -121.99856911715072,
+    40.23604639396147
+   ],
+   "shape": [
+    113,
+    139
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-06-19",
+    "2018-07-01"
+   ],
+   "nDays": 13,
+   "nPairs": 12,
+   "pixelAreaKm2": 0.140712,
+   "finalDetectedAreaKm2": 15.61,
+   "perimeterDays": {
+    "feds": 2
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0015
+   }
+  },
+  {
+   "event": "2018/fire_21804577",
+   "file": "data/pipeline/pilot/2018_fire_21804577.npz",
+   "sha256": "53a4d79b7d2e980f17712a2dca1925c0d5073441e02b2ebbaa14af197998270d",
+   "bytes": 4809012,
+   "split": "train",
+   "centerLonLat": [
+    -122.38884206729686,
+    38.97844764661115
+   ],
+   "shape": [
+    239,
+    154
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-06-20",
+    "2018-07-06"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.140728,
+   "finalDetectedAreaKm2": 324.98,
+   "perimeterDays": {
+    "feds": 13
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0303
+   }
+  },
+  {
+   "event": "2018/fire_21804582",
+   "file": "data/pipeline/pilot/2018_fire_21804582.npz",
+   "sha256": "93f8448355d345fb8d294094f1df5aa1385c1d2e2e47c531b3a0ea93b55c6950",
+   "bytes": 9812484,
+   "split": "train",
+   "centerLonLat": [
+    -122.16309365129901,
+    38.662773380278786
+   ],
+   "shape": [
+    299,
+    236
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-06-25",
+    "2018-07-14"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.140719,
+   "finalDetectedAreaKm2": 373.78,
+   "perimeterDays": {
+    "feds": 16
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0606
+   }
+  },
+  {
+   "event": "2018/fire_21804588",
+   "file": "data/pipeline/pilot/2018_fire_21804588.npz",
+   "sha256": "4753a0c31e7c0a0065798c1d31f3927bfff72cb0e85e3ce2bb64d0900bee1076",
+   "bytes": 714137,
+   "split": "val",
+   "centerLonLat": [
+    -119.13562773480406,
+    37.57162931265538
+   ],
+   "shape": [
+    69,
+    70
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-06-19",
+    "2018-07-04"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.140334,
+   "finalDetectedAreaKm2": 29.53,
+   "perimeterDays": {
+    "feds": 14
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.013
+   }
+  },
+  {
+   "event": "2018/fire_21804590",
+   "file": "data/pipeline/pilot/2018_fire_21804590.npz",
+   "sha256": "913e02f3b08b658f651e8622f81dbdb545c3e2ec657365c50c38b04ab4c3e626",
+   "bytes": 4030244,
+   "split": "val",
+   "centerLonLat": [
+    -120.45400027200252,
+    37.37429938003773
+   ],
+   "shape": [
+    245,
+    167
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-06-12",
+    "2018-06-23"
+   ],
+   "nDays": 12,
+   "nPairs": 11,
+   "pixelAreaKm2": 0.140561,
+   "finalDetectedAreaKm2": 11.39,
+   "perimeterDays": {
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0626
+   }
+  },
+  {
+   "event": "2018/fire_21889717",
+   "file": "data/pipeline/pilot/2018_fire_21889717.npz",
+   "sha256": "09064bbb4ec3747d0e20e4243331b876d4fe5eadd7075dc742b922ab7845e295",
+   "bytes": 3289109,
+   "split": "train",
+   "centerLonLat": [
+    -122.599977232646,
+    42.127972999167476
+   ],
+   "shape": [
+    200,
+    126
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-06-29",
+    "2018-07-14"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.140734,
+   "finalDetectedAreaKm2": 132.19,
+   "perimeterDays": {
+    "feds": 6
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0027
+   }
+  },
+  {
+   "event": "2018/fire_21889719",
+   "file": "data/pipeline/pilot/2018_fire_21889719.npz",
+   "sha256": "52f963334eddd13e8a15a9db54c3d26dc86af4623fc13a4bd127cf0edab9ba51",
+   "bytes": 12138148,
+   "split": "train",
+   "centerLonLat": [
+    -123.65620763526458,
+    42.03898072601559
+   ],
+   "shape": [
+    198,
+    174
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-11",
+    "2018-09-15"
+   ],
+   "nDays": 67,
+   "nPairs": 66,
+   "pixelAreaKm2": 0.140727,
+   "finalDetectedAreaKm2": 419.2,
+   "perimeterDays": {
+    "feds": 63
+   },
+   "missingFrac": {}
+  },
+  {
+   "event": "2018/fire_21889734",
+   "file": "data/pipeline/pilot/2018_fire_21889734.npz",
+   "sha256": "802c4d6f3f41b53ac4676eb875e77877c18ab2fc896bc0517e4b21f25dbfd469",
+   "bytes": 9501229,
+   "split": "train",
+   "centerLonLat": [
+    -122.50601040629982,
+    40.77310567328365
+   ],
+   "shape": [
+    217,
+    183
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-19",
+    "2018-08-28"
+   ],
+   "nDays": 41,
+   "nPairs": 40,
+   "pixelAreaKm2": 0.140732,
+   "finalDetectedAreaKm2": 1168.45,
+   "perimeterDays": {
+    "feds": 40
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0147
+   }
+  },
+  {
+   "event": "2018/fire_21889744",
+   "file": "data/pipeline/pilot/2018_fire_21889744.npz",
+   "sha256": "1c42cfc0697cf6f7b63a5879611ebad20b82172d5c12cd3fd11c81b8957c97f2",
+   "bytes": 1661792,
+   "split": "train",
+   "centerLonLat": [
+    -120.83476416041744,
+    40.5140134413166
+   ],
+   "shape": [
+    147,
+    80
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-23",
+    "2018-08-09"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.140621,
+   "finalDetectedAreaKm2": 95.48,
+   "perimeterDays": {
+    "feds": 7
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0493
+   }
+  },
+  {
+   "event": "2018/fire_21889754",
+   "file": "data/pipeline/pilot/2018_fire_21889754.npz",
+   "sha256": "ed6f810ac5aa719bae08a8c6832fba6581d779de0e247bc8cc643c8b8550627d",
+   "bytes": 14668112,
+   "split": "train",
+   "centerLonLat": [
+    -122.79508191163194,
+    39.226549348884774
+   ],
+   "shape": [
+    230,
+    208
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-21",
+    "2018-09-14"
+   ],
+   "nDays": 56,
+   "nPairs": 55,
+   "pixelAreaKm2": 0.140736,
+   "finalDetectedAreaKm2": 1723.08,
+   "perimeterDays": {
+    "feds": 50
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0228
+   }
+  },
+  {
+   "event": "2018/fire_21889763",
+   "file": "data/pipeline/pilot/2018_fire_21889763.npz",
+   "sha256": "e81a316cd323a1947643cecdca2c78588240bfed9550120e903117860f525f19",
+   "bytes": 7832080,
+   "split": "train",
+   "centerLonLat": [
+    -122.88231061099195,
+    39.02391905653577
+   ],
+   "shape": [
+    278,
+    168
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-23",
+    "2018-08-15"
+   ],
+   "nDays": 24,
+   "nPairs": 23,
+   "pixelAreaKm2": 0.140737,
+   "finalDetectedAreaKm2": 1288.83,
+   "perimeterDays": {
+    "feds": 20
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0241
+   }
+  },
+  {
+   "event": "2018/fire_21889779",
+   "file": "data/pipeline/pilot/2018_fire_21889779.npz",
+   "sha256": "574316e3bf2fdae29416336b5d4acee1fc6430ac95373c6d2f488a65248bc7ad",
+   "bytes": 11604042,
+   "split": "val",
+   "centerLonLat": [
+    -119.90761961728656,
+    37.58426981383365
+   ],
+   "shape": [
+    276,
+    166
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-08",
+    "2018-08-19"
+   ],
+   "nDays": 43,
+   "nPairs": 42,
+   "pixelAreaKm2": 0.140479,
+   "finalDetectedAreaKm2": 451.12,
+   "perimeterDays": {
+    "feds": 37
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0028
+   }
+  },
+  {
+   "event": "2018/fire_21889798",
+   "file": "data/pipeline/pilot/2018_fire_21889798.npz",
+   "sha256": "697e2995e11064d01c1c423850cae9c4577aef0650835fd1ab13bb234f89d1e4",
+   "bytes": 5699656,
+   "split": "val",
+   "centerLonLat": [
+    -119.33831733057876,
+    37.419318319991284
+   ],
+   "shape": [
+    188,
+    175
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-19",
+    "2018-08-11"
+   ],
+   "nDays": 24,
+   "nPairs": 23,
+   "pixelAreaKm2": 0.140374,
+   "finalDetectedAreaKm2": 44.16,
+   "perimeterDays": {
+    "feds": 15
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0097
+   }
+  },
+  {
+   "event": "2018/fire_21889826",
+   "file": "data/pipeline/pilot/2018_fire_21889826.npz",
+   "sha256": "69ce7c7df4d6242a42bf8cd2ad2197a82c73dfae1839e666ab72c02412df6b63",
+   "bytes": 4561985,
+   "split": "train",
+   "centerLonLat": [
+    -116.72955747983794,
+    33.843711500074384
+   ],
+   "shape": [
+    200,
+    159
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-19",
+    "2018-08-07"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.139574,
+   "finalDetectedAreaKm2": 68.06,
+   "perimeterDays": {
+    "feds": 4
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.018
+   }
+  },
+  {
+   "event": "2018/fire_21997770",
+   "file": "data/pipeline/pilot/2018_fire_21997770.npz",
+   "sha256": "539313d8f49e5b0da788428e333216b5d7c6eb55a32eee73f831ebf34a047949",
+   "bytes": 4891383,
+   "split": "train",
+   "centerLonLat": [
+    -121.14520364473302,
+    41.60369157492805
+   ],
+   "shape": [
+    197,
+    160
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-08-11",
+    "2018-09-02"
+   ],
+   "nDays": 23,
+   "nPairs": 22,
+   "pixelAreaKm2": 0.140655,
+   "finalDetectedAreaKm2": 186.33,
+   "perimeterDays": {
+    "feds": 16
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0254
+   }
+  },
+  {
+   "event": "2018/fire_21997775",
+   "file": "data/pipeline/pilot/2018_fire_21997775.npz",
+   "sha256": "3dac6890a9d4828ed18a5740d94a672df47711ab5afa3e2870e8a1ff7eb3228b",
+   "bytes": 10705492,
+   "split": "train",
+   "centerLonLat": [
+    -122.49219084562161,
+    40.837231195862756
+   ],
+   "shape": [
+    205,
+    181
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-08-04",
+    "2018-09-24"
+   ],
+   "nDays": 52,
+   "nPairs": 51,
+   "pixelAreaKm2": 0.140731,
+   "finalDetectedAreaKm2": 962.44,
+   "perimeterDays": {
+    "feds": 52
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0157
+   }
+  },
+  {
+   "event": "2018/fire_21997828",
+   "file": "data/pipeline/pilot/2018_fire_21997828.npz",
+   "sha256": "020f584dcd3b12f5c3b0426c95484364efd98b620802c2be014c46f5317c056c",
+   "bytes": 5338588,
+   "split": "val",
+   "centerLonLat": [
+    -119.77200055258774,
+    38.55026593711694
+   ],
+   "shape": [
+    195,
+    130
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-07-28",
+    "2018-08-28"
+   ],
+   "nDays": 32,
+   "nPairs": 31,
+   "pixelAreaKm2": 0.140464,
+   "finalDetectedAreaKm2": 207.14,
+   "perimeterDays": {
+    "feds": 27
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0043
+   }
+  },
+  {
+   "event": "2018/fire_21997844",
+   "file": "data/pipeline/pilot/2018_fire_21997844.npz",
+   "sha256": "b0c8f6b9d362398f8f954927ede6e5d21ae5ad432bccf90da0445f503154bdf5",
+   "bytes": 3088951,
+   "split": "val",
+   "centerLonLat": [
+    -119.37179323092842,
+    37.60278299395438
+   ],
+   "shape": [
+    106,
+    170
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-08-05",
+    "2018-08-27"
+   ],
+   "nDays": 23,
+   "nPairs": 22,
+   "pixelAreaKm2": 0.140382,
+   "finalDetectedAreaKm2": 87.33,
+   "perimeterDays": {
+    "feds": 23
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0201
+   }
+  },
+  {
+   "event": "2018/fire_21997854",
+   "file": "data/pipeline/pilot/2018_fire_21997854.npz",
+   "sha256": "3d6263bb87b4cfdb8a6c44e26443c8aebd4a69d2693f3ee7b90e95de6e353b97",
+   "bytes": 2048724,
+   "split": "train",
+   "centerLonLat": [
+    -119.95002625255283,
+    35.889022059030815
+   ],
+   "shape": [
+    109,
+    232
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-08-03",
+    "2018-08-12"
+   ],
+   "nDays": 10,
+   "nPairs": 9,
+   "pixelAreaKm2": 0.140475,
+   "finalDetectedAreaKm2": 7.59,
+   "perimeterDays": {
+    "feds": 1
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0702,
+    "ndvi": 0.0006,
+    "evi2": 0.0006
+   }
+  },
+  {
+   "event": "2018/fire_21997864",
+   "file": "data/pipeline/pilot/2018_fire_21997864.npz",
+   "sha256": "c6800d4d71fd575b056fcf10015ebc92778847c30a33ccaaa78e57d3f1c242d9",
+   "bytes": 4576539,
+   "split": "val",
+   "centerLonLat": [
+    -117.59733337128063,
+    33.87481876869323
+   ],
+   "shape": [
+    213,
+    165
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-08-02",
+    "2018-08-19"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.139874,
+   "finalDetectedAreaKm2": 110.39,
+   "perimeterDays": {
+    "feds": 8
+   },
+   "missingFrac": {
+    "slope_deg": 0.0206,
+    "aspect_deg": 0.0206,
+    "elevation_m": 0.0192,
+    "fbfm40_majority": 0.0025,
+    "frac_NB": 0.0025,
+    "frac_GR": 0.0025,
+    "frac_GS": 0.0025,
+    "frac_SH": 0.0025,
+    "frac_TU": 0.0025,
+    "frac_TL": 0.0025,
+    "frac_SB": 0.0025,
+    "frac_water": 0.0025,
+    "sb40_total_load_kg_m2": 0.0025,
+    "sb40_dead_load_kg_m2": 0.0025,
+    "sb40_live_load_kg_m2": 0.0025,
+    "sb40_load_1h_kg_m2": 0.0025,
+    "sb40_depth_m": 0.0025,
+    "sb40_dead_extinction_moisture_pct": 0.0903,
+    "lf_cc": 0.0025,
+    "lf_ch": 0.0025,
+    "lf_cbh": 0.0025,
+    "lf_cbd": 0.0025,
+    "disturbed_since_2017_frac": 0.0025,
+    "precip_mm": 0.0014,
+    "wind_speed_ms": 0.0014,
+    "wind_from_deg": 0.0014,
+    "tmin_c": 0.0014,
+    "tmax_c": 0.0014,
+    "erc": 0.0014,
+    "specific_humidity": 0.0014,
+    "pdsi": 0.0112,
+    "ndvi": 0.0187,
+    "evi2": 0.0187,
+    "fm100_pct": 0.0014,
+    "fm1000_pct": 0.0014,
+    "rh_min_pct": 0.0014,
+    "rh_max_pct": 0.0014,
+    "vpd_kpa": 0.0014,
+    "srad_wm2": 0.0014,
+    "fm1h_emc_est_pct": 0.0014
+   }
+  },
+  {
+   "event": "2018/fire_22141195",
+   "file": "data/pipeline/pilot/2018_fire_22141195.npz",
+   "sha256": "973b0b24b1d3575e06813bed628c5fdc5d072bdc7dc048c2601bf6073465d0ef",
+   "bytes": 2793865,
+   "split": "train",
+   "centerLonLat": [
+    -123.68328193723902,
+    42.02869037355412
+   ],
+   "shape": [
+    192,
+    110
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-09-17",
+    "2018-10-09"
+   ],
+   "nDays": 23,
+   "nPairs": 22,
+   "pixelAreaKm2": 0.140726,
+   "finalDetectedAreaKm2": 49.5,
+   "perimeterDays": {
+    "feds": 13
+   },
+   "missingFrac": {
+    "ndvi": 0.3478,
+    "evi2": 0.3478
+   }
+  },
+  {
+   "event": "2018/fire_22141243",
+   "file": "data/pipeline/pilot/2018_fire_22141243.npz",
+   "sha256": "4a1fba12b121135a8bd61ef19405423da5532631746facecc846b4e379ae502f",
+   "bytes": 4269507,
+   "split": "val",
+   "centerLonLat": [
+    -119.62478655241449,
+    38.20152661167963
+   ],
+   "shape": [
+    192,
+    163
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-08-31",
+    "2018-09-15"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.140435,
+   "finalDetectedAreaKm2": 40.36,
+   "perimeterDays": {
+    "feds": 16
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0099
+   }
+  },
+  {
+   "event": "2018/fire_22257911",
+   "file": "data/pipeline/pilot/2018_fire_22257911.npz",
+   "sha256": "2c77cc84cdff835ef1741972b69d3278043b87d5d2c5d6eb1575db393c794d95",
+   "bytes": 4175908,
+   "split": "train",
+   "centerLonLat": [
+    -122.15322270279887,
+    40.20687495376589
+   ],
+   "shape": [
+    285,
+    155
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-10-03",
+    "2018-10-14"
+   ],
+   "nDays": 12,
+   "nPairs": 11,
+   "pixelAreaKm2": 0.14072,
+   "finalDetectedAreaKm2": 20.53,
+   "perimeterDays": {
+    "feds": 2
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0034,
+    "ndvi": 0.2977,
+    "evi2": 0.2977
+   }
+  },
+  {
+   "event": "2018/fire_22257961",
+   "file": "data/pipeline/pilot/2018_fire_22257961.npz",
+   "sha256": "ae88445ed37251e9a9f9bc30a97844db480f7009c64d96d1fa08730b6a1d722b",
+   "bytes": 8102579,
+   "split": "train",
+   "centerLonLat": [
+    -121.9671557736075,
+    38.19822079960714
+   ],
+   "shape": [
+    300,
+    238
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-09-29",
+    "2018-10-14"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.140709,
+   "finalDetectedAreaKm2": 26.02,
+   "perimeterDays": {
+    "feds": 3
+   },
+   "missingFrac": {
+    "slope_deg": 0.0721,
+    "aspect_deg": 0.0721,
+    "elevation_m": 0.0629,
+    "sb40_dead_extinction_moisture_pct": 0.1483,
+    "pdsi": 0.0217,
+    "ndvi": 0.0544,
+    "evi2": 0.0544
+   }
+  },
+  {
+   "event": "2018/fire_22343661",
+   "file": "data/pipeline/pilot/2018_fire_22343661.npz",
+   "sha256": "5a5a2ea8b5d8439057ab9122f40a1e8521c221a5a7d1ef058c96e9d57c7c9878",
+   "bytes": 6141275,
+   "split": "train",
+   "centerLonLat": [
+    -121.66253819228555,
+    39.610996094410666
+   ],
+   "shape": [
+    218,
+    191
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-11-03",
+    "2018-11-23"
+   ],
+   "nDays": 21,
+   "nPairs": 20,
+   "pixelAreaKm2": 0.140692,
+   "finalDetectedAreaKm2": 563.2,
+   "perimeterDays": {
+    "feds": 19
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0488
+   }
+  },
+  {
+   "event": "2018/fire_22343666",
+   "file": "data/pipeline/pilot/2018_fire_22343666.npz",
+   "sha256": "7a6ab2db42ecb94e1d4c0090db807ebc4a1fe8b25e9862536b51981fcf06cbc3",
+   "bytes": 1191651,
+   "split": "train",
+   "centerLonLat": [
+    -122.20848525773887,
+    39.61937762140068
+   ],
+   "shape": [
+    107,
+    105
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-11-21",
+    "2018-12-04"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.140722,
+   "finalDetectedAreaKm2": 2.53,
+   "perimeterDays": {
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.059
+   }
+  },
+  {
+   "event": "2018/fire_22343688",
+   "file": "data/pipeline/pilot/2018_fire_22343688.npz",
+   "sha256": "aae6249bd46a16127e6797d3ce87cab3cabc8a0df377c7eb7cb862b5627507ac",
+   "bytes": 5951303,
+   "split": "train",
+   "centerLonLat": [
+    -118.79750676360806,
+    34.171738119709836
+   ],
+   "shape": [
+    231,
+    259
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-11-03",
+    "2018-11-21"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140218,
+   "finalDetectedAreaKm2": 362.67,
+   "perimeterDays": {
+    "feds": 6
+   },
+   "missingFrac": {
+    "slope_deg": 0.323,
+    "aspect_deg": 0.323,
+    "elevation_m": 0.3185,
+    "fbfm40_majority": 0.2333,
+    "frac_NB": 0.2333,
+    "frac_GR": 0.2333,
+    "frac_GS": 0.2333,
+    "frac_SH": 0.2333,
+    "frac_TU": 0.2333,
+    "frac_TL": 0.2333,
+    "frac_SB": 0.2333,
+    "frac_water": 0.2333,
+    "sb40_total_load_kg_m2": 0.2333,
+    "sb40_dead_load_kg_m2": 0.2333,
+    "sb40_live_load_kg_m2": 0.2333,
+    "sb40_load_1h_kg_m2": 0.2333,
+    "sb40_depth_m": 0.2333,
+    "sb40_dead_extinction_moisture_pct": 0.3745,
+    "lf_cc": 0.2333,
+    "lf_ch": 0.2333,
+    "lf_cbh": 0.2333,
+    "lf_cbd": 0.2333,
+    "disturbed_since_2017_frac": 0.2333,
+    "precip_mm": 0.2277,
+    "wind_speed_ms": 0.2277,
+    "wind_from_deg": 0.2277,
+    "tmin_c": 0.2277,
+    "tmax_c": 0.2277,
+    "erc": 0.2277,
+    "specific_humidity": 0.2277,
+    "pdsi": 0.2942,
+    "ndvi": 0.3141,
+    "evi2": 0.3141,
+    "fm100_pct": 0.2288,
+    "fm1000_pct": 0.2288,
+    "rh_min_pct": 0.2288,
+    "rh_max_pct": 0.2288,
+    "vpd_kpa": 0.2288,
+    "srad_wm2": 0.2288,
+    "fm1h_emc_est_pct": 0.2288
+   }
+  },
+  {
+   "event": "2018/fire_22343689",
+   "file": "data/pipeline/pilot/2018_fire_22343689.npz",
+   "sha256": "23e99e247578e4fd14e3e474913aad08010cd043d58426fff52238878a5def0d",
+   "bytes": 3708369,
+   "split": "train",
+   "centerLonLat": [
+    -118.92396068164942,
+    34.24696573547847
+   ],
+   "shape": [
+    189,
+    247
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2018-11-03",
+    "2018-11-13"
+   ],
+   "nDays": 11,
+   "nPairs": 10,
+   "pixelAreaKm2": 0.140249,
+   "finalDetectedAreaKm2": 355.08,
+   "perimeterDays": {
+    "feds": 5
+   },
+   "missingFrac": {
+    "slope_deg": 0.2676,
+    "aspect_deg": 0.2676,
+    "elevation_m": 0.2614,
+    "fbfm40_majority": 0.1396,
+    "frac_NB": 0.1396,
+    "frac_GR": 0.1396,
+    "frac_GS": 0.1396,
+    "frac_SH": 0.1396,
+    "frac_TU": 0.1396,
+    "frac_TL": 0.1396,
+    "frac_SB": 0.1396,
+    "frac_water": 0.1396,
+    "sb40_total_load_kg_m2": 0.1396,
+    "sb40_dead_load_kg_m2": 0.1396,
+    "sb40_live_load_kg_m2": 0.1396,
+    "sb40_load_1h_kg_m2": 0.1396,
+    "sb40_depth_m": 0.1396,
+    "sb40_dead_extinction_moisture_pct": 0.2868,
+    "lf_cc": 0.1396,
+    "lf_ch": 0.1396,
+    "lf_cbh": 0.1396,
+    "lf_cbd": 0.1396,
+    "disturbed_since_2017_frac": 0.1396,
+    "precip_mm": 0.1359,
+    "wind_speed_ms": 0.1359,
+    "wind_from_deg": 0.1359,
+    "tmin_c": 0.1359,
+    "tmax_c": 0.1359,
+    "erc": 0.1359,
+    "specific_humidity": 0.1359,
+    "pdsi": 0.2335,
+    "ndvi": 0.2566,
+    "evi2": 0.2566,
+    "fm100_pct": 0.1374,
+    "fm1000_pct": 0.1374,
+    "rh_min_pct": 0.1374,
+    "rh_max_pct": 0.1374,
+    "vpd_kpa": 0.1374,
+    "srad_wm2": 0.1374,
+    "fm1h_emc_est_pct": 0.1375
+   }
+  },
+  {
+   "event": "2019/fire_22863125",
+   "file": "data/pipeline/pilot/2019_fire_22863125.npz",
+   "sha256": "15b98dacd630a253d97dc86821702d622404c6b4124ae2a4b795718f425211f6",
+   "bytes": 499393,
+   "split": "val",
+   "centerLonLat": [
+    -120.7742870586751,
+    35.82263323774316
+   ],
+   "shape": [
+    63,
+    55
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-05-18",
+    "2019-06-05"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140597,
+   "finalDetectedAreaKm2": 6.61,
+   "perimeterDays": {
+    "feds": 1
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0046
+   }
+  },
+  {
+   "event": "2019/fire_23036523",
+   "file": "data/pipeline/pilot/2019_fire_23036523.npz",
+   "sha256": "56324bc2ffef8a9214363392c7705c04cc4123f18cb43b0a546518cf0c6eb68e",
+   "bytes": 657237,
+   "split": "train",
+   "centerLonLat": [
+    -121.22584663589153,
+    41.780594337088765
+   ],
+   "shape": [
+    78,
+    79
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-07-24",
+    "2019-08-06"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.140662,
+   "finalDetectedAreaKm2": 26.16,
+   "perimeterDays": {
+    "feds": 2
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.087
+   }
+  },
+  {
+   "event": "2019/fire_23300665",
+   "file": "data/pipeline/pilot/2019_fire_23300665.npz",
+   "sha256": "f15adf96651661d1f7ac07aece00d5ef3d395781bc6360c8109ff1bba91f1dfa",
+   "bytes": 2573345,
+   "split": "train",
+   "centerLonLat": [
+    -121.23040377417266,
+    41.94277998300863
+   ],
+   "shape": [
+    165,
+    145
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-09-01",
+    "2019-09-13"
+   ],
+   "nDays": 13,
+   "nPairs": 12,
+   "pixelAreaKm2": 0.140663,
+   "finalDetectedAreaKm2": 11.67,
+   "perimeterDays": {
+    "feds": 1
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0517
+   }
+  },
+  {
+   "event": "2019/fire_23300668",
+   "file": "data/pipeline/pilot/2019_fire_23300668.npz",
+   "sha256": "1ed7b3fd6a937c65b80748acf7c64ee787b70e0ab671bfe6e600a16c7a3dd8ce",
+   "bytes": 3903927,
+   "split": "train",
+   "centerLonLat": [
+    -122.84929569156877,
+    40.274066192271015
+   ],
+   "shape": [
+    211,
+    151
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-09-01",
+    "2019-09-14"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.140737,
+   "finalDetectedAreaKm2": 69.75,
+   "perimeterDays": {
+    "feds": 10
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.001
+   }
+  },
+  {
+   "event": "2019/fire_23300669",
+   "file": "data/pipeline/pilot/2019_fire_23300669.npz",
+   "sha256": "06ceb2f140df47121413f57acc6a102f6a0a116f8a1362cb4f52c5ca3966e197",
+   "bytes": 5718105,
+   "split": "train",
+   "centerLonLat": [
+    -120.4785355942381,
+    40.21628380354815
+   ],
+   "shape": [
+    226,
+    150
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-08-30",
+    "2019-09-23"
+   ],
+   "nDays": 25,
+   "nPairs": 24,
+   "pixelAreaKm2": 0.140578,
+   "finalDetectedAreaKm2": 266.06,
+   "perimeterDays": {
+    "feds": 14
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0428
+   }
+  },
+  {
+   "event": "2019/fire_23300689",
+   "file": "data/pipeline/pilot/2019_fire_23300689.npz",
+   "sha256": "3e62e92bfa3a5e743bae00ef68767fc6e605bc324dcc909c3d356aaf0c79b23a",
+   "bytes": 11670901,
+   "split": "train",
+   "centerLonLat": [
+    -121.54266797129266,
+    39.28519066170369
+   ],
+   "shape": [
+    301,
+    235
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-09-20",
+    "2019-10-15"
+   ],
+   "nDays": 26,
+   "nPairs": 25,
+   "pixelAreaKm2": 0.140683,
+   "finalDetectedAreaKm2": 58.92,
+   "perimeterDays": {
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0648
+   }
+  },
+  {
+   "event": "2019/fire_23300699",
+   "file": "data/pipeline/pilot/2019_fire_23300699.npz",
+   "sha256": "239620be0149754dd14d4cf0e2d29f68525b07641bd9ca074b4b59d767addf2e",
+   "bytes": 9128856,
+   "split": "train",
+   "centerLonLat": [
+    -120.1902985700204,
+    38.63539134700657
+   ],
+   "shape": [
+    211,
+    228
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-09-25",
+    "2019-10-22"
+   ],
+   "nDays": 28,
+   "nPairs": 27,
+   "pixelAreaKm2": 0.14053,
+   "finalDetectedAreaKm2": 35.3,
+   "perimeterDays": {
+    "feds": 3
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0103
+   }
+  },
+  {
+   "event": "2019/fire_23300712",
+   "file": "data/pipeline/pilot/2019_fire_23300712.npz",
+   "sha256": "ce1856974c4e0aaff4630bd9c90f7c99e8080525ce2eb6760b1a7417fcfc4c22",
+   "bytes": 1063851,
+   "split": "train",
+   "centerLonLat": [
+    -118.3425852618938,
+    37.016103402528756
+   ],
+   "shape": [
+    75,
+    75
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-09-01",
+    "2019-09-28"
+   ],
+   "nDays": 28,
+   "nPairs": 27,
+   "pixelAreaKm2": 0.140143,
+   "finalDetectedAreaKm2": 67.36,
+   "perimeterDays": {
+    "feds": 15
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0688
+   }
+  },
+  {
+   "event": "2019/fire_23300744",
+   "file": "data/pipeline/pilot/2019_fire_23300744.npz",
+   "sha256": "1d2fb76c910afa32d734eedd9f7efccb94e883ccc28ad4a63ba44b4d0e7db870",
+   "bytes": 5003239,
+   "split": "train",
+   "centerLonLat": [
+    -117.28461106856136,
+    33.769523215244476
+   ],
+   "shape": [
+    181,
+    245
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-09-01",
+    "2019-09-14"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.139769,
+   "finalDetectedAreaKm2": 11.11,
+   "perimeterDays": {
+    "feds": 2
+   },
+   "missingFrac": {
+    "slope_deg": 0.0038,
+    "aspect_deg": 0.0038,
+    "elevation_m": 0.0033,
+    "sb40_dead_extinction_moisture_pct": 0.027,
+    "pdsi": 0.0012,
+    "ndvi": 0.003,
+    "evi2": 0.003
+   }
+  },
+  {
+   "event": "2019/fire_23410594",
+   "file": "data/pipeline/pilot/2019_fire_23410594.npz",
+   "sha256": "e687ac1b6a7ef9be5fac712a67d49661c9fc2ed692b5b4cae9a2b38e0e33fd0a",
+   "bytes": 5779764,
+   "split": "train",
+   "centerLonLat": [
+    -122.69740901478276,
+    38.69917036917429
+   ],
+   "shape": [
+    287,
+    141
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-10-18",
+    "2019-11-05"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140735,
+   "finalDetectedAreaKm2": 312.05,
+   "perimeterDays": {
+    "feds": 9
+   },
+   "missingFrac": {
+    "slope_deg": 0.0039,
+    "aspect_deg": 0.0039,
+    "elevation_m": 0.0028,
+    "sb40_dead_extinction_moisture_pct": 0.032,
+    "ndvi": 0.0019,
+    "evi2": 0.0019
+   }
+  },
+  {
+   "event": "2019/fire_23410601",
+   "file": "data/pipeline/pilot/2019_fire_23410601.npz",
+   "sha256": "34925835fda6d3747ba7f5bea1c0ef5b233b2695186a859a463be8404adfb61d",
+   "bytes": 1029878,
+   "split": "val",
+   "centerLonLat": [
+    -119.92187268563758,
+    37.547475630431606
+   ],
+   "shape": [
+    103,
+    72
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-10-02",
+    "2019-10-16"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140481,
+   "finalDetectedAreaKm2": 40.22,
+   "perimeterDays": {
+    "feds": 6
+   },
+   "missingFrac": {}
+  },
+  {
+   "event": "2019/fire_23410616",
+   "file": "data/pipeline/pilot/2019_fire_23410616.npz",
+   "sha256": "f94390019f95ba995400d2645ea47db7add5ccac3c62a7d22b2f3c7caf4f9421",
+   "bytes": 8418714,
+   "split": "train",
+   "centerLonLat": [
+    -118.38910237124207,
+    34.35634344645639
+   ],
+   "shape": [
+    236,
+    260
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-10-15",
+    "2019-11-03"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.140115,
+   "finalDetectedAreaKm2": 48.38,
+   "perimeterDays": {
+    "feds": 7
+   },
+   "missingFrac": {
+    "slope_deg": 0.0341,
+    "aspect_deg": 0.0341,
+    "elevation_m": 0.0322,
+    "fbfm40_majority": 0.0037,
+    "frac_NB": 0.0037,
+    "frac_GR": 0.0037,
+    "frac_GS": 0.0037,
+    "frac_SH": 0.0037,
+    "frac_TU": 0.0037,
+    "frac_TL": 0.0037,
+    "frac_SB": 0.0037,
+    "frac_water": 0.0037,
+    "sb40_total_load_kg_m2": 0.0037,
+    "sb40_dead_load_kg_m2": 0.0037,
+    "sb40_live_load_kg_m2": 0.0037,
+    "sb40_load_1h_kg_m2": 0.0037,
+    "sb40_depth_m": 0.0037,
+    "sb40_dead_extinction_moisture_pct": 0.1024,
+    "lf_cc": 0.0037,
+    "lf_ch": 0.0037,
+    "lf_cbh": 0.0037,
+    "lf_cbd": 0.0037,
+    "disturbed_since_2017_frac": 0.0037,
+    "pdsi": 0.0243,
+    "ndvi": 0.0304,
+    "evi2": 0.0304
+   }
+  },
+  {
+   "event": "2019/fire_23410617",
+   "file": "data/pipeline/pilot/2019_fire_23410617.npz",
+   "sha256": "081d12c383dd182036cee35f5e0541e91c0cfdbff058df5e7683de6a439608de",
+   "bytes": 9560652,
+   "split": "train",
+   "centerLonLat": [
+    -118.51321374260752,
+    34.32042767746544
+   ],
+   "shape": [
+    308,
+    260
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-10-05",
+    "2019-10-23"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140147,
+   "finalDetectedAreaKm2": 56.95,
+   "perimeterDays": {
+    "feds": 9
+   },
+   "missingFrac": {
+    "slope_deg": 0.1323,
+    "aspect_deg": 0.1323,
+    "elevation_m": 0.13,
+    "fbfm40_majority": 0.089,
+    "frac_NB": 0.089,
+    "frac_GR": 0.089,
+    "frac_GS": 0.089,
+    "frac_SH": 0.089,
+    "frac_TU": 0.089,
+    "frac_TL": 0.089,
+    "frac_SB": 0.089,
+    "frac_water": 0.089,
+    "sb40_total_load_kg_m2": 0.089,
+    "sb40_dead_load_kg_m2": 0.089,
+    "sb40_live_load_kg_m2": 0.089,
+    "sb40_load_1h_kg_m2": 0.089,
+    "sb40_depth_m": 0.089,
+    "sb40_dead_extinction_moisture_pct": 0.2152,
+    "lf_cc": 0.089,
+    "lf_ch": 0.089,
+    "lf_cbh": 0.089,
+    "lf_cbd": 0.089,
+    "disturbed_since_2017_frac": 0.089,
+    "precip_mm": 0.0825,
+    "wind_speed_ms": 0.0825,
+    "wind_from_deg": 0.0825,
+    "tmin_c": 0.0825,
+    "tmax_c": 0.0825,
+    "erc": 0.0825,
+    "specific_humidity": 0.0825,
+    "pdsi": 0.1183,
+    "ndvi": 0.1278,
+    "evi2": 0.1278,
+    "fm100_pct": 0.083,
+    "fm1000_pct": 0.083,
+    "rh_min_pct": 0.083,
+    "rh_max_pct": 0.083,
+    "vpd_kpa": 0.083,
+    "srad_wm2": 0.083,
+    "fm1h_emc_est_pct": 0.083
+   }
+  },
+  {
+   "event": "2019/fire_23410619",
+   "file": "data/pipeline/pilot/2019_fire_23410619.npz",
+   "sha256": "ac4e54dd6b56f7c91b0086651e77dae02e2f4ce49077fc5cd3eade6b29c715a6",
+   "bytes": 2578381,
+   "split": "train",
+   "centerLonLat": [
+    -118.97584143841094,
+    34.353427389827296
+   ],
+   "shape": [
+    103,
+    211
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2019-10-24",
+    "2019-11-07"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140263,
+   "finalDetectedAreaKm2": 43.59,
+   "perimeterDays": {
+    "feds": 2
+   },
+   "missingFrac": {
+    "slope_deg": 0.0532,
+    "aspect_deg": 0.0532,
+    "elevation_m": 0.051,
+    "fbfm40_majority": 0.0161,
+    "frac_NB": 0.0161,
+    "frac_GR": 0.0161,
+    "frac_GS": 0.0161,
+    "frac_SH": 0.0161,
+    "frac_TU": 0.0161,
+    "frac_TL": 0.0161,
+    "frac_SB": 0.0161,
+    "frac_water": 0.0161,
+    "sb40_total_load_kg_m2": 0.0161,
+    "sb40_dead_load_kg_m2": 0.0161,
+    "sb40_live_load_kg_m2": 0.0161,
+    "sb40_load_1h_kg_m2": 0.0161,
+    "sb40_depth_m": 0.0161,
+    "sb40_dead_extinction_moisture_pct": 0.0739,
+    "lf_cc": 0.0161,
+    "lf_ch": 0.0161,
+    "lf_cbh": 0.0161,
+    "lf_cbd": 0.0161,
+    "disturbed_since_2017_frac": 0.0161,
+    "precip_mm": 0.0111,
+    "wind_speed_ms": 0.0111,
+    "wind_from_deg": 0.0111,
+    "tmin_c": 0.0111,
+    "tmax_c": 0.0111,
+    "erc": 0.0111,
+    "specific_humidity": 0.0111,
+    "pdsi": 0.0367,
+    "ndvi": 0.0483,
+    "evi2": 0.0483,
+    "fm100_pct": 0.0116,
+    "fm1000_pct": 0.0116,
+    "rh_min_pct": 0.0116,
+    "rh_max_pct": 0.0116,
+    "vpd_kpa": 0.0116,
+    "srad_wm2": 0.0116,
+    "fm1h_emc_est_pct": 0.0116
+   }
+  },
+  {
+   "event": "2020/fire_23756984",
+   "file": "data/pipeline/pilot/2020_fire_23756984.npz",
+   "sha256": "84fec7d5fdd2f6460b082c50e62e7d6dcb5136f5c39e678d8990bd6fd1b801df",
+   "bytes": 7537831,
+   "split": "train",
+   "centerLonLat": [
+    -122.09477202670516,
+    39.62868364031917
+   ],
+   "shape": [
+    300,
+    223
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-01-30",
+    "2020-02-13"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140717,
+   "finalDetectedAreaKm2": 43.31,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 2
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0482
+   }
+  },
+  {
+   "event": "2020/fire_24025601",
+   "file": "data/pipeline/pilot/2020_fire_24025601.npz",
+   "sha256": "761231fabde16f11a95178d41add52998e92678499181ff8b9659ad334383d0f",
+   "bytes": 8003061,
+   "split": "val",
+   "centerLonLat": [
+    -120.8523797872383,
+    35.85109712765889
+   ],
+   "shape": [
+    282,
+    221
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-05-24",
+    "2020-06-11"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140607,
+   "finalDetectedAreaKm2": 15.19,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 10
+   },
+   "missingFrac": {
+    "slope_deg": 0.0907,
+    "aspect_deg": 0.0907,
+    "elevation_m": 0.0885,
+    "fbfm40_majority": 0.0524,
+    "frac_NB": 0.0524,
+    "frac_GR": 0.0524,
+    "frac_GS": 0.0524,
+    "frac_SH": 0.0524,
+    "frac_TU": 0.0524,
+    "frac_TL": 0.0524,
+    "frac_SB": 0.0524,
+    "frac_water": 0.0524,
+    "sb40_total_load_kg_m2": 0.0524,
+    "sb40_dead_load_kg_m2": 0.0524,
+    "sb40_live_load_kg_m2": 0.0524,
+    "sb40_load_1h_kg_m2": 0.0524,
+    "sb40_depth_m": 0.0524,
+    "sb40_dead_extinction_moisture_pct": 0.0977,
+    "lf_cc": 0.0524,
+    "lf_ch": 0.0524,
+    "lf_cbh": 0.0524,
+    "lf_cbd": 0.0524,
+    "disturbed_since_2017_frac": 0.0524,
+    "precip_mm": 0.0482,
+    "wind_speed_ms": 0.0482,
+    "wind_from_deg": 0.0482,
+    "tmin_c": 0.0482,
+    "tmax_c": 0.0482,
+    "erc": 0.0482,
+    "specific_humidity": 0.0482,
+    "pdsi": 0.078,
+    "ndvi": 0.0867,
+    "evi2": 0.0867,
+    "fm100_pct": 0.0487,
+    "fm1000_pct": 0.0487,
+    "rh_min_pct": 0.0487,
+    "rh_max_pct": 0.0487,
+    "vpd_kpa": 0.0487,
+    "srad_wm2": 0.0487,
+    "fm1h_emc_est_pct": 0.0487
+   }
+  },
+  {
+   "event": "2020/fire_24103561",
+   "file": "data/pipeline/pilot/2020_fire_24103561.npz",
+   "sha256": "5f6b75ee37c160e2e4e9e67e08c88383f315c858fe35652e07168570256db994",
+   "bytes": 3746995,
+   "split": "val",
+   "centerLonLat": [
+    -121.21085473695615,
+    36.157832946109494
+   ],
+   "shape": [
+    194,
+    154
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-06-01",
+    "2020-06-16"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.140648,
+   "finalDetectedAreaKm2": 22.64,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 12
+   },
+   "missingFrac": {
+    "slope_deg": 0.0311,
+    "aspect_deg": 0.0311,
+    "elevation_m": 0.0294,
+    "fbfm40_majority": 0.002,
+    "frac_NB": 0.002,
+    "frac_GR": 0.002,
+    "frac_GS": 0.002,
+    "frac_SH": 0.002,
+    "frac_TU": 0.002,
+    "frac_TL": 0.002,
+    "frac_SB": 0.002,
+    "frac_water": 0.002,
+    "sb40_total_load_kg_m2": 0.002,
+    "sb40_dead_load_kg_m2": 0.002,
+    "sb40_live_load_kg_m2": 0.002,
+    "sb40_load_1h_kg_m2": 0.002,
+    "sb40_depth_m": 0.002,
+    "sb40_dead_extinction_moisture_pct": 0.0547,
+    "lf_cc": 0.002,
+    "lf_ch": 0.002,
+    "lf_cbh": 0.002,
+    "lf_cbd": 0.002,
+    "disturbed_since_2017_frac": 0.002,
+    "precip_mm": 0.0049,
+    "wind_speed_ms": 0.0049,
+    "wind_from_deg": 0.0049,
+    "tmin_c": 0.0049,
+    "tmax_c": 0.0049,
+    "erc": 0.0049,
+    "specific_humidity": 0.0049,
+    "pdsi": 0.0188,
+    "ndvi": 0.0281,
+    "evi2": 0.0281,
+    "fm100_pct": 0.005,
+    "fm1000_pct": 0.005,
+    "rh_min_pct": 0.005,
+    "rh_max_pct": 0.005,
+    "vpd_kpa": 0.005,
+    "srad_wm2": 0.005,
+    "fm1h_emc_est_pct": 0.005
+   }
+  },
+  {
+   "event": "2020/fire_24103584",
+   "file": "data/pipeline/pilot/2020_fire_24103584.npz",
+   "sha256": "3ffc5d5d83d9eec34148fc6c20f117b7bb4d74637c4cad62a8e08fd259e2ea5b",
+   "bytes": 3347889,
+   "split": "train",
+   "centerLonLat": [
+    -117.58205184409319,
+    33.60403200254722
+   ],
+   "shape": [
+    167,
+    170
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-05-30",
+    "2020-06-16"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.139863,
+   "finalDetectedAreaKm2": 23.62,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 9
+   },
+   "missingFrac": {
+    "slope_deg": 0.1756,
+    "aspect_deg": 0.1756,
+    "elevation_m": 0.1714,
+    "fbfm40_majority": 0.0995,
+    "frac_NB": 0.0995,
+    "frac_GR": 0.0995,
+    "frac_GS": 0.0995,
+    "frac_SH": 0.0995,
+    "frac_TU": 0.0995,
+    "frac_TL": 0.0995,
+    "frac_SB": 0.0995,
+    "frac_water": 0.0995,
+    "sb40_total_load_kg_m2": 0.0995,
+    "sb40_dead_load_kg_m2": 0.0995,
+    "sb40_live_load_kg_m2": 0.0995,
+    "sb40_load_1h_kg_m2": 0.0995,
+    "sb40_depth_m": 0.0995,
+    "sb40_dead_extinction_moisture_pct": 0.2175,
+    "lf_cc": 0.0995,
+    "lf_ch": 0.0995,
+    "lf_cbh": 0.0995,
+    "lf_cbd": 0.0995,
+    "disturbed_since_2017_frac": 0.0995,
+    "precip_mm": 0.0866,
+    "wind_speed_ms": 0.0866,
+    "wind_from_deg": 0.0866,
+    "tmin_c": 0.0866,
+    "tmax_c": 0.0866,
+    "erc": 0.0866,
+    "specific_humidity": 0.0866,
+    "pdsi": 0.1483,
+    "ndvi": 0.1689,
+    "evi2": 0.1689,
+    "fm100_pct": 0.087,
+    "fm1000_pct": 0.087,
+    "rh_min_pct": 0.087,
+    "rh_max_pct": 0.087,
+    "vpd_kpa": 0.087,
+    "srad_wm2": 0.087,
+    "fm1h_emc_est_pct": 0.087
+   }
+  },
+  {
+   "event": "2020/fire_24103590",
+   "file": "data/pipeline/pilot/2020_fire_24103590.npz",
+   "sha256": "60a3f7fb35505d5d750a64b460711a4fd7415eb03156a704980f7bca933703ea",
+   "bytes": 3352824,
+   "split": "train",
+   "centerLonLat": [
+    -117.57400399626584,
+    33.60367823916492
+   ],
+   "shape": [
+    167,
+    165
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-05-30",
+    "2020-06-18"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.139861,
+   "finalDetectedAreaKm2": 23.62,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 9
+   },
+   "missingFrac": {
+    "slope_deg": 0.1662,
+    "aspect_deg": 0.1662,
+    "elevation_m": 0.1622,
+    "fbfm40_majority": 0.0911,
+    "frac_NB": 0.0911,
+    "frac_GR": 0.0911,
+    "frac_GS": 0.0911,
+    "frac_SH": 0.0911,
+    "frac_TU": 0.0911,
+    "frac_TL": 0.0911,
+    "frac_SB": 0.0911,
+    "frac_water": 0.0911,
+    "sb40_total_load_kg_m2": 0.0911,
+    "sb40_dead_load_kg_m2": 0.0911,
+    "sb40_live_load_kg_m2": 0.0911,
+    "sb40_load_1h_kg_m2": 0.0911,
+    "sb40_depth_m": 0.0911,
+    "sb40_dead_extinction_moisture_pct": 0.2016,
+    "lf_cc": 0.0911,
+    "lf_ch": 0.0911,
+    "lf_cbh": 0.0911,
+    "lf_cbd": 0.0911,
+    "disturbed_since_2017_frac": 0.0911,
+    "precip_mm": 0.078,
+    "wind_speed_ms": 0.078,
+    "wind_from_deg": 0.078,
+    "tmin_c": 0.078,
+    "tmax_c": 0.078,
+    "erc": 0.078,
+    "specific_humidity": 0.078,
+    "pdsi": 0.1395,
+    "ndvi": 0.2438,
+    "evi2": 0.2438,
+    "fm100_pct": 0.0782,
+    "fm1000_pct": 0.0782,
+    "rh_min_pct": 0.0782,
+    "rh_max_pct": 0.0782,
+    "vpd_kpa": 0.0782,
+    "srad_wm2": 0.0782,
+    "fm1h_emc_est_pct": 0.0782
+   }
+  },
+  {
+   "event": "2020/fire_24191347",
+   "file": "data/pipeline/pilot/2020_fire_24191347.npz",
+   "sha256": "f5f6c8a13fc2f000f5d3fd324601f22330725b88054688f9930a6e74e9914a7f",
+   "bytes": 6163157,
+   "split": "train",
+   "centerLonLat": [
+    -121.3323867255751,
+    41.6741108185459
+   ],
+   "shape": [
+    242,
+    176
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-17",
+    "2020-08-06"
+   ],
+   "nDays": 21,
+   "nPairs": 20,
+   "pixelAreaKm2": 0.140671,
+   "finalDetectedAreaKm2": 210.38,
+   "perimeterDays": {
+    "nirops": 13,
+    "feds": 10
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0376
+   }
+  },
+  {
+   "event": "2020/fire_24191357",
+   "file": "data/pipeline/pilot/2020_fire_24191357.npz",
+   "sha256": "bc42db6451f250393d7539de72a2af81e5f374c09312170f553c3e0b27ac422b",
+   "bytes": 3882897,
+   "split": "val",
+   "centerLonLat": [
+    -120.87009693076492,
+    41.210503363559646
+   ],
+   "shape": [
+    173,
+    152
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-16",
+    "2020-08-04"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.140627,
+   "finalDetectedAreaKm2": 111.66,
+   "perimeterDays": {
+    "nirops": 13,
+    "feds": 10
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0096
+   }
+  },
+  {
+   "event": "2020/fire_24191360",
+   "file": "data/pipeline/pilot/2020_fire_24191360.npz",
+   "sha256": "6bd456f602cfb7556a39689da85c4704379dea5484ac2b092cb2747a0879b890",
+   "bytes": 735139,
+   "split": "train",
+   "centerLonLat": [
+    -120.81107730956145,
+    40.425738772997605
+   ],
+   "shape": [
+    75,
+    72
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-14",
+    "2020-07-28"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140618,
+   "finalDetectedAreaKm2": 53.3,
+   "perimeterDays": {
+    "nirops": 11,
+    "feds": 8
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0028
+   }
+  },
+  {
+   "event": "2020/fire_24191384",
+   "file": "data/pipeline/pilot/2020_fire_24191384.npz",
+   "sha256": "1831bc63b57d74f1492624365f955a899ad5c95ad759194d7c50aa711feae17e",
+   "bytes": 3450637,
+   "split": "val",
+   "centerLonLat": [
+    -121.63213012040083,
+    37.09298196007049
+   ],
+   "shape": [
+    256,
+    156
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-01",
+    "2020-07-14"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.140686,
+   "finalDetectedAreaKm2": 32.77,
+   "perimeterDays": {
+    "nirops": 6,
+    "feds": 1
+   },
+   "missingFrac": {
+    "slope_deg": 0.0796,
+    "aspect_deg": 0.0796,
+    "elevation_m": 0.0774,
+    "sb40_dead_extinction_moisture_pct": 0.113,
+    "precip_mm": 0.0323,
+    "wind_speed_ms": 0.0323,
+    "wind_from_deg": 0.0323,
+    "tmin_c": 0.0323,
+    "tmax_c": 0.0323,
+    "erc": 0.0323,
+    "specific_humidity": 0.0323,
+    "pdsi": 0.059,
+    "ndvi": 0.6029,
+    "evi2": 0.6029,
+    "fm100_pct": 0.0325,
+    "fm1000_pct": 0.0325,
+    "rh_min_pct": 0.0325,
+    "rh_max_pct": 0.0325,
+    "vpd_kpa": 0.0325,
+    "srad_wm2": 0.0325,
+    "fm1h_emc_est_pct": 0.0325
+   }
+  },
+  {
+   "event": "2020/fire_24191393",
+   "file": "data/pipeline/pilot/2020_fire_24191393.npz",
+   "sha256": "741182088479edb4553a83806b9ce98f4d4656a362ec1b2f62b402d95b57f565",
+   "bytes": 4864780,
+   "split": "val",
+   "centerLonLat": [
+    -120.66332781350513,
+    36.347816223796876
+   ],
+   "shape": [
+    205,
+    196
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-09",
+    "2020-07-26"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.140585,
+   "finalDetectedAreaKm2": 109.55,
+   "perimeterDays": {
+    "nirops": 10,
+    "feds": 7
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0148,
+    "ndvi": 0.1111,
+    "evi2": 0.1111
+   }
+  },
+  {
+   "event": "2020/fire_24191395",
+   "file": "data/pipeline/pilot/2020_fire_24191395.npz",
+   "sha256": "3158b67ee8787d0296c275b7286f538b0f74f79e282498f629d16c69ed05ccfb",
+   "bytes": 570418,
+   "split": "train",
+   "centerLonLat": [
+    -117.46264374353629,
+    36.0194122840987
+   ],
+   "shape": [
+    82,
+    69
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-25",
+    "2020-08-07"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.139877,
+   "finalDetectedAreaKm2": 25.17,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 5
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0239
+   }
+  },
+  {
+   "event": "2020/fire_24191402",
+   "file": "data/pipeline/pilot/2020_fire_24191402.npz",
+   "sha256": "b284f1e1c1e90a7850f9f03245006e82f9451b23353aaccf54748b3af7ddf1e2",
+   "bytes": 2204644,
+   "split": "train",
+   "centerLonLat": [
+    -118.55346414281328,
+    35.09210622133917
+   ],
+   "shape": [
+    182,
+    139
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-06-27",
+    "2020-07-08"
+   ],
+   "nDays": 12,
+   "nPairs": 11,
+   "pixelAreaKm2": 0.140169,
+   "finalDetectedAreaKm2": 5.77,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.006,
+    "ndvi": 0.5,
+    "evi2": 0.5
+   }
+  },
+  {
+   "event": "2020/fire_24191418",
+   "file": "data/pipeline/pilot/2020_fire_24191418.npz",
+   "sha256": "1934e8e3eab88864cac7d31e39efffba48c162e7168b487614e240509380b437",
+   "bytes": 5656818,
+   "split": "train",
+   "centerLonLat": [
+    -117.01102926009327,
+    34.09739676570919
+   ],
+   "shape": [
+    206,
+    184
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-27",
+    "2020-08-16"
+   ],
+   "nDays": 21,
+   "nPairs": 20,
+   "pixelAreaKm2": 0.139682,
+   "finalDetectedAreaKm2": 148.08,
+   "perimeterDays": {
+    "nirops": 11,
+    "feds": 12
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0089
+   }
+  },
+  {
+   "event": "2020/fire_24332591",
+   "file": "data/pipeline/pilot/2020_fire_24332591.npz",
+   "sha256": "919c9c8cabf1a826a63b0263684c0d5964c8d4f36d2c40cdfa8707a89e8a50a0",
+   "bytes": 11097198,
+   "split": "val",
+   "centerLonLat": [
+    -123.32573942126531,
+    41.19934255413912
+   ],
+   "shape": [
+    272,
+    195
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-09",
+    "2020-09-12"
+   ],
+   "nDays": 35,
+   "nPairs": 34,
+   "pixelAreaKm2": 0.140735,
+   "finalDetectedAreaKm2": 418.64,
+   "perimeterDays": {
+    "nirops": 29,
+    "feds": 35
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0013
+   }
+  },
+  {
+   "event": "2020/fire_24332592",
+   "file": "data/pipeline/pilot/2020_fire_24332592.npz",
+   "sha256": "9059028f2b9c0bb1e5249c8fca9ffb89e80acaaf983f6ea575fcd039c15c7f68",
+   "bytes": 8412918,
+   "split": "train",
+   "centerLonLat": [
+    -120.08328374168487,
+    41.00073915739042
+   ],
+   "shape": [
+    193,
+    235
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-11",
+    "2020-09-11"
+   ],
+   "nDays": 32,
+   "nPairs": 31,
+   "pixelAreaKm2": 0.140529,
+   "finalDetectedAreaKm2": 329.77,
+   "perimeterDays": {
+    "nirops": 20,
+    "feds": 25
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0142
+   }
+  },
+  {
+   "event": "2020/fire_24332600",
+   "file": "data/pipeline/pilot/2020_fire_24332600.npz",
+   "sha256": "25f97cf31e8fbca3d483204fc9a0938cfebde9126de8d46faef6c97e6d08d30c",
+   "bytes": 3199213,
+   "split": "val",
+   "centerLonLat": [
+    -123.64296760643131,
+    41.16760679921102
+   ],
+   "shape": [
+    132,
+    168
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-03",
+    "2020-08-22"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.140727,
+   "finalDetectedAreaKm2": 96.89,
+   "perimeterDays": {
+    "nirops": 17,
+    "feds": 20
+   },
+   "missingFrac": {}
+  },
+  {
+   "event": "2020/fire_24332608",
+   "file": "data/pipeline/pilot/2020_fire_24332608.npz",
+   "sha256": "f1f4e84105d65a1a0a4897208d43f854028776d8f5c562778bafa6ee2fe094d1",
+   "bytes": 17504200,
+   "split": "val",
+   "centerLonLat": [
+    -123.39268266872132,
+    41.17548797275401
+   ],
+   "shape": [
+    257,
+    217
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-19",
+    "2020-10-16"
+   ],
+   "nDays": 59,
+   "nPairs": 58,
+   "pixelAreaKm2": 0.140734,
+   "finalDetectedAreaKm2": 604.55,
+   "perimeterDays": {
+    "nirops": 48,
+    "feds": 59
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.001
+   }
+  },
+  {
+   "event": "2020/fire_24332622",
+   "file": "data/pipeline/pilot/2020_fire_24332622.npz",
+   "sha256": "cec133213c375d3a7e333c60729fdcd6e62ddf3e6ef4b2553de2fdb5b0a41254",
+   "bytes": 10960481,
+   "split": "train",
+   "centerLonLat": [
+    -120.79671023234353,
+    40.32412423003635
+   ],
+   "shape": [
+    302,
+    195
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-14",
+    "2020-09-11"
+   ],
+   "nDays": 29,
+   "nPairs": 28,
+   "pixelAreaKm2": 0.140616,
+   "finalDetectedAreaKm2": 350.44,
+   "perimeterDays": {
+    "nirops": 22,
+    "feds": 26
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0307
+   }
+  },
+  {
+   "event": "2020/fire_24332628",
+   "file": "data/pipeline/pilot/2020_fire_24332628.npz",
+   "sha256": "a41eb4e9059fac94e66f555cafc29d91c1e4b9c2e67dad974f5c4ba1c2a892bf",
+   "bytes": 26817659,
+   "split": "train",
+   "centerLonLat": [
+    -122.97733079406457,
+    39.91264961862001
+   ],
+   "shape": [
+    297,
+    230
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-10",
+    "2020-10-24"
+   ],
+   "nDays": 76,
+   "nPairs": 75,
+   "pixelAreaKm2": 0.140738,
+   "finalDetectedAreaKm2": 4418.58,
+   "perimeterDays": {
+    "nirops": 55,
+    "feds": 69
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0005
+   }
+  },
+  {
+   "event": "2020/fire_24332647",
+   "file": "data/pipeline/pilot/2020_fire_24332647.npz",
+   "sha256": "76440562ccada5ce89c8d03b199ba65f02dbba4b54a1b7a8b932b96146d14f7f",
+   "bytes": 21116478,
+   "split": "train",
+   "centerLonLat": [
+    -121.19765773001068,
+    39.68242018776591
+   ],
+   "shape": [
+    276,
+    236
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-11",
+    "2020-10-09"
+   ],
+   "nDays": 60,
+   "nPairs": 59,
+   "pixelAreaKm2": 0.140655,
+   "finalDetectedAreaKm2": 1206.28,
+   "perimeterDays": {
+    "nirops": 50,
+    "feds": 53
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0091
+   }
+  },
+  {
+   "event": "2020/fire_24332676",
+   "file": "data/pipeline/pilot/2020_fire_24332676.npz",
+   "sha256": "e07ae1857ea043a54f218d576be182de4dea7d3286971e58adb8165f6d73dc89",
+   "bytes": 5612718,
+   "split": "train",
+   "centerLonLat": [
+    -119.9680220942073,
+    39.60614220940984
+   ],
+   "shape": [
+    249,
+    173
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-09",
+    "2020-08-25"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.140503,
+   "finalDetectedAreaKm2": 139.36,
+   "perimeterDays": {
+    "nirops": 10,
+    "feds": 7
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0298
+   }
+  },
+  {
+   "event": "2020/fire_24332700",
+   "file": "data/pipeline/pilot/2020_fire_24332700.npz",
+   "sha256": "3d0dc24f6eab432e062a19be2af9f7143b36dbd9ad516740eb8c31c2e627a064",
+   "bytes": 10116823,
+   "split": "train",
+   "centerLonLat": [
+    -122.27986705170777,
+    38.622997744726554
+   ],
+   "shape": [
+    298,
+    188
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-09",
+    "2020-09-06"
+   ],
+   "nDays": 29,
+   "nPairs": 28,
+   "pixelAreaKm2": 0.140724,
+   "finalDetectedAreaKm2": 1168.17,
+   "perimeterDays": {
+    "nirops": 21,
+    "feds": 15
+   },
+   "missingFrac": {
+    "slope_deg": 0.0032,
+    "aspect_deg": 0.0032,
+    "elevation_m": 0.0024,
+    "sb40_dead_extinction_moisture_pct": 0.0375,
+    "pdsi": 0.0004,
+    "ndvi": 0.0018,
+    "evi2": 0.0018
+   }
+  },
+  {
+   "event": "2020/fire_24332702",
+   "file": "data/pipeline/pilot/2020_fire_24332702.npz",
+   "sha256": "b9036a4bb058e0ef80f67bf8eadb59ae6475daba7f882bd1b2d9ebec21d0366a",
+   "bytes": 4301570,
+   "split": "train",
+   "centerLonLat": [
+    -122.92615970798052,
+    38.51366678946426
+   ],
+   "shape": [
+    175,
+    191
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-12",
+    "2020-08-31"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.140737,
+   "finalDetectedAreaKm2": 278.16,
+   "perimeterDays": {
+    "nirops": 14,
+    "feds": 14
+   },
+   "missingFrac": {
+    "slope_deg": 0.166,
+    "aspect_deg": 0.166,
+    "elevation_m": 0.1612,
+    "fbfm40_majority": 0.0947,
+    "frac_NB": 0.0947,
+    "frac_GR": 0.0947,
+    "frac_GS": 0.0947,
+    "frac_SH": 0.0947,
+    "frac_TU": 0.0947,
+    "frac_TL": 0.0947,
+    "frac_SB": 0.0947,
+    "frac_water": 0.0947,
+    "sb40_total_load_kg_m2": 0.0947,
+    "sb40_dead_load_kg_m2": 0.0947,
+    "sb40_live_load_kg_m2": 0.0947,
+    "sb40_load_1h_kg_m2": 0.0947,
+    "sb40_depth_m": 0.0947,
+    "sb40_dead_extinction_moisture_pct": 0.1652,
+    "lf_cc": 0.0947,
+    "lf_ch": 0.0947,
+    "lf_cbh": 0.0947,
+    "lf_cbd": 0.0947,
+    "disturbed_since_2017_frac": 0.0947,
+    "precip_mm": 0.0904,
+    "wind_speed_ms": 0.0904,
+    "wind_from_deg": 0.0904,
+    "tmin_c": 0.0904,
+    "tmax_c": 0.0904,
+    "erc": 0.0904,
+    "specific_humidity": 0.0904,
+    "pdsi": 0.1427,
+    "ndvi": 0.1551,
+    "evi2": 0.1551,
+    "fm100_pct": 0.0909,
+    "fm1000_pct": 0.0909,
+    "rh_min_pct": 0.0909,
+    "rh_max_pct": 0.0909,
+    "vpd_kpa": 0.0909,
+    "srad_wm2": 0.0909,
+    "fm1h_emc_est_pct": 0.0909
+   }
+  },
+  {
+   "event": "2020/fire_24332704",
+   "file": "data/pipeline/pilot/2020_fire_24332704.npz",
+   "sha256": "f049ddc655267ea254ac87979fffcb9ee92046bfb3a4e5645a2e7b904d15fee5",
+   "bytes": 6518314,
+   "split": "train",
+   "centerLonLat": [
+    -119.70618203155321,
+    38.48424346454163
+   ],
+   "shape": [
+    232,
+    151
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-25",
+    "2020-09-20"
+   ],
+   "nDays": 27,
+   "nPairs": 26,
+   "pixelAreaKm2": 0.140452,
+   "finalDetectedAreaKm2": 139.08,
+   "perimeterDays": {
+    "nirops": 20,
+    "feds": 19
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0054
+   }
+  },
+  {
+   "event": "2020/fire_24332728",
+   "file": "data/pipeline/pilot/2020_fire_24332728.npz",
+   "sha256": "8e09e4b910b4a15b2cc1d9f8ca2e5528bd310a9bc855731b2802e4b6abcf02e4",
+   "bytes": 403174,
+   "split": "train",
+   "centerLonLat": [
+    -118.98111512215155,
+    37.91776275698312
+   ],
+   "shape": [
+    54,
+    54
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-11",
+    "2020-08-29"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140306,
+   "finalDetectedAreaKm2": 2.53,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.1944
+   }
+  },
+  {
+   "event": "2020/fire_24332731",
+   "file": "data/pipeline/pilot/2020_fire_24332731.npz",
+   "sha256": "15a0e39772ee30b60ba8c3c671ffeb508e9bd51055495b3f60da00885d9c8e6f",
+   "bytes": 8679330,
+   "split": "train",
+   "centerLonLat": [
+    -120.2818983910426,
+    37.799611699533195
+   ],
+   "shape": [
+    296,
+    236
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-15",
+    "2020-08-29"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140539,
+   "finalDetectedAreaKm2": 27.84,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 7
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0093
+   }
+  },
+  {
+   "event": "2020/fire_24332732",
+   "file": "data/pipeline/pilot/2020_fire_24332732.npz",
+   "sha256": "d0bbbb51ee9b574788eef0f4a8431e33c0457f9a9abc5f580e83a0eb6707b235",
+   "bytes": 13239489,
+   "split": "val",
+   "centerLonLat": [
+    -121.43243130769922,
+    37.3642849538772
+   ],
+   "shape": [
+    286,
+    242
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-08",
+    "2020-09-08"
+   ],
+   "nDays": 32,
+   "nPairs": 31,
+   "pixelAreaKm2": 0.140671,
+   "finalDetectedAreaKm2": 1411.88,
+   "perimeterDays": {
+    "nirops": 22,
+    "feds": 24
+   },
+   "missingFrac": {
+    "slope_deg": 0.0078,
+    "aspect_deg": 0.0078,
+    "elevation_m": 0.0074,
+    "sb40_dead_extinction_moisture_pct": 0.0497,
+    "pdsi": 0.0037,
+    "ndvi": 0.007,
+    "evi2": 0.007
+   }
+  },
+  {
+   "event": "2020/fire_24332746",
+   "file": "data/pipeline/pilot/2020_fire_24332746.npz",
+   "sha256": "207ac0553859561b1fd147969968584bf8bf9ef9c67dd90ed1c3fccc1df584f4",
+   "bytes": 5282199,
+   "split": "val",
+   "centerLonLat": [
+    -122.08123549527919,
+    37.28998281065686
+   ],
+   "shape": [
+    210,
+    170
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-12",
+    "2020-09-05"
+   ],
+   "nDays": 25,
+   "nPairs": 24,
+   "pixelAreaKm2": 0.140715,
+   "finalDetectedAreaKm2": 442.27,
+   "perimeterDays": {
+    "nirops": 21,
+    "feds": 21
+   },
+   "missingFrac": {
+    "slope_deg": 0.1796,
+    "aspect_deg": 0.1796,
+    "elevation_m": 0.1679,
+    "fbfm40_majority": 0.0474,
+    "frac_NB": 0.0474,
+    "frac_GR": 0.0474,
+    "frac_GS": 0.0474,
+    "frac_SH": 0.0474,
+    "frac_TU": 0.0474,
+    "frac_TL": 0.0474,
+    "frac_SB": 0.0474,
+    "frac_water": 0.0474,
+    "sb40_total_load_kg_m2": 0.0474,
+    "sb40_dead_load_kg_m2": 0.0474,
+    "sb40_live_load_kg_m2": 0.0474,
+    "sb40_load_1h_kg_m2": 0.0474,
+    "sb40_depth_m": 0.0474,
+    "sb40_dead_extinction_moisture_pct": 0.2287,
+    "lf_cc": 0.0474,
+    "lf_ch": 0.0474,
+    "lf_cbh": 0.0474,
+    "lf_cbd": 0.0474,
+    "disturbed_since_2017_frac": 0.0474,
+    "precip_mm": 0.0581,
+    "wind_speed_ms": 0.0581,
+    "wind_from_deg": 0.0581,
+    "tmin_c": 0.0581,
+    "tmax_c": 0.0581,
+    "erc": 0.0581,
+    "specific_humidity": 0.0581,
+    "pdsi": 0.1082,
+    "ndvi": 0.1608,
+    "evi2": 0.1608,
+    "fm100_pct": 0.0586,
+    "fm1000_pct": 0.0586,
+    "rh_min_pct": 0.0586,
+    "rh_max_pct": 0.0586,
+    "vpd_kpa": 0.0586,
+    "srad_wm2": 0.0586,
+    "fm1h_emc_est_pct": 0.0586
+   }
+  },
+  {
+   "event": "2020/fire_24332760",
+   "file": "data/pipeline/pilot/2020_fire_24332760.npz",
+   "sha256": "d1aff6d6465134851381c419be8466e4d962acd42f439a3436c68667fe03fcf8",
+   "bytes": 4462192,
+   "split": "train",
+   "centerLonLat": [
+    -121.57600057935677,
+    36.48049862017807
+   ],
+   "shape": [
+    301,
+    114
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-13",
+    "2020-08-31"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140681,
+   "finalDetectedAreaKm2": 409.92,
+   "perimeterDays": {
+    "nirops": 15,
+    "feds": 16
+   },
+   "missingFrac": {
+    "slope_deg": 0.1103,
+    "aspect_deg": 0.1103,
+    "elevation_m": 0.1064,
+    "fbfm40_majority": 0.0555,
+    "frac_NB": 0.0555,
+    "frac_GR": 0.0555,
+    "frac_GS": 0.0555,
+    "frac_SH": 0.0555,
+    "frac_TU": 0.0555,
+    "frac_TL": 0.0555,
+    "frac_SB": 0.0555,
+    "frac_water": 0.0555,
+    "sb40_total_load_kg_m2": 0.0555,
+    "sb40_dead_load_kg_m2": 0.0555,
+    "sb40_live_load_kg_m2": 0.0555,
+    "sb40_load_1h_kg_m2": 0.0555,
+    "sb40_depth_m": 0.0555,
+    "sb40_dead_extinction_moisture_pct": 0.1383,
+    "lf_cc": 0.0555,
+    "lf_ch": 0.0555,
+    "lf_cbh": 0.0555,
+    "lf_cbd": 0.0555,
+    "disturbed_since_2017_frac": 0.0555,
+    "precip_mm": 0.0603,
+    "wind_speed_ms": 0.0603,
+    "wind_from_deg": 0.0603,
+    "tmin_c": 0.0603,
+    "tmax_c": 0.0603,
+    "erc": 0.0603,
+    "specific_humidity": 0.0603,
+    "pdsi": 0.085,
+    "ndvi": 0.1026,
+    "evi2": 0.1026,
+    "fm100_pct": 0.0605,
+    "fm1000_pct": 0.0605,
+    "rh_min_pct": 0.0605,
+    "rh_max_pct": 0.0605,
+    "vpd_kpa": 0.0605,
+    "srad_wm2": 0.0605,
+    "fm1h_emc_est_pct": 0.0605
+   }
+  },
+  {
+   "event": "2020/fire_24332761",
+   "file": "data/pipeline/pilot/2020_fire_24332761.npz",
+   "sha256": "e6acafb09597ccd93501edc3097154a628aa0953eb871d8985db71accea12402",
+   "bytes": 2943529,
+   "split": "train",
+   "centerLonLat": [
+    -121.57908039109766,
+    36.31151311401293
+   ],
+   "shape": [
+    222,
+    114
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-15",
+    "2020-08-31"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.140681,
+   "finalDetectedAreaKm2": 409.36,
+   "perimeterDays": {
+    "nirops": 15,
+    "feds": 16
+   },
+   "missingFrac": {
+    "slope_deg": 0.1765,
+    "aspect_deg": 0.1765,
+    "elevation_m": 0.1722,
+    "fbfm40_majority": 0.0999,
+    "frac_NB": 0.0999,
+    "frac_GR": 0.0999,
+    "frac_GS": 0.0999,
+    "frac_SH": 0.0999,
+    "frac_TU": 0.0999,
+    "frac_TL": 0.0999,
+    "frac_SB": 0.0999,
+    "frac_water": 0.0999,
+    "sb40_total_load_kg_m2": 0.0999,
+    "sb40_dead_load_kg_m2": 0.0999,
+    "sb40_live_load_kg_m2": 0.0999,
+    "sb40_load_1h_kg_m2": 0.0999,
+    "sb40_depth_m": 0.0999,
+    "sb40_dead_extinction_moisture_pct": 0.2044,
+    "lf_cc": 0.0999,
+    "lf_ch": 0.0999,
+    "lf_cbh": 0.0999,
+    "lf_cbd": 0.0999,
+    "disturbed_since_2017_frac": 0.0999,
+    "precip_mm": 0.1079,
+    "wind_speed_ms": 0.1079,
+    "wind_from_deg": 0.1079,
+    "tmin_c": 0.1079,
+    "tmax_c": 0.1079,
+    "erc": 0.1079,
+    "specific_humidity": 0.1079,
+    "pdsi": 0.146,
+    "ndvi": 0.1687,
+    "evi2": 0.1687,
+    "fm100_pct": 0.1085,
+    "fm1000_pct": 0.1085,
+    "rh_min_pct": 0.1085,
+    "rh_max_pct": 0.1085,
+    "vpd_kpa": 0.1085,
+    "srad_wm2": 0.1085,
+    "fm1h_emc_est_pct": 0.1085
+   }
+  },
+  {
+   "event": "2020/fire_24332763",
+   "file": "data/pipeline/pilot/2020_fire_24332763.npz",
+   "sha256": "4e753d2d2c501863a66e751c8bc624018b0942610ebd0169072f6d08d41943d3",
+   "bytes": 14399312,
+   "split": "train",
+   "centerLonLat": [
+    -118.5248432664,
+    36.27329684299103
+   ],
+   "shape": [
+    203,
+    207
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-16",
+    "2020-10-15"
+   ],
+   "nDays": 61,
+   "nPairs": 60,
+   "pixelAreaKm2": 0.140178,
+   "finalDetectedAreaKm2": 931.64,
+   "perimeterDays": {
+    "nirops": 54,
+    "feds": 57
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.022,
+    "ndvi": 0.0002,
+    "evi2": 0.0002
+   }
+  },
+  {
+   "event": "2020/fire_24332764",
+   "file": "data/pipeline/pilot/2020_fire_24332764.npz",
+   "sha256": "fbf0e32a332d14892646652feadb29faa0a7117cb43fa2397b649d3177d45082",
+   "bytes": 7884462,
+   "split": "train",
+   "centerLonLat": [
+    -121.48486511579847,
+    36.2157027035831
+   ],
+   "shape": [
+    216,
+    161
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-12",
+    "2020-09-26"
+   ],
+   "nDays": 46,
+   "nPairs": 45,
+   "pixelAreaKm2": 0.140673,
+   "finalDetectedAreaKm2": 759.38,
+   "perimeterDays": {
+    "nirops": 41,
+    "feds": 42
+   },
+   "missingFrac": {
+    "slope_deg": 0.1925,
+    "aspect_deg": 0.1925,
+    "elevation_m": 0.1888,
+    "fbfm40_majority": 0.1223,
+    "frac_NB": 0.1223,
+    "frac_GR": 0.1223,
+    "frac_GS": 0.1223,
+    "frac_SH": 0.1223,
+    "frac_TU": 0.1223,
+    "frac_TL": 0.1223,
+    "frac_SB": 0.1223,
+    "frac_water": 0.1223,
+    "sb40_total_load_kg_m2": 0.1223,
+    "sb40_dead_load_kg_m2": 0.1223,
+    "sb40_live_load_kg_m2": 0.1223,
+    "sb40_load_1h_kg_m2": 0.1223,
+    "sb40_depth_m": 0.1223,
+    "sb40_dead_extinction_moisture_pct": 0.2088,
+    "lf_cc": 0.1223,
+    "lf_ch": 0.1223,
+    "lf_cbh": 0.1223,
+    "lf_cbd": 0.1223,
+    "disturbed_since_2017_frac": 0.1223,
+    "precip_mm": 0.1305,
+    "wind_speed_ms": 0.1305,
+    "wind_from_deg": 0.1305,
+    "tmin_c": 0.1305,
+    "tmax_c": 0.1305,
+    "erc": 0.1305,
+    "specific_humidity": 0.1305,
+    "pdsi": 0.1643,
+    "ndvi": 0.1853,
+    "evi2": 0.1853,
+    "fm100_pct": 0.1309,
+    "fm1000_pct": 0.1309,
+    "rh_min_pct": 0.1309,
+    "rh_max_pct": 0.1309,
+    "vpd_kpa": 0.1309,
+    "srad_wm2": 0.1309,
+    "fm1h_emc_est_pct": 0.1309
+   }
+  },
+  {
+   "event": "2020/fire_24332768",
+   "file": "data/pipeline/pilot/2020_fire_24332768.npz",
+   "sha256": "150a388cc023ee3e0df3a228ae1bfabd40e9a61a05bff23985396d26a23784d7",
+   "bytes": 784781,
+   "split": "train",
+   "centerLonLat": [
+    -117.60880041850488,
+    36.06998435856956
+   ],
+   "shape": [
+    85,
+    97
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-16",
+    "2020-08-28"
+   ],
+   "nDays": 13,
+   "nPairs": 12,
+   "pixelAreaKm2": 0.139922,
+   "finalDetectedAreaKm2": 72.7,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 5
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0013
+   }
+  },
+  {
+   "event": "2020/fire_24332779",
+   "file": "data/pipeline/pilot/2020_fire_24332779.npz",
+   "sha256": "2f36af5eb608154762d4008ec05ee848e65b2d2bcd28d824fa0c5f6faab41e16",
+   "bytes": 2105079,
+   "split": "train",
+   "centerLonLat": [
+    -118.45157623013331,
+    35.29774529766079
+   ],
+   "shape": [
+    154,
+    98
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-07-30",
+    "2020-08-15"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.140145,
+   "finalDetectedAreaKm2": 43.31,
+   "perimeterDays": {
+    "nirops": 7,
+    "feds": 6
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0019
+   }
+  },
+  {
+   "event": "2020/fire_24332783",
+   "file": "data/pipeline/pilot/2020_fire_24332783.npz",
+   "sha256": "6f8d57c9a10191366b70ab3e6129372e636f3284621798a82fd2e8a5801b27c7",
+   "bytes": 1309571,
+   "split": "train",
+   "centerLonLat": [
+    -115.56411685957949,
+    35.40378178655705
+   ],
+   "shape": [
+    154,
+    90
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-11",
+    "2020-08-24"
+   ],
+   "nDays": 14,
+   "nPairs": 13,
+   "pixelAreaKm2": 0.139165,
+   "finalDetectedAreaKm2": 41.2,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 4
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0119
+   }
+  },
+  {
+   "event": "2020/fire_24332787",
+   "file": "data/pipeline/pilot/2020_fire_24332787.npz",
+   "sha256": "38fa5f2250cca9493e7ba48542c0740293e8f1c92aa836f130c5e55f849a8ef9",
+   "bytes": 11566703,
+   "split": "train",
+   "centerLonLat": [
+    -118.56336615999142,
+    34.680343929802724
+   ],
+   "shape": [
+    306,
+    255
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-07",
+    "2020-08-28"
+   ],
+   "nDays": 22,
+   "nPairs": 21,
+   "pixelAreaKm2": 0.140165,
+   "finalDetectedAreaKm2": 133.45,
+   "perimeterDays": {
+    "nirops": 15,
+    "feds": 11
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0294
+   }
+  },
+  {
+   "event": "2020/fire_24332791",
+   "file": "data/pipeline/pilot/2020_fire_24332791.npz",
+   "sha256": "a9b8f22c670b4298bb793ef46a37158b7cf8c3f426bd2d5eafdc1f863e5960c6",
+   "bytes": 5783702,
+   "split": "train",
+   "centerLonLat": [
+    -117.91415967684397,
+    33.99303014177402
+   ],
+   "shape": [
+    190,
+    262
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-09",
+    "2020-08-24"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.139974,
+   "finalDetectedAreaKm2": 34.88,
+   "perimeterDays": {
+    "nirops": 10,
+    "feds": 7
+   },
+   "missingFrac": {
+    "slope_deg": 0.0442,
+    "aspect_deg": 0.0442,
+    "elevation_m": 0.0389,
+    "fbfm40_majority": 0.0001,
+    "frac_NB": 0.0001,
+    "frac_GR": 0.0001,
+    "frac_GS": 0.0001,
+    "frac_SH": 0.0001,
+    "frac_TU": 0.0001,
+    "frac_TL": 0.0001,
+    "frac_SB": 0.0001,
+    "frac_water": 0.0001,
+    "sb40_total_load_kg_m2": 0.0001,
+    "sb40_dead_load_kg_m2": 0.0001,
+    "sb40_live_load_kg_m2": 0.0001,
+    "sb40_load_1h_kg_m2": 0.0001,
+    "sb40_depth_m": 0.0001,
+    "sb40_dead_extinction_moisture_pct": 0.2246,
+    "lf_cc": 0.0001,
+    "lf_ch": 0.0001,
+    "lf_cbh": 0.0001,
+    "lf_cbd": 0.0001,
+    "disturbed_since_2017_frac": 0.0001,
+    "precip_mm": 0.0022,
+    "wind_speed_ms": 0.0022,
+    "wind_from_deg": 0.0022,
+    "tmin_c": 0.0022,
+    "tmax_c": 0.0022,
+    "erc": 0.0022,
+    "specific_humidity": 0.0022,
+    "pdsi": 0.0214,
+    "ndvi": 0.0344,
+    "evi2": 0.0344,
+    "fm100_pct": 0.0022,
+    "fm1000_pct": 0.0022,
+    "rh_min_pct": 0.0022,
+    "rh_max_pct": 0.0022,
+    "vpd_kpa": 0.0022,
+    "srad_wm2": 0.0022,
+    "fm1h_emc_est_pct": 0.0022
+   }
+  },
+  {
+   "event": "2020/fire_24461328",
+   "file": "data/pipeline/pilot/2020_fire_24461328.npz",
+   "sha256": "6c946c8b1fb4f9491a7c40326adfb4db7bda62fd5238860a473840daf86c0d63",
+   "bytes": 8438131,
+   "split": "train",
+   "centerLonLat": [
+    -123.4418907909012,
+    41.84073198940377
+   ],
+   "shape": [
+    211,
+    197
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-31",
+    "2020-10-02"
+   ],
+   "nDays": 33,
+   "nPairs": 32,
+   "pixelAreaKm2": 0.140733,
+   "finalDetectedAreaKm2": 763.17,
+   "perimeterDays": {
+    "nirops": 15,
+    "feds": 25
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0001
+   }
+  },
+  {
+   "event": "2020/fire_24461347",
+   "file": "data/pipeline/pilot/2020_fire_24461347.npz",
+   "sha256": "21f80c1c76c7b36a414fda76e969883feef4c3772ec19bab56e76d7725cd72a7",
+   "bytes": 10079846,
+   "split": "train",
+   "centerLonLat": [
+    -123.23452916643704,
+    41.95280198628735
+   ],
+   "shape": [
+    278,
+    224
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-09-04",
+    "2020-09-27"
+   ],
+   "nDays": 24,
+   "nPairs": 23,
+   "pixelAreaKm2": 0.140736,
+   "finalDetectedAreaKm2": 757.97,
+   "perimeterDays": {
+    "nirops": 12,
+    "feds": 20
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0016
+   }
+  },
+  {
+   "event": "2020/fire_24461421",
+   "file": "data/pipeline/pilot/2020_fire_24461421.npz",
+   "sha256": "3bc545dcca636a63ea5f63ffb511fc9de0da0b3559a5878d7b2aac1c93449b99",
+   "bytes": 6744981,
+   "split": "train",
+   "centerLonLat": [
+    -122.66793978022159,
+    40.378420632725486
+   ],
+   "shape": [
+    263,
+    206
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-09-23",
+    "2020-10-07"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140735,
+   "finalDetectedAreaKm2": 426.23,
+   "perimeterDays": {
+    "nirops": 15,
+    "feds": 15
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0064
+   }
+  },
+  {
+   "event": "2020/fire_24461607",
+   "file": "data/pipeline/pilot/2020_fire_24461607.npz",
+   "sha256": "c64c7d4be5642a815764a176e195c4e9304f9cd467eb475a563a76c17c0814fc",
+   "bytes": 6052316,
+   "split": "train",
+   "centerLonLat": [
+    -122.44519463143973,
+    38.41098981997465
+   ],
+   "shape": [
+    224,
+    190
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-09-22",
+    "2020-10-11"
+   ],
+   "nDays": 20,
+   "nPairs": 19,
+   "pixelAreaKm2": 0.140729,
+   "finalDetectedAreaKm2": 333.0,
+   "perimeterDays": {
+    "nirops": 14,
+    "feds": 11
+   },
+   "missingFrac": {
+    "slope_deg": 0.0425,
+    "aspect_deg": 0.0425,
+    "elevation_m": 0.0381,
+    "sb40_dead_extinction_moisture_pct": 0.0619,
+    "pdsi": 0.0184,
+    "ndvi": 0.033,
+    "evi2": 0.033
+   }
+  },
+  {
+   "event": "2020/fire_24461618",
+   "file": "data/pipeline/pilot/2020_fire_24461618.npz",
+   "sha256": "01ba835c279097752f5dc821a6aeb312ec7a6c04f2aaa1b5841ff9e562f18f7b",
+   "bytes": 11927210,
+   "split": "train",
+   "centerLonLat": [
+    -119.54126933760924,
+    37.79369253453962
+   ],
+   "shape": [
+    281,
+    213
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-29",
+    "2020-09-27"
+   ],
+   "nDays": 30,
+   "nPairs": 29,
+   "pixelAreaKm2": 0.140416,
+   "finalDetectedAreaKm2": 630.14,
+   "perimeterDays": {
+    "nirops": 21,
+    "feds": 24
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0169
+   }
+  },
+  {
+   "event": "2020/fire_24461623",
+   "file": "data/pipeline/pilot/2020_fire_24461623.npz",
+   "sha256": "d056d0f893a58ae96e15a101750698eaf943f3f7101123b27d16b2146d8aaf58",
+   "bytes": 17654818,
+   "split": "train",
+   "centerLonLat": [
+    -119.34974840878517,
+    37.2710231553089
+   ],
+   "shape": [
+    275,
+    230
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-29",
+    "2020-10-15"
+   ],
+   "nDays": 48,
+   "nPairs": 47,
+   "pixelAreaKm2": 0.140375,
+   "finalDetectedAreaKm2": 1629.0,
+   "perimeterDays": {
+    "nirops": 36,
+    "feds": 41
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0107
+   }
+  },
+  {
+   "event": "2020/fire_24461771",
+   "file": "data/pipeline/pilot/2020_fire_24461771.npz",
+   "sha256": "dfbcab1f548568cba252867774067352e8173e0db239469d78297202a3ac0f73",
+   "bytes": 14615740,
+   "split": "train",
+   "centerLonLat": [
+    -117.92838235136482,
+    34.29755709594016
+   ],
+   "shape": [
+    289,
+    262
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-31",
+    "2020-10-02"
+   ],
+   "nDays": 33,
+   "nPairs": 32,
+   "pixelAreaKm2": 0.139984,
+   "finalDetectedAreaKm2": 566.44,
+   "perimeterDays": {
+    "nirops": 26,
+    "feds": 27
+   },
+   "missingFrac": {
+    "slope_deg": 0.0091,
+    "aspect_deg": 0.0091,
+    "elevation_m": 0.0086,
+    "fbfm40_majority": 0.001,
+    "frac_NB": 0.001,
+    "frac_GR": 0.001,
+    "frac_GS": 0.001,
+    "frac_SH": 0.001,
+    "frac_TU": 0.001,
+    "frac_TL": 0.001,
+    "frac_SB": 0.001,
+    "frac_water": 0.001,
+    "sb40_total_load_kg_m2": 0.001,
+    "sb40_dead_load_kg_m2": 0.001,
+    "sb40_live_load_kg_m2": 0.001,
+    "sb40_load_1h_kg_m2": 0.001,
+    "sb40_depth_m": 0.001,
+    "sb40_dead_extinction_moisture_pct": 0.1133,
+    "lf_cc": 0.001,
+    "lf_ch": 0.001,
+    "lf_cbh": 0.001,
+    "lf_cbd": 0.001,
+    "disturbed_since_2017_frac": 0.001,
+    "precip_mm": 0.0015,
+    "wind_speed_ms": 0.0015,
+    "wind_from_deg": 0.0015,
+    "tmin_c": 0.0015,
+    "tmax_c": 0.0015,
+    "erc": 0.0015,
+    "specific_humidity": 0.0015,
+    "pdsi": 0.005,
+    "ndvi": 0.0079,
+    "evi2": 0.0079,
+    "fm100_pct": 0.0015,
+    "fm1000_pct": 0.0015,
+    "rh_min_pct": 0.0015,
+    "rh_max_pct": 0.0015,
+    "vpd_kpa": 0.0015,
+    "srad_wm2": 0.0015,
+    "fm1h_emc_est_pct": 0.0015
+   }
+  },
+  {
+   "event": "2020/fire_24461780",
+   "file": "data/pipeline/pilot/2020_fire_24461780.npz",
+   "sha256": "6dcd77923ffdb51a3fe52952259c900ee1a9503a18a602ec6725b189aad13693",
+   "bytes": 11974627,
+   "split": "train",
+   "centerLonLat": [
+    -116.9676887547258,
+    34.193145281954074
+   ],
+   "shape": [
+    253,
+    257
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-08-31",
+    "2020-09-29"
+   ],
+   "nDays": 30,
+   "nPairs": 29,
+   "pixelAreaKm2": 0.139669,
+   "finalDetectedAreaKm2": 146.11,
+   "perimeterDays": {
+    "nirops": 23,
+    "feds": 25
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0261
+   }
+  },
+  {
+   "event": "2020/fire_24604435",
+   "file": "data/pipeline/pilot/2020_fire_24604435.npz",
+   "sha256": "026326dfbbf29b51ed5cb5322f1b34b546fdfa01f779c86406da9379336e8d9d",
+   "bytes": 10063655,
+   "split": "train",
+   "centerLonLat": [
+    -119.25036583272232,
+    37.484122729826936
+   ],
+   "shape": [
+    289,
+    191
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-09-30",
+    "2020-10-25"
+   ],
+   "nDays": 26,
+   "nPairs": 25,
+   "pixelAreaKm2": 0.140357,
+   "finalDetectedAreaKm2": 488.95,
+   "perimeterDays": {
+    "nirops": 23,
+    "feds": 26
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0182
+   }
+  },
+  {
+   "event": "2020/fire_24604462",
+   "file": "data/pipeline/pilot/2020_fire_24604462.npz",
+   "sha256": "e7fab27737ee9b5c3313b30763afa0a2119759f397b2821b8ae6846133b708fa",
+   "bytes": 7433931,
+   "split": "train",
+   "centerLonLat": [
+    -117.71790597668449,
+    33.95434844224094
+   ],
+   "shape": [
+    256,
+    252
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-10-18",
+    "2020-11-02"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.139913,
+   "finalDetectedAreaKm2": 111.52,
+   "perimeterDays": {
+    "nirops": 7,
+    "feds": 3
+   },
+   "missingFrac": {
+    "slope_deg": 0.0705,
+    "aspect_deg": 0.0705,
+    "elevation_m": 0.0673,
+    "fbfm40_majority": 0.0343,
+    "frac_NB": 0.0343,
+    "frac_GR": 0.0343,
+    "frac_GS": 0.0343,
+    "frac_SH": 0.0343,
+    "frac_TU": 0.0343,
+    "frac_TL": 0.0343,
+    "frac_SB": 0.0343,
+    "frac_water": 0.0343,
+    "sb40_total_load_kg_m2": 0.0343,
+    "sb40_dead_load_kg_m2": 0.0343,
+    "sb40_live_load_kg_m2": 0.0343,
+    "sb40_load_1h_kg_m2": 0.0343,
+    "sb40_depth_m": 0.0343,
+    "sb40_dead_extinction_moisture_pct": 0.168,
+    "lf_cc": 0.0343,
+    "lf_ch": 0.0343,
+    "lf_cbh": 0.0343,
+    "lf_cbd": 0.0343,
+    "disturbed_since_2017_frac": 0.0343,
+    "precip_mm": 0.033,
+    "wind_speed_ms": 0.033,
+    "wind_from_deg": 0.033,
+    "tmin_c": 0.033,
+    "tmax_c": 0.033,
+    "erc": 0.033,
+    "specific_humidity": 0.033,
+    "pdsi": 0.0539,
+    "ndvi": 0.0652,
+    "evi2": 0.0652,
+    "fm100_pct": 0.0332,
+    "fm1000_pct": 0.0332,
+    "rh_min_pct": 0.0332,
+    "rh_max_pct": 0.0332,
+    "vpd_kpa": 0.0332,
+    "srad_wm2": 0.0332,
+    "fm1h_emc_est_pct": 0.0332
+   }
+  },
+  {
+   "event": "2020/fire_24604463",
+   "file": "data/pipeline/pilot/2020_fire_24604463.npz",
+   "sha256": "a4c7bfde4a070cb1d34ae7ca6246d692125b077eb8d7fafe9e3e8d99a9d978dc",
+   "bytes": 6225506,
+   "split": "train",
+   "centerLonLat": [
+    -117.71824281464636,
+    33.88345231723471
+   ],
+   "shape": [
+    214,
+    249
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-10-17",
+    "2020-11-02"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.139912,
+   "finalDetectedAreaKm2": 109.55,
+   "perimeterDays": {
+    "nirops": 7,
+    "feds": 3
+   },
+   "missingFrac": {
+    "slope_deg": 0.0819,
+    "aspect_deg": 0.0819,
+    "elevation_m": 0.0783,
+    "fbfm40_majority": 0.0397,
+    "frac_NB": 0.0397,
+    "frac_GR": 0.0397,
+    "frac_GS": 0.0397,
+    "frac_SH": 0.0397,
+    "frac_TU": 0.0397,
+    "frac_TL": 0.0397,
+    "frac_SB": 0.0397,
+    "frac_water": 0.0397,
+    "sb40_total_load_kg_m2": 0.0397,
+    "sb40_dead_load_kg_m2": 0.0397,
+    "sb40_live_load_kg_m2": 0.0397,
+    "sb40_load_1h_kg_m2": 0.0397,
+    "sb40_depth_m": 0.0397,
+    "sb40_dead_extinction_moisture_pct": 0.1959,
+    "lf_cc": 0.0397,
+    "lf_ch": 0.0397,
+    "lf_cbh": 0.0397,
+    "lf_cbd": 0.0397,
+    "disturbed_since_2017_frac": 0.0397,
+    "precip_mm": 0.0378,
+    "wind_speed_ms": 0.0378,
+    "wind_from_deg": 0.0378,
+    "tmin_c": 0.0378,
+    "tmax_c": 0.0378,
+    "erc": 0.0378,
+    "specific_humidity": 0.0378,
+    "pdsi": 0.0625,
+    "ndvi": 0.076,
+    "evi2": 0.076,
+    "fm100_pct": 0.0381,
+    "fm1000_pct": 0.0381,
+    "rh_min_pct": 0.0381,
+    "rh_max_pct": 0.0381,
+    "vpd_kpa": 0.0381,
+    "srad_wm2": 0.0381,
+    "fm1h_emc_est_pct": 0.0381
+   }
+  },
+  {
+   "event": "2020/fire_24695413",
+   "file": "data/pipeline/pilot/2020_fire_24695413.npz",
+   "sha256": "1700eea91d32abd8408b28b533967992b4427235bcbb2ba5ec4978a95a2689fc",
+   "bytes": 8382697,
+   "split": "train",
+   "centerLonLat": [
+    -121.96188397066462,
+    39.749207209541034
+   ],
+   "shape": [
+    261,
+    209
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-07",
+    "2020-11-30"
+   ],
+   "nDays": 24,
+   "nPairs": 23,
+   "pixelAreaKm2": 0.14071,
+   "finalDetectedAreaKm2": 61.17,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 8
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0428
+   }
+  },
+  {
+   "event": "2020/fire_24695430",
+   "file": "data/pipeline/pilot/2020_fire_24695430.npz",
+   "sha256": "b9b9b1d5b74db3401859fcd7a0857d45e8ad314f74e9d9b773a28ee0ef4970e3",
+   "bytes": 7800540,
+   "split": "train",
+   "centerLonLat": [
+    -121.70263286634102,
+    39.334387918071414
+   ],
+   "shape": [
+    300,
+    228
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-16",
+    "2020-11-30"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140694,
+   "finalDetectedAreaKm2": 72.14,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 15
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0748
+   }
+  },
+  {
+   "event": "2020/fire_24695442",
+   "file": "data/pipeline/pilot/2020_fire_24695442.npz",
+   "sha256": "d66ddcd81a75c96b93696b2812815439a6ef156afb7aaa41cf742c12fd6e58e2",
+   "bytes": 7063556,
+   "split": "train",
+   "centerLonLat": [
+    -121.66112781487304,
+    39.22917161469699
+   ],
+   "shape": [
+    301,
+    208
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-16",
+    "2020-11-30"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140691,
+   "finalDetectedAreaKm2": 63.14,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 15
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0865
+   }
+  },
+  {
+   "event": "2020/fire_24695447",
+   "file": "data/pipeline/pilot/2020_fire_24695447.npz",
+   "sha256": "c02628c459884c4f0ff342d856d44f9e20ecb6bd9a9ebe0e28b4f35f6df274d4",
+   "bytes": 7418210,
+   "split": "train",
+   "centerLonLat": [
+    -121.6707068386245,
+    39.18197597619799
+   ],
+   "shape": [
+    300,
+    212
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-15",
+    "2020-11-30"
+   ],
+   "nDays": 16,
+   "nPairs": 15,
+   "pixelAreaKm2": 0.140692,
+   "finalDetectedAreaKm2": 74.39,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 16
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0899
+   }
+  },
+  {
+   "event": "2020/fire_24695497",
+   "file": "data/pipeline/pilot/2020_fire_24695497.npz",
+   "sha256": "314de18e07fc22062996ec7d27193d8864869bec0d8eb724b9cc614bcd4d8f8f",
+   "bytes": 4437889,
+   "split": "train",
+   "centerLonLat": [
+    -119.2250397712377,
+    38.72642505326798
+   ],
+   "shape": [
+    182,
+    162
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-13",
+    "2020-12-05"
+   ],
+   "nDays": 23,
+   "nPairs": 22,
+   "pixelAreaKm2": 0.140365,
+   "finalDetectedAreaKm2": 14.91,
+   "perimeterDays": {
+    "nirops": 6,
+    "feds": 1
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0108
+   }
+  },
+  {
+   "event": "2020/fire_24695557",
+   "file": "data/pipeline/pilot/2020_fire_24695557.npz",
+   "sha256": "9f180e33ff94e9df9033df443e7f758b8c54976438e1c663d13fa365770dbd77",
+   "bytes": 3009619,
+   "split": "train",
+   "centerLonLat": [
+    -119.52193211197869,
+    37.47892654089751
+   ],
+   "shape": [
+    180,
+    117
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-16",
+    "2020-12-02"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.14041,
+   "finalDetectedAreaKm2": 2.11,
+   "perimeterDays": {
+    "nirops": 0,
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0097
+   }
+  },
+  {
+   "event": "2020/fire_24695566",
+   "file": "data/pipeline/pilot/2020_fire_24695566.npz",
+   "sha256": "e562f0fd9b1b11e4a14fa93a48a99ab301aa6d4e7498ab38c1b3806d0b1df2e3",
+   "bytes": 1800718,
+   "split": "train",
+   "centerLonLat": [
+    -119.48982669595256,
+    37.34959284662357
+   ],
+   "shape": [
+    103,
+    99
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-11",
+    "2020-12-03"
+   ],
+   "nDays": 23,
+   "nPairs": 22,
+   "pixelAreaKm2": 0.140403,
+   "finalDetectedAreaKm2": 1.55,
+   "perimeterDays": {
+    "nirops": 1,
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0012
+   }
+  },
+  {
+   "event": "2020/fire_24695584",
+   "file": "data/pipeline/pilot/2020_fire_24695584.npz",
+   "sha256": "14cfa69878e3dd009ab00386cf1b57216e35dcaa8c707268d900229c635fe761",
+   "bytes": 3027730,
+   "split": "train",
+   "centerLonLat": [
+    -119.52224519034328,
+    37.47217874675644
+   ],
+   "shape": [
+    175,
+    117
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-12",
+    "2020-11-29"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.14041,
+   "finalDetectedAreaKm2": 2.11,
+   "perimeterDays": {
+    "nirops": 1,
+    "feds": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0093
+   }
+  },
+  {
+   "event": "2020/fire_24695627",
+   "file": "data/pipeline/pilot/2020_fire_24695627.npz",
+   "sha256": "2b8afea6a1da5e39aace1f553a91f962450a48c3f7e7c050c7743c11b1b475b6",
+   "bytes": 7441920,
+   "split": "train",
+   "centerLonLat": [
+    -117.66313833434631,
+    33.79327989053509
+   ],
+   "shape": [
+    263,
+    260
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2020-11-26",
+    "2020-12-12"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.139893,
+   "finalDetectedAreaKm2": 53.86,
+   "perimeterDays": {
+    "nirops": 5,
+    "feds": 5
+   },
+   "missingFrac": {
+    "slope_deg": 0.1601,
+    "aspect_deg": 0.1601,
+    "elevation_m": 0.1568,
+    "fbfm40_majority": 0.1094,
+    "frac_NB": 0.1094,
+    "frac_GR": 0.1094,
+    "frac_GS": 0.1094,
+    "frac_SH": 0.1094,
+    "frac_TU": 0.1094,
+    "frac_TL": 0.1094,
+    "frac_SB": 0.1094,
+    "frac_water": 0.1094,
+    "sb40_total_load_kg_m2": 0.1094,
+    "sb40_dead_load_kg_m2": 0.1094,
+    "sb40_live_load_kg_m2": 0.1094,
+    "sb40_load_1h_kg_m2": 0.1094,
+    "sb40_depth_m": 0.1094,
+    "sb40_dead_extinction_moisture_pct": 0.242,
+    "lf_cc": 0.1094,
+    "lf_ch": 0.1094,
+    "lf_cbh": 0.1094,
+    "lf_cbd": 0.1094,
+    "disturbed_since_2017_frac": 0.1094,
+    "precip_mm": 0.1032,
+    "wind_speed_ms": 0.1032,
+    "wind_from_deg": 0.1032,
+    "tmin_c": 0.1032,
+    "tmax_c": 0.1032,
+    "erc": 0.1032,
+    "specific_humidity": 0.1032,
+    "pdsi": 0.4942,
+    "ndvi": 0.1547,
+    "evi2": 0.1547,
+    "fm100_pct": 0.1036,
+    "fm1000_pct": 0.1036,
+    "rh_min_pct": 0.1036,
+    "rh_max_pct": 0.1036,
+    "vpd_kpa": 0.1036,
+    "srad_wm2": 0.1036,
+    "fm1h_emc_est_pct": 0.1036
+   }
+  },
+  {
+   "event": "2021/fire_24935867",
+   "file": "data/pipeline/pilot/2021_fire_24935867.npz",
+   "sha256": "d3a4ebea8e9263f8a626a8bb561a8981b8b98c4c7fc9130ef95850736e928e2f",
+   "bytes": 10174121,
+   "split": "test",
+   "centerLonLat": [
+    -120.13358727489002,
+    37.890702312601235
+   ],
+   "shape": [
+    275,
+    201
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-02-02",
+    "2021-02-28"
+   ],
+   "nDays": 27,
+   "nPairs": 26,
+   "pixelAreaKm2": 0.140517,
+   "finalDetectedAreaKm2": 30.66,
+   "perimeterDays": {
+    "nirops": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0079
+   }
+  },
+  {
+   "event": "2021/fire_24935874",
+   "file": "data/pipeline/pilot/2021_fire_24935874.npz",
+   "sha256": "e5127d76e2bb92f31d1eb9f0cbbdc2d3e9cde6454ec2c9a166d11bb827698bc6",
+   "bytes": 8766892,
+   "split": "test",
+   "centerLonLat": [
+    -120.01660132560663,
+    37.725610657697295
+   ],
+   "shape": [
+    232,
+    196
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-01-31",
+    "2021-02-28"
+   ],
+   "nDays": 29,
+   "nPairs": 28,
+   "pixelAreaKm2": 0.140498,
+   "finalDetectedAreaKm2": 28.27,
+   "perimeterDays": {
+    "nirops": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0051
+   }
+  },
+  {
+   "event": "2021/fire_24935885",
+   "file": "data/pipeline/pilot/2021_fire_24935885.npz",
+   "sha256": "6da6dabb2547258f79df91f847ba5dbe1106d24e646cd76b1ab6f00efc2c12d4",
+   "bytes": 4380023,
+   "split": "test",
+   "centerLonLat": [
+    -120.33900369128358,
+    36.668853388527296
+   ],
+   "shape": [
+    303,
+    149
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-01-28",
+    "2021-02-09"
+   ],
+   "nDays": 13,
+   "nPairs": 12,
+   "pixelAreaKm2": 0.140542,
+   "finalDetectedAreaKm2": 17.3,
+   "perimeterDays": {
+    "nirops": 0
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0801
+   }
+  },
+  {
+   "event": "2021/fire_25204812",
+   "file": "data/pipeline/pilot/2021_fire_25204812.npz",
+   "sha256": "2d044f062126e519a7a9ff8a6322fd75799913c8d439b6e5819f57a11cd228f3",
+   "bytes": 3049610,
+   "split": "test",
+   "centerLonLat": [
+    -122.18948709627085,
+    41.58202224424027
+   ],
+   "shape": [
+    160,
+    137
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-06-22",
+    "2021-07-09"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.140722,
+   "finalDetectedAreaKm2": 191.67,
+   "perimeterDays": {
+    "nirops": 13
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0225
+   }
+  },
+  {
+   "event": "2021/fire_25204815",
+   "file": "data/pipeline/pilot/2021_fire_25204815.npz",
+   "sha256": "423d83fd5af5287ef49b76ca8dfd6954605e8aa08e7b071e7b5e439598a1bd06",
+   "bytes": 5906121,
+   "split": "test",
+   "centerLonLat": [
+    -122.33437031526971,
+    41.49175320941115
+   ],
+   "shape": [
+    215,
+    201
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-06-22",
+    "2021-07-09"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.140727,
+   "finalDetectedAreaKm2": 192.23,
+   "perimeterDays": {
+    "nirops": 13
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0117
+   }
+  },
+  {
+   "event": "2021/fire_25204820",
+   "file": "data/pipeline/pilot/2021_fire_25204820.npz",
+   "sha256": "c5446ab6c61a6ca9d8264b771a1d4acf734e478039da0089496418eb33c5bbd4",
+   "bytes": 7152815,
+   "split": "test",
+   "centerLonLat": [
+    -122.35682893370819,
+    41.03586364309562
+   ],
+   "shape": [
+    227,
+    225
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-06-25",
+    "2021-07-13"
+   ],
+   "nDays": 19,
+   "nPairs": 18,
+   "pixelAreaKm2": 0.140727,
+   "finalDetectedAreaKm2": 74.25,
+   "perimeterDays": {
+    "nirops": 15
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0162
+   }
+  },
+  {
+   "event": "2021/fire_25204848",
+   "file": "data/pipeline/pilot/2021_fire_25204848.npz",
+   "sha256": "0d660309b561776668152ce59149205fb0e5afe342161523f57c139f747e7131",
+   "bytes": 4276901,
+   "split": "test",
+   "centerLonLat": [
+    -121.39973078381747,
+    36.29910514968936
+   ],
+   "shape": [
+    245,
+    151
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-06-14",
+    "2021-06-28"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140666,
+   "finalDetectedAreaKm2": 30.52,
+   "perimeterDays": {
+    "nirops": 9
+   },
+   "missingFrac": {
+    "slope_deg": 0.0893,
+    "aspect_deg": 0.0893,
+    "elevation_m": 0.0867,
+    "fbfm40_majority": 0.0428,
+    "frac_NB": 0.0428,
+    "frac_GR": 0.0428,
+    "frac_GS": 0.0428,
+    "frac_SH": 0.0428,
+    "frac_TU": 0.0428,
+    "frac_TL": 0.0428,
+    "frac_SB": 0.0428,
+    "frac_water": 0.0428,
+    "sb40_total_load_kg_m2": 0.0428,
+    "sb40_dead_load_kg_m2": 0.0428,
+    "sb40_live_load_kg_m2": 0.0428,
+    "sb40_load_1h_kg_m2": 0.0428,
+    "sb40_depth_m": 0.0428,
+    "sb40_dead_extinction_moisture_pct": 0.1188,
+    "lf_cc": 0.0428,
+    "lf_ch": 0.0428,
+    "lf_cbh": 0.0428,
+    "lf_cbd": 0.0428,
+    "disturbed_since_2017_frac": 0.0428,
+    "precip_mm": 0.0512,
+    "wind_speed_ms": 0.0512,
+    "wind_from_deg": 0.0512,
+    "tmin_c": 0.0512,
+    "tmax_c": 0.0512,
+    "erc": 0.0512,
+    "specific_humidity": 0.0512,
+    "pdsi": 0.075,
+    "ndvi": 0.0843,
+    "evi2": 0.0843,
+    "fm100_pct": 0.0516,
+    "fm1000_pct": 0.0516,
+    "rh_min_pct": 0.0516,
+    "rh_max_pct": 0.0516,
+    "vpd_kpa": 0.0516,
+    "srad_wm2": 0.0516,
+    "fm1h_emc_est_pct": 0.0516
+   }
+  },
+  {
+   "event": "2021/fire_25294687",
+   "file": "data/pipeline/pilot/2021_fire_25294687.npz",
+   "sha256": "c815f1b8b338cf6250cf4026f64b7e8c1cb5f556af905508466e8bdd0e3ed22c",
+   "bytes": 16136783,
+   "split": "test",
+   "centerLonLat": [
+    -122.9992552839108,
+    41.138999392146175
+   ],
+   "shape": [
+    297,
+    178
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-25",
+    "2021-09-25"
+   ],
+   "nDays": 63,
+   "nPairs": 62,
+   "pixelAreaKm2": 0.140738,
+   "finalDetectedAreaKm2": 1913.2,
+   "perimeterDays": {
+    "nirops": 56
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0064,
+    "ndvi": 0.127,
+    "evi2": 0.127
+   }
+  },
+  {
+   "event": "2021/fire_25294691",
+   "file": "data/pipeline/pilot/2021_fire_25294691.npz",
+   "sha256": "31da3a342a44b90025f82cf4c3a00515253723fe3f72517b0158e37083f3ba65",
+   "bytes": 20387379,
+   "split": "test",
+   "centerLonLat": [
+    -123.13310615538376,
+    41.040959466438366
+   ],
+   "shape": [
+    297,
+    226
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-27",
+    "2021-09-27"
+   ],
+   "nDays": 63,
+   "nPairs": 62,
+   "pixelAreaKm2": 0.140737,
+   "finalDetectedAreaKm2": 2207.95,
+   "perimeterDays": {
+    "nirops": 58
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0043,
+    "ndvi": 0.127,
+    "evi2": 0.127
+   }
+  },
+  {
+   "event": "2021/fire_25294692",
+   "file": "data/pipeline/pilot/2021_fire_25294692.npz",
+   "sha256": "3273e8df97b095a5caff475d4d3c03613626b070ae180293b292a4c3977c30f5",
+   "bytes": 20185605,
+   "split": "test",
+   "centerLonLat": [
+    -123.25236106742716,
+    40.72321353811104
+   ],
+   "shape": [
+    297,
+    227
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-25",
+    "2021-09-24"
+   ],
+   "nDays": 62,
+   "nPairs": 61,
+   "pixelAreaKm2": 0.140736,
+   "finalDetectedAreaKm2": 2257.03,
+   "perimeterDays": {
+    "nirops": 55
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.002,
+    "ndvi": 0.129,
+    "evi2": 0.129
+   }
+  },
+  {
+   "event": "2021/fire_25294706",
+   "file": "data/pipeline/pilot/2021_fire_25294706.npz",
+   "sha256": "1e04b68b0ae93535eb60a9fc1bd6a2b9b92f659c7d954f765ef08d46fc03a374",
+   "bytes": 10427250,
+   "split": "test",
+   "centerLonLat": [
+    -122.90645494356293,
+    40.40588709517043
+   ],
+   "shape": [
+    218,
+    230
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-23",
+    "2021-09-01"
+   ],
+   "nDays": 41,
+   "nPairs": 40,
+   "pixelAreaKm2": 0.140737,
+   "finalDetectedAreaKm2": 1004.2,
+   "perimeterDays": {
+    "nirops": 34
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.002,
+    "ndvi": 0.1951,
+    "evi2": 0.1951
+   }
+  },
+  {
+   "event": "2021/fire_25294714",
+   "file": "data/pipeline/pilot/2021_fire_25294714.npz",
+   "sha256": "9f16f548feee15bccade4665fec30add6efd0f9ffc0954dc6dbe7eb080db4641",
+   "bytes": 24563282,
+   "split": "test",
+   "centerLonLat": [
+    -121.05576409211491,
+    40.21728988559067
+   ],
+   "shape": [
+    297,
+    235
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-08",
+    "2021-09-17"
+   ],
+   "nDays": 72,
+   "nPairs": 71,
+   "pixelAreaKm2": 0.140643,
+   "finalDetectedAreaKm2": 3626.72,
+   "perimeterDays": {
+    "nirops": 64
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.02,
+    "ndvi": 0.1111,
+    "evi2": 0.1111
+   }
+  },
+  {
+   "event": "2021/fire_25294735",
+   "file": "data/pipeline/pilot/2021_fire_25294735.npz",
+   "sha256": "c7ebf72b1d0783709597af3b606e8e1f70a5808dc9f77d4ad87cb8e4280fb223",
+   "bytes": 5374091,
+   "split": "test",
+   "centerLonLat": [
+    -120.16547500395144,
+    39.79692599804956
+   ],
+   "shape": [
+    221,
+    152
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-06-29",
+    "2021-07-21"
+   ],
+   "nDays": 23,
+   "nPairs": 22,
+   "pixelAreaKm2": 0.140534,
+   "finalDetectedAreaKm2": 450.14,
+   "perimeterDays": {
+    "nirops": 14
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0128
+   }
+  },
+  {
+   "event": "2021/fire_25294746",
+   "file": "data/pipeline/pilot/2021_fire_25294746.npz",
+   "sha256": "c6139b6053fdba7d4b37a522dc55bbd61330c63133099dbd7fad99c77cc8e61f",
+   "bytes": 5552962,
+   "split": "test",
+   "centerLonLat": [
+    -119.78157543918361,
+    38.62485253089529
+   ],
+   "shape": [
+    157,
+    169
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-08",
+    "2021-08-08"
+   ],
+   "nDays": 32,
+   "nPairs": 31,
+   "pixelAreaKm2": 0.140466,
+   "finalDetectedAreaKm2": 324.28,
+   "perimeterDays": {
+    "nirops": 18
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0029
+   }
+  },
+  {
+   "event": "2021/fire_25294754",
+   "file": "data/pipeline/pilot/2021_fire_25294754.npz",
+   "sha256": "c09aa9d8d11c961749bdc1e479abcd0afbbf49facfc7304db60b61e7d02521c0",
+   "bytes": 8285616,
+   "split": "test",
+   "centerLonLat": [
+    -119.86717420822785,
+    37.333169307176014
+   ],
+   "shape": [
+    305,
+    224
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-06",
+    "2021-07-20"
+   ],
+   "nDays": 15,
+   "nPairs": 14,
+   "pixelAreaKm2": 0.140471,
+   "finalDetectedAreaKm2": 53.44,
+   "perimeterDays": {
+    "nirops": 6
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0128
+   }
+  },
+  {
+   "event": "2021/fire_25410444",
+   "file": "data/pipeline/pilot/2021_fire_25410444.npz",
+   "sha256": "15bb1298499d577b495be374428c416ef246ebedb6710587749f05f19370615e",
+   "bytes": 5243589,
+   "split": "test",
+   "centerLonLat": [
+    -121.91174425961303,
+    41.512174824172114
+   ],
+   "shape": [
+    142,
+    199
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-30",
+    "2021-09-02"
+   ],
+   "nDays": 35,
+   "nPairs": 34,
+   "pixelAreaKm2": 0.140709,
+   "finalDetectedAreaKm2": 338.77,
+   "perimeterDays": {
+    "nirops": 29
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0294,
+    "ndvi": 0.2286,
+    "evi2": 0.2286
+   }
+  },
+  {
+   "event": "2021/fire_25410445",
+   "file": "data/pipeline/pilot/2021_fire_25410445.npz",
+   "sha256": "c5a7f69b163b08c5f9ca3f8d742bbf2f0eb39a1eac226268f85576970f7a3c53",
+   "bytes": 17673269,
+   "split": "test",
+   "centerLonLat": [
+    -123.30960760886782,
+    41.57095128644658
+   ],
+   "shape": [
+    298,
+    201
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-07-29",
+    "2021-09-27"
+   ],
+   "nDays": 61,
+   "nPairs": 60,
+   "pixelAreaKm2": 0.140735,
+   "finalDetectedAreaKm2": 967.5,
+   "perimeterDays": {
+    "nirops": 55
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0007,
+    "ndvi": 0.1311,
+    "evi2": 0.1311
+   }
+  },
+  {
+   "event": "2021/fire_25410483",
+   "file": "data/pipeline/pilot/2021_fire_25410483.npz",
+   "sha256": "40b29595f7aa293e779e334f549db7ffc77cc8025daa4c85e110f6a4c706f910",
+   "bytes": 10032138,
+   "split": "test",
+   "centerLonLat": [
+    -123.24997960652163,
+    41.2704688056007
+   ],
+   "shape": [
+    278,
+    225
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-08-02",
+    "2021-08-31"
+   ],
+   "nDays": 30,
+   "nPairs": 29,
+   "pixelAreaKm2": 0.140736,
+   "finalDetectedAreaKm2": 1068.47,
+   "perimeterDays": {
+    "nirops": 30
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0034,
+    "ndvi": 0.2667,
+    "evi2": 0.2667
+   }
+  },
+  {
+   "event": "2021/fire_25410659",
+   "file": "data/pipeline/pilot/2021_fire_25410659.npz",
+   "sha256": "b0cc2e4c87ebab02cde835b0ec36709163be3c8a9e8048479ce2df69929b6b57",
+   "bytes": 3690781,
+   "split": "test",
+   "centerLonLat": [
+    -120.65282401630937,
+    40.145633440051114
+   ],
+   "shape": [
+    183,
+    161
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-08-10",
+    "2021-08-30"
+   ],
+   "nDays": 21,
+   "nPairs": 20,
+   "pixelAreaKm2": 0.140599,
+   "finalDetectedAreaKm2": 788.48,
+   "perimeterDays": {
+    "nirops": 21
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0343,
+    "ndvi": 0.381,
+    "evi2": 0.381
+   }
+  },
+  {
+   "event": "2021/fire_25410700",
+   "file": "data/pipeline/pilot/2021_fire_25410700.npz",
+   "sha256": "8017f40691103ad00f727c3413e5609800a20e1792b0fd843333bad89a608551",
+   "bytes": 9672563,
+   "split": "test",
+   "centerLonLat": [
+    -120.28093104274369,
+    38.630777225517534
+   ],
+   "shape": [
+    208,
+    224
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-08-10",
+    "2021-09-16"
+   ],
+   "nDays": 38,
+   "nPairs": 37,
+   "pixelAreaKm2": 0.140543,
+   "finalDetectedAreaKm2": 1018.69,
+   "perimeterDays": {
+    "nirops": 35
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0083,
+    "ndvi": 0.2105,
+    "evi2": 0.2105
+   }
+  },
+  {
+   "event": "2021/fire_25410735",
+   "file": "data/pipeline/pilot/2021_fire_25410735.npz",
+   "sha256": "66b45ddd34f35f04242702df36a9ac0fc81cb2f032e3076ca6705cdbfa5c4c2b",
+   "bytes": 3826013,
+   "split": "test",
+   "centerLonLat": [
+    -118.6031530975438,
+    36.43834187757558
+   ],
+   "shape": [
+    232,
+    101
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-08-11",
+    "2021-09-07"
+   ],
+   "nDays": 28,
+   "nPairs": 27,
+   "pixelAreaKm2": 0.1402,
+   "finalDetectedAreaKm2": 58.22,
+   "perimeterDays": {
+    "nirops": 3
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0322,
+    "ndvi": 0.2858,
+    "evi2": 0.2858
+   }
+  },
+  {
+   "event": "2021/fire_25410746",
+   "file": "data/pipeline/pilot/2021_fire_25410746.npz",
+   "sha256": "44bf11f65bee87e5ea583537c88ea68de96e0e914cb2799f55be0c04925bbf8d",
+   "bytes": 6989517,
+   "split": "test",
+   "centerLonLat": [
+    -118.72894721795545,
+    35.74028575225496
+   ],
+   "shape": [
+    282,
+    165
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-08-15",
+    "2021-09-09"
+   ],
+   "nDays": 26,
+   "nPairs": 25,
+   "pixelAreaKm2": 0.140221,
+   "finalDetectedAreaKm2": 139.22,
+   "perimeterDays": {
+    "nirops": 18
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0111,
+    "ndvi": 0.2308,
+    "evi2": 0.2308
+   }
+  },
+  {
+   "event": "2021/fire_25547912",
+   "file": "data/pipeline/pilot/2021_fire_25547912.npz",
+   "sha256": "7bf6010175b1a42aa5c9fbd59cf635f6b3f96c3ba2e35d001496e4b83a15aab6",
+   "bytes": 5065982,
+   "split": "test",
+   "centerLonLat": [
+    -121.79058083836934,
+    41.74402086626317
+   ],
+   "shape": [
+    227,
+    168
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-09-01",
+    "2021-09-18"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.140703,
+   "finalDetectedAreaKm2": 190.27,
+   "perimeterDays": {
+    "nirops": 16
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0393
+   }
+  },
+  {
+   "event": "2021/fire_25547988",
+   "file": "data/pipeline/pilot/2021_fire_25547988.npz",
+   "sha256": "57255c24fc5e221974791a1af910beee2888079113b5d130cdc1f0efd3897293",
+   "bytes": 3887951,
+   "split": "test",
+   "centerLonLat": [
+    -122.4605082750684,
+    40.904650259676764
+   ],
+   "shape": [
+    188,
+    149
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-09-16",
+    "2021-10-03"
+   ],
+   "nDays": 18,
+   "nPairs": 17,
+   "pixelAreaKm2": 0.14073,
+   "finalDetectedAreaKm2": 76.92,
+   "perimeterDays": {
+    "nirops": 16
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0191
+   }
+  },
+  {
+   "event": "2021/fire_25548047",
+   "file": "data/pipeline/pilot/2021_fire_25548047.npz",
+   "sha256": "677762f4c2726c94e12ec35cdd6d7b01ed6ec7506d0bcc37ed34bc303b4d2e5f",
+   "bytes": 13133655,
+   "split": "test",
+   "centerLonLat": [
+    -118.85422950156311,
+    36.43382955125939
+   ],
+   "shape": [
+    223,
+    240
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-09-04",
+    "2021-10-15"
+   ],
+   "nDays": 42,
+   "nPairs": 41,
+   "pixelAreaKm2": 0.140259,
+   "finalDetectedAreaKm2": 511.17,
+   "perimeterDays": {
+    "nirops": 34
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0294,
+    "ndvi": 0.0001,
+    "evi2": 0.0001
+   }
+  },
+  {
+   "event": "2021/fire_25548063",
+   "file": "data/pipeline/pilot/2021_fire_25548063.npz",
+   "sha256": "5ae01aae39883a78145e882592c3651c6a656d6912b61cdf469a5fba2bd9b74d",
+   "bytes": 8968337,
+   "split": "test",
+   "centerLonLat": [
+    -118.78874496978457,
+    36.40788740055893
+   ],
+   "shape": [
+    237,
+    209
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-09-18",
+    "2021-10-14"
+   ],
+   "nDays": 27,
+   "nPairs": 26,
+   "pixelAreaKm2": 0.140244,
+   "finalDetectedAreaKm2": 565.31,
+   "perimeterDays": {
+    "nirops": 26
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0242,
+    "ndvi": 0.0001,
+    "evi2": 0.0001
+   }
+  },
+  {
+   "event": "2021/fire_25548074",
+   "file": "data/pipeline/pilot/2021_fire_25548074.npz",
+   "sha256": "67542eaca6d61565e49bc2754687ba4755e5d292dea855f6b1e85daf13c3b4a5",
+   "bytes": 9154939,
+   "split": "test",
+   "centerLonLat": [
+    -118.65447178382175,
+    36.041632417544534
+   ],
+   "shape": [
+    272,
+    136
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-09-02",
+    "2021-10-12"
+   ],
+   "nDays": 41,
+   "nPairs": 40,
+   "pixelAreaKm2": 0.140207,
+   "finalDetectedAreaKm2": 560.95,
+   "perimeterDays": {
+    "nirops": 38
+   },
+   "missingFrac": {
+    "sb40_dead_extinction_moisture_pct": 0.0064,
+    "ndvi": 0.0002,
+    "evi2": 0.0002
+   }
+  },
+  {
+   "event": "2021/fire_25639187",
+   "file": "data/pipeline/pilot/2021_fire_25639187.npz",
+   "sha256": "9b9809ebcb926f6c3b407028c25b4d29227128831afef2a94073eda47e7e96ba",
+   "bytes": 695655,
+   "split": "test",
+   "centerLonLat": [
+    -120.1079287970574,
+    34.49362169944291
+   ],
+   "shape": [
+    71,
+    96
+   ],
+   "crs": "EPSG:32610",
+   "days": [
+    "2021-10-05",
+    "2021-10-21"
+   ],
+   "nDays": 17,
+   "nPairs": 16,
+   "pixelAreaKm2": 0.140493,
+   "finalDetectedAreaKm2": 82.83,
+   "perimeterDays": {
+    "nirops": 9
+   },
+   "missingFrac": {
+    "slope_deg": 0.3744,
+    "aspect_deg": 0.3744,
+    "elevation_m": 0.3605,
+    "fbfm40_majority": 0.1345,
+    "frac_NB": 0.1345,
+    "frac_GR": 0.1345,
+    "frac_GS": 0.1345,
+    "frac_SH": 0.1345,
+    "frac_TU": 0.1345,
+    "frac_TL": 0.1345,
+    "frac_SB": 0.1345,
+    "frac_water": 0.1345,
+    "sb40_total_load_kg_m2": 0.1345,
+    "sb40_dead_load_kg_m2": 0.1345,
+    "sb40_live_load_kg_m2": 0.1345,
+    "sb40_load_1h_kg_m2": 0.1345,
+    "sb40_depth_m": 0.1345,
+    "sb40_dead_extinction_moisture_pct": 0.3584,
+    "lf_cc": 0.1345,
+    "lf_ch": 0.1345,
+    "lf_cbh": 0.1345,
+    "lf_cbd": 0.1345,
+    "disturbed_since_2017_frac": 0.1345,
+    "precip_mm": 0.0973,
+    "wind_speed_ms": 0.0973,
+    "wind_from_deg": 0.0973,
+    "tmin_c": 0.0973,
+    "tmax_c": 0.0973,
+    "erc": 0.0973,
+    "specific_humidity": 0.0973,
+    "pdsi": 0.3344,
+    "ndvi": 0.3554,
+    "evi2": 0.3554,
+    "fm100_pct": 0.1012,
+    "fm1000_pct": 0.1012,
+    "rh_min_pct": 0.1012,
+    "rh_max_pct": 0.1012,
+    "vpd_kpa": 0.1012,
+    "srad_wm2": 0.1012,
+    "fm1h_emc_est_pct": 0.1012
+   }
+  }
+ ],
+ "eventCount": 132,
+ "grid": "per-event WildfireSpreadTS grid, EPSG:32610, 375 m nominal",
+ "time": "daily; inputs for day t, target = VIIRS detections on day t+1 (consecutive days only)",
+ "channels": {
+  "active_fire": {
+   "units": "0/1",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) VIIRS VNP14IMG",
+   "provenance": "observation (thermal hotspot)",
+   "resampling": "native 375 m"
+  },
+  "detection_hhmm": {
+   "units": "UTC HHMM",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177)",
+   "provenance": "observation metadata",
+   "resampling": "native"
+  },
+  "burned_so_far": {
+   "units": "0/1",
+   "source": "derived: union of active_fire on days <= t",
+   "provenance": "derived from observations",
+   "resampling": "native"
+  },
+  "precip_mm": {
+   "units": "mm/day",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET",
+   "provenance": "modelled reanalysis",
+   "resampling": "WSTS resampled"
+  },
+  "wind_speed_ms": {
+   "units": "m/s",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET",
+   "provenance": "modelled reanalysis",
+   "resampling": "WSTS resampled"
+  },
+  "wind_from_deg": {
+   "units": "degrees, meteorological (from)",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET",
+   "provenance": "modelled reanalysis",
+   "resampling": "WSTS resampled"
+  },
+  "tmin_c": {
+   "units": "degC",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET (K converted)",
+   "provenance": "modelled reanalysis",
+   "resampling": "WSTS resampled"
+  },
+  "tmax_c": {
+   "units": "degC",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET (K converted)",
+   "provenance": "modelled reanalysis",
+   "resampling": "WSTS resampled"
+  },
+  "erc": {
+   "units": "NFDRS energy release component",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET",
+   "provenance": "modelled index",
+   "resampling": "WSTS resampled"
+  },
+  "specific_humidity": {
+   "units": "kg/kg",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET",
+   "provenance": "modelled reanalysis",
+   "resampling": "WSTS resampled"
+  },
+  "pdsi": {
+   "units": "index",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GRIDMET",
+   "provenance": "modelled drought index",
+   "resampling": "WSTS resampled"
+  },
+  "ndvi": {
+   "units": "NDVI x 10000",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) VIIRS VNP13A1",
+   "provenance": "satellite index (last composite)",
+   "resampling": "WSTS resampled"
+  },
+  "evi2": {
+   "units": "EVI2 x 10000",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) VIIRS VNP13A1",
+   "provenance": "satellite index (last composite)",
+   "resampling": "WSTS resampled"
+  },
+  "fcst_temp_c": {
+   "units": "degC",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GFS forecast for next day",
+   "provenance": "forecast",
+   "resampling": "WSTS resampled"
+  },
+  "fcst_specific_humidity": {
+   "units": "kg/kg",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GFS forecast",
+   "provenance": "forecast",
+   "resampling": "WSTS resampled"
+  },
+  "fcst_precip": {
+   "units": "mixed daily-sum/hourly (excluded)",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) GFS",
+   "provenance": "forecast, inconsistent aggregation",
+   "resampling": "not used as input"
+  },
+  "fm100_pct": {
+   "units": "% of dry mass",
+   "source": "gridMET (Abatzoglou 2013), daily ~4 km fm100",
+   "provenance": "modelled (NFDRS 100-h)",
+   "resampling": "nearest 4 km cell"
+  },
+  "fm1000_pct": {
+   "units": "% of dry mass",
+   "source": "gridMET (Abatzoglou 2013), daily ~4 km fm1000",
+   "provenance": "modelled (NFDRS 1000-h)",
+   "resampling": "nearest 4 km cell"
+  },
+  "rh_min_pct": {
+   "units": "% (atmospheric)",
+   "source": "gridMET (Abatzoglou 2013), daily ~4 km rmin",
+   "provenance": "modelled reanalysis",
+   "resampling": "nearest 4 km cell"
+  },
+  "rh_max_pct": {
+   "units": "% (atmospheric)",
+   "source": "gridMET (Abatzoglou 2013), daily ~4 km rmax",
+   "provenance": "modelled reanalysis",
+   "resampling": "nearest 4 km cell"
+  },
+  "vpd_kpa": {
+   "units": "kPa",
+   "source": "gridMET (Abatzoglou 2013), daily ~4 km vpd",
+   "provenance": "modelled reanalysis",
+   "resampling": "nearest 4 km cell"
+  },
+  "srad_wm2": {
+   "units": "W/m2",
+   "source": "gridMET (Abatzoglou 2013), daily ~4 km srad",
+   "provenance": "modelled reanalysis",
+   "resampling": "nearest 4 km cell"
+  },
+  "fm1h_emc_est_pct": {
+   "units": "% of dry mass",
+   "source": "derived: Simard (1968) EMC at tmax / rh_min",
+   "provenance": "derived estimate",
+   "resampling": "per 375 m cell"
+  },
+  "slope_deg": {
+   "units": "degrees",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) SRTM",
+   "provenance": "observation-derived (DEM)",
+   "resampling": "WSTS resampled"
+  },
+  "aspect_deg": {
+   "units": "degrees from north",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) SRTM",
+   "provenance": "observation-derived (DEM)",
+   "resampling": "WSTS resampled"
+  },
+  "elevation_m": {
+   "units": "m",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) SRTM",
+   "provenance": "observation-derived (DEM)",
+   "resampling": "WSTS resampled"
+  },
+  "modis_lc_igbp": {
+   "units": "IGBP class",
+   "source": "WildfireSpreadTS v1.0 (Zenodo 8006177) MODIS MCD12Q1",
+   "provenance": "modelled classification",
+   "resampling": "WSTS resampled"
+  },
+  "fuel_valid_frac": {
+   "units": "fraction",
+   "source": "LANDFIRE LF2016 Remap (30 m)",
+   "provenance": "coverage",
+   "resampling": "mean of 30 m validity"
+  },
+  "fbfm40_majority": {
+   "units": "Scott & Burgan code",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class",
+   "resampling": "mode of 30 m"
+  },
+  "frac_NB": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "frac_GR": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "frac_GS": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "frac_SH": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "frac_TU": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "frac_TL": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "frac_SB": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "frac_water": {
+   "units": "fraction of cell",
+   "source": "LANDFIRE LF2016 Remap (30 m) FBFM40",
+   "provenance": "rule-assigned class fraction",
+   "resampling": "mean of 30 m one-hot"
+  },
+  "sb40_total_load_kg_m2": {
+   "units": "kg/m2 dry mass",
+   "source": "Scott & Burgan (2005) table via FBFM40",
+   "provenance": "assigned parameter",
+   "resampling": "mean of 30 m"
+  },
+  "sb40_dead_load_kg_m2": {
+   "units": "kg/m2",
+   "source": "Scott & Burgan (2005) table",
+   "provenance": "assigned parameter",
+   "resampling": "mean of 30 m"
+  },
+  "sb40_live_load_kg_m2": {
+   "units": "kg/m2",
+   "source": "Scott & Burgan (2005) table",
+   "provenance": "assigned parameter",
+   "resampling": "mean of 30 m"
+  },
+  "sb40_load_1h_kg_m2": {
+   "units": "kg/m2",
+   "source": "Scott & Burgan (2005) table",
+   "provenance": "assigned parameter",
+   "resampling": "mean of 30 m"
+  },
+  "sb40_depth_m": {
+   "units": "m",
+   "source": "Scott & Burgan (2005) table",
+   "provenance": "assigned parameter",
+   "resampling": "mean of 30 m"
+  },
+  "sb40_dead_extinction_moisture_pct": {
+   "units": "% of dry mass",
+   "source": "Scott & Burgan (2005) table",
+   "provenance": "assigned parameter",
+   "resampling": "mean of burnable 30 m"
+  },
+  "lf_cc": {
+   "units": "% canopy cover",
+   "source": "LANDFIRE LF2016 Remap (30 m) CC",
+   "provenance": "modelled estimate",
+   "resampling": "mean of 30 m"
+  },
+  "lf_ch": {
+   "units": "m",
+   "source": "LANDFIRE LF2016 Remap (30 m) CH (x0.1 applied)",
+   "provenance": "modelled estimate",
+   "resampling": "mean of 30 m"
+  },
+  "lf_cbh": {
+   "units": "m",
+   "source": "LANDFIRE LF2016 Remap (30 m) CBH (x0.1 applied)",
+   "provenance": "modelled estimate",
+   "resampling": "mean of 30 m"
+  },
+  "lf_cbd": {
+   "units": "kg/m3",
+   "source": "LANDFIRE LF2016 Remap (30 m) CBD (x0.01 applied)",
+   "provenance": "modelled estimate",
+   "resampling": "mean of 30 m"
+  },
+  "disturbed_since_2017_frac": {
+   "units": "fraction",
+   "source": "LANDFIRE annual disturbance 2017..year-1",
+   "provenance": "mapped disturbance (staleness flag)",
+   "resampling": "mean of 30 m"
+  }
+ },
+ "missingValues": "NaN in float channels; derived validity mask per channel; detections NaN = no detection (cloud not separated)",
+ "rawDataLocation": "data/pipeline/ (ignored by Git); rebuild with python -m pipeline.run_all"
+}

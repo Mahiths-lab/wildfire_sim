@@ -206,6 +206,21 @@ class Splits(unittest.TestCase):
         s = np.round(rng.random(800) * 5) / 5 + 0.2 * y
         self.assertAlmostEqual(evaluate.average_precision(s, y), average_precision_score(y, s), places=12)
 
+    def test_bootstrap_bins_preserve_ranking_for_crowded_scores(self):
+        # exp(-arrival/horizon) scores crowd near 0; fixed-width bins once destroyed the
+        # ranking and produced intervals that excluded the point estimate
+        rng = np.random.default_rng(4)
+        rows = []
+        for e in range(8):
+            arr = rng.exponential(600, 5000)
+            y = rng.random(5000) < np.exp(-arr / 400)
+            rows.append({"event": f"e{e}", "s": np.exp(-arr / 30.0).astype(np.float32), "y": y, "burned": np.zeros(5000, bool)})
+        exact = evaluate.average_precision(*evaluate._flat(rows, "all"))
+        b = evaluate.bootstrap(rows, 0.37, "all", n=100)
+        self.assertLess(abs(b["binnedMinusExactAP"]), 0.01)
+        self.assertLessEqual(b["ap95"][0], exact + 0.01)
+        self.assertGreaterEqual(b["ap95"][1], exact - 0.01)
+
     def test_average_precision(self):
         self.assertAlmostEqual(evaluate.average_precision(np.array([0.9, 0.8, 0.1]), np.array([1, 0, 1])), (1 + 2 / 3) / 2)
         self.assertIsNone(evaluate.average_precision(np.array([0.5]), np.array([0])))
