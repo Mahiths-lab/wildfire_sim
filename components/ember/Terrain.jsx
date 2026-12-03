@@ -1,6 +1,7 @@
 'use client';
 import {memo,useEffect,useMemo,useRef,useState} from 'react';
 import {GRID,sampleWeather,windVector} from '../../lib/fire-model.mjs';
+import {arrivalField} from '../../lib/fire-render.mjs';
 import {makeTerrainView,paddedView,panTerrainCenter,zoomTerrainSpan,MIN_SPAN_KM,MAX_SPAN_KM,locationAt,elevationAt} from '../../lib/terrain-geo.mjs';
 import {viewRectangle,pointInView} from '../../lib/simulation-camera.mjs';
 import {paintWeatherLayer} from '../../lib/weather-layer.mjs';
@@ -64,7 +65,8 @@ export default memo(function Terrain({arrivals,minute,weather,center,onCenterCha
  },[view,roadData,size]);
  useEffect(()=>{
   const canvas=canvasRef.current,ctx=canvas.getContext('2d');let frame=0,previous=0,lastArrival=null,lastMinute=-1,lastCellState=null,lastLayer=null;
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,burn=document.createElement('canvas'),fireLayer=document.createElement('canvas'),resolution=GRID*3;burn.width=resolution;burn.height=resolution;const bc=burn.getContext('2d');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,burn=document.createElement('canvas'),fireLayer=document.createElement('canvas');const bc=burn.getContext('2d');
+  let field=null,fieldKey='',nearest=new Int32Array(0);
   function draw(timestamp){
    if(timestamp-previous<35){frame=requestAnimationFrame(draw);return;}previous=timestamp;
    const width=canvas.clientWidth,height=canvas.clientHeight;
@@ -74,24 +76,24 @@ export default memo(function Terrain({arrivals,minute,weather,center,onCenterCha
    if(buildingCanvas.current)ctx.drawImage(buildingCanvas.current,0,0,width,height);
    const rect=fireView&&view?viewRectangle(fireView,view,width,height):{x:0,y:0,width,height};
    if(fireVisible&&arrivals){
+    // The fire is sampled at screen resolution for the visible part of the domain only,
+    // so zooming in on a large (long-run) domain shows a smooth front instead of enlarged cells.
+    const key=`${Math.round(rect.x)},${Math.round(rect.y)},${Math.round(rect.width)},${Math.round(rect.height)},${width},${height}`;
+    if(lastArrival!==arrivals||fieldKey!==key){
+     if(burn.width!==width||burn.height!==height){burn.width=width;burn.height=height;}
+     if(nearest.length!==width*height)nearest=new Int32Array(width*height);
+     field=arrivalField(arrivals,width,height,rect,nearest);fieldKey=key;lastArrival=null;
+    }
     if(lastArrival!==arrivals||lastMinute!==Math.floor(minute*2)||lastCellState!==cellState||lastLayer!==cellLayer){
-     const pixels=bc.createImageData(resolution,resolution);
-     for(let py=0;py<resolution;py++)for(let px=0;px<resolution;px++){
-      const gx=Math.min(GRID-1,Math.floor(px/resolution*GRID)),gy=Math.min(GRID-1,Math.floor(py/resolution*GRID)),i=gy*GRID+gx,j=(py*resolution+px)*4;
+     const pixels=bc.createImageData(width,height);
+     for(let k=0;k<nearest.length;k++){
+      const i=nearest[k],j=k*4;if(i<0)continue;
       if(cellState&&cellLayer!=='fire'){
        if(!cellState.burnable[i])continue;
        const v=Math.max(0,Math.min(1,cellLayer==='fuel'?cellState.remaining[i]/100:cellState.moisture[i]/50));
        pixels.data[j]=Math.round(220*(1-v)+35*v);pixels.data[j+1]=Math.round(130*(1-v)+(cellLayer==='fuel'?145:110)*v);pixels.data[j+2]=Math.round(50*(1-v)+(cellLayer==='fuel'?65:235)*v);pixels.data[j+3]=110;continue;
       }
-      // Arrival time between cell centres is interpolated bilinearly, so the drawn
-      // perimeter is the smooth "arrived by now" contour rather than square cells.
-      // Cells that never burn (barriers, past the run) stay unburned at cell level.
-      if(!Number.isFinite(arrivals[i]))continue;
-      const u=Math.max(0,Math.min(GRID-1,(px+.5)/resolution*GRID-.5)),v=Math.max(0,Math.min(GRID-1,(py+.5)/resolution*GRID-.5));
-      const x0=Math.floor(u),y0=Math.floor(v),x1=Math.min(GRID-1,x0+1),y1=Math.min(GRID-1,y0+1),fx=u-x0,fy=v-y0;
-      const at=k=>{const value=arrivals[k];return Number.isFinite(value)?value:minute+30;};
-      const t=(at(y0*GRID+x0)*(1-fx)+at(y0*GRID+x1)*fx)*(1-fy)+(at(y1*GRID+x0)*(1-fx)+at(y1*GRID+x1)*fx)*fy;
-      if(t>minute)continue;
+      const t=field[k];if(!(t<=minute))continue;
       const age=minute-t,residence=cellState?cellState.residence[i]:6,active=age<(cellState?residence*3:18);
       pixels.data[j]=active?255:125;pixels.data[j+1]=active?Math.round(100+50*Math.exp(-age/residence)):72;pixels.data[j+2]=active?32:43;pixels.data[j+3]=active?210:145;
      }
@@ -99,9 +101,9 @@ export default memo(function Terrain({arrivals,minute,weather,center,onCenterCha
     }
     if(roadCanvas.current&&cellLayer==='fire'){
      if(fireLayer.width!==width||fireLayer.height!==height){fireLayer.width=width;fireLayer.height=height;}
-     const fc=fireLayer.getContext('2d');fc.globalCompositeOperation='source-over';fc.clearRect(0,0,width,height);fc.drawImage(burn,rect.x,rect.y,rect.width,rect.height);
+     const fc=fireLayer.getContext('2d');fc.globalCompositeOperation='source-over';fc.clearRect(0,0,width,height);fc.drawImage(burn,0,0);
      fc.globalCompositeOperation='destination-out';fc.drawImage(roadCanvas.current,0,0,width,height);fc.globalCompositeOperation='source-over';ctx.drawImage(fireLayer,0,0,width,height);
-    }else ctx.drawImage(burn,rect.x,rect.y,rect.width,rect.height);
+    }else ctx.drawImage(burn,0,0,width,height);
    }
    if(fireView){ctx.save();ctx.strokeStyle=dark?'#d6d9e0':'#343943';ctx.lineWidth=1;ctx.setLineDash([6,4]);ctx.strokeRect(rect.x,rect.y,rect.width,rect.height);ctx.restore();}
    paintWeatherLayer(ctx,weatherOverlay,width,height);
