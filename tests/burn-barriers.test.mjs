@@ -12,11 +12,11 @@ const png=fs.readFileSync(new URL('./fixtures/burn-barriers.png',import.meta.url
 function pixels(){const p=new Uint8ClampedArray(size.width*size.height*4);for(let i=0;i<p.length;i+=4)p.set([42,42,42,255],i);return p;}
 
 test('water barriers stop baseline and LLM surface spread; blocked ignition has zero burned area',()=>{
- const mask=new Uint8Array(GRID*GRID);mask.fill(1);for(let y=0;y<GRID;y++)mask[y*GRID+60]=0;
- const weather=makeDemoWeather(),ignition={x:59.5/GRID,y:60.5/GRID},terrain={widthMeters:2000,heightMeters:2000};
+ const mask=new Uint8Array(GRID*GRID);mask.fill(1);const m=(GRID-1)/2;for(let y=0;y<GRID;y++)mask[y*GRID+m]=0;
+ const weather=makeDemoWeather(),ignition={x:(m-.5)/GRID,y:(m+.5)/GRID},terrain={widthMeters:2000,heightMeters:2000};
  for(const prediction of [null,{steps:[{minute:180,bearingDeg:90,headRate:200}]}]){
   const arrivals=buildArrivalTimes(weather,65,12,ignition,prediction,terrain,1,mask);
-  assert.equal(arrivals[60*GRID+60],Infinity);assert.equal(arrivals[60*GRID+61],Infinity);
+  assert.equal(arrivals[m*GRID+m],Infinity);assert.equal(arrivals[m*GRID+m+1],Infinity);
   assert.ok(arrivals.filter(Number.isFinite).length>1);
  }
  const water=buildArrivalTimes(weather,65,12,{x:.5,y:.5},null,terrain,1,mask);
@@ -25,7 +25,7 @@ test('water barriers stop baseline and LLM surface spread; blocked ignition has 
  assert.throws(()=>buildArrivalTimes(weather,65,12,ignition,null,terrain,1,new Uint8Array(1)));
 });
 test('diagonal travel cannot cut between blocked corners',()=>{
- const mask=new Uint8Array(GRID*GRID);mask.fill(1);for(const [x,y] of [[59,60],[61,60],[60,59],[60,61]])mask[y*GRID+x]=0;
+ const mask=new Uint8Array(GRID*GRID);mask.fill(1);const m=(GRID-1)/2;for(const [x,y] of [[m-1,m],[m+1,m],[m,m-1],[m,m+1]])mask[y*GRID+x]=0;
  const times=buildArrivalTimes(makeDemoWeather(),65,12,{x:.5,y:.5},null,{widthMeters:2000,heightMeters:2000},1,mask);
  assert.equal(times.filter(Number.isFinite).length,1);
 });
