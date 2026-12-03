@@ -59,3 +59,12 @@ test('Overpass queries fall back to another server when one refuses automated re
  resetOverpassCooldown();await assert.rejects(overpassQuery('x',{fetcher:async()=>new Response('no',{status:429}),read:async r=>{if(!r.ok)throw new Error('refused');}}));
  resetOverpassCooldown();
 });
+test('a slow Overpass server is not skipped, and one query kind does not block another',async()=>{
+ resetOverpassCooldown();const read=async r=>JSON.parse(await r.text());let slow=true;
+ const fetcher=async url=>{if(url===OVERPASS_ENDPOINTS[1]&&slow){const e=new Error('timed out');e.name='TimeoutError';throw e;}return url===OVERPASS_ENDPOINTS[1]?Response.json({elements:[]}):new Response('busy',{status:502});};
+ await assert.rejects(overpassQuery('x',{fetcher,read,kind:'buildings'}));
+ slow=false;const urls=[];const spy=async(url,o)=>{urls.push(url);return fetcher(url,o);};
+ assert.deepEqual((await overpassQuery('x',{fetcher:spy,read,kind:'roads'})).elements,[]);assert.deepEqual(urls,OVERPASS_ENDPOINTS.slice(0,2));
+ urls.length=0;assert.deepEqual((await overpassQuery('x',{fetcher:spy,read,kind:'buildings'})).elements,[]);assert.deepEqual(urls,[OVERPASS_ENDPOINTS[1]]);
+ resetOverpassCooldown();
+});
