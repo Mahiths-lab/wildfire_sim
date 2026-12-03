@@ -42,3 +42,7 @@ test('preload ring covers the viewport on every side so panning reveals loaded t
  const keys=new Set(outer.map(key));assert.ok(visible.every(t=>keys.has(key(t))));assert.ok(outer.length>visible.length);
  assert.throws(()=>paddedView(view,-1));
 });
+test('satellite place-name labels come only from the fixed Esri reference layer',async()=>{let requested;const fetcher=async url=>{requested=url;return new Response(new Uint8Array([137,80,78,71]),{headers:{'Content-Type':'image/png'}});};
+ const r=await terrainTileEndpoint(new Request('https://local.example/api/terrain/labels/12/661/1571'),fetcher);assert.equal(r.status,200);
+ assert.equal(requested,'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/12/1571/661');
+ assert.equal((await terrainTileEndpoint(new Request('https://local.example/api/terrain/labels/17/1/1'),fetcher)).status,400);});
