@@ -5,6 +5,7 @@ import "./themes.css";
 import "./weather.css";
 import "./forest-ml.css";
 import "./pilot.css";
+import "./reference-layout.css";
 
 export const metadata: Metadata = {
   title: "Wildfire Sim",

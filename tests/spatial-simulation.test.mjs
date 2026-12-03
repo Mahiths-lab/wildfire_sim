@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {GRID,makeDemoWeather,buildArrivalTimes} from '../lib/fire-model.mjs';
+import {makeTerrainView,locationAt,panTerrainCenter,resizeTerrainCenter} from '../lib/terrain-geo.mjs';
+import {movePointBetweenViews,viewRectangle} from '../lib/simulation-camera.mjs';
+import {makeSpatialFuel,fuelCellAt,neuralFuelProfile,spatialFuelState} from '../lib/spatial-fuel.mjs';
+import {normalizeBuildings,rasterizeBuildings} from '../lib/buildings.mjs';
+import {buildingsEndpoint,microsoftBuildings} from '../lib/building-service.mjs';
+import {fetchBuildingsWithRetry} from '../lib/building-client.mjs';
+const cover=code=>({classes:new Uint8Array(GRID*GRID).fill(code),burnable:new Uint8Array(GRID*GRID).fill(code===11?0:1)});
+
+test('camera zoom/pan and resizing preserve geographic ignition and original simulation arrays',()=>{
+ const source=makeTerrainView(38.545,-121.7394,10,700,360),ignition={x:.23,y:.37},origin=locationAt(source,ignition.x,ignition.y),arrivals=buildArrivalTimes(makeDemoWeather(),65,12,ignition,null,source);
+ const bytes=arrivals.slice();const center=resizeTerrainCenter(source,ignition,4),zoom=makeTerrainView(center.lat,center.lon,4,700,360);
+ const anchor=movePointBetweenViews(source,zoom,ignition);assert.ok(Math.abs(anchor.x-ignition.x)<1e-8&&Math.abs(anchor.y-ignition.y)<1e-8);
+ const moved=panTerrainCenter(zoom,175,90,700,360),camera=makeTerrainView(moved.lat,moved.lon,4,700,360),p=movePointBetweenViews(source,camera,ignition),after=locationAt(camera,p.x,p.y);
+ assert.ok(Math.abs(after.lon-origin.lon)<1e-8&&Math.abs(after.lat-origin.lat)<1e-8);assert.deepEqual(arrivals,bytes);
+ assert.ok(Math.abs(viewRectangle(source,zoom,700,360).width-1750)<1);
+});
+test('geographic overlay wraps at date line without crossing the screen',()=>{
+ const a=makeTerrainView(35,179.99,10,700,360),b=makeTerrainView(35,-179.99,10,700,360),rect=viewRectangle(a,b,700,360);
+ assert.ok(Math.abs(rect.x)<700);const p=movePointBetweenViews(a,b,{x:.5,y:.5});assert.ok(Math.abs(p.x)<2);
+});
+test('trained neural profile responds to real weather inputs and distinguishes trees and structures',()=>{
+ const w=makeDemoWeather().current,dry=neuralFuelProfile('tree',{...w,humidity:10}),wet=neuralFuelProfile('tree',{...w,humidity:90});
+ assert.ok(wet.equilibrium>dry.equilibrium+10);
+ const house=neuralFuelProfile('structure_unknown',w);assert.ok(house.residence>dry.residence*1.5);assert.ok(house.spread<dry.spread);
+});
+test('cell fuel depletes, heat dries dead fuel, and scrub/tree/grass states differ',()=>{
+ const w=makeDemoWeather(),tree=makeSpatialFuel(cover(42)),grass=makeSpatialFuel(cover(71));
+ const a=fuelCellAt(tree,0,w,10,65,12,0),b=fuelCellAt(tree,0,w,30,65,12,0),c=fuelCellAt(grass,0,w,30,65,12,0);
+ assert.ok(b.density<a.density&&b.moisture<a.moisture);assert.ok(c.density<b.density);assert.ok(b.density>=0);
+ const arrivals=new Float32Array(GRID*GRID).fill(Infinity);arrivals[0]=0;const state=spatialFuelState(tree,arrivals,w,30,65,12);assert.equal(state.activeCells,1);assert.ok(state.frontDensity<80);
+});
+test('spatial fuel changes actual arrivals and never overrides water barriers',()=>{
+ const w=makeDemoWeather(),grass=cover(71),tree=cover(42),terrain={widthMeters:2000,heightMeters:2000},start={x:.5,y:.5};
+ const g=buildArrivalTimes(w,65,12,start,null,terrain,1,grass.burnable,makeSpatialFuel(grass));
+ const t=buildArrivalTimes(w,65,12,start,null,terrain,1,tree.burnable,makeSpatialFuel(tree));assert.notEqual(g[60*GRID+62],t[60*GRID+62]);
+ const water=cover(11),a=buildArrivalTimes(w,65,12,start,null,terrain,1,water.burnable,makeSpatialFuel(water));assert.ok(a.every(v=>v===Infinity));
+});
+test('building footprint subcell area is preserved even when no cell center is inside',()=>{
+ const view=makeTerrainView(38.545,-121.7394,2,500,500),point=(x,y)=>locationAt(view,x/GRID,y/GRID),corners=[[10.1,10.1],[10.3,10.1],[10.3,10.3],[10.1,10.3],[10.1,10.1]];
+ const bundle=normalizeBuildings({elements:[{type:'way',id:123,tags:{building:'house','building:material':'wood'},geometry:corners.map(([x,y])=>point(x,y))}]});
+ const raster=rasterizeBuildings(bundle,view);assert.ok(Math.abs(raster.fractions[10*GRID+10]-.04)<.0001);assert.equal(raster.materials[10*GRID+10],1);
+ assert.throws(()=>normalizeBuildings({remark:'timeout',elements:[]}));assert.equal(normalizeBuildings({elements:[{type:'way',tags:{building:'yes'},geometry:[{lat:NaN,lon:1}]}]}).features.length,0);
+});
+test('building endpoint limits footprint, validates provider response and caches result',async()=>{
+ assert.equal((await buildingsEndpoint(new Request('https://test/api/buildings',{method:'POST',body:JSON.stringify({lat:38,lon:-121,spanKm:80,aspect:1})}))).status,400);
+ let calls=0;const fetcher=async(url,options)=>{calls++;assert.equal(url,'https://overpass-api.de/api/interpreter');assert.ok(options.body.includes('10001'));return Response.json({elements:[]});};
+ const request=()=>new Request('https://test/api/buildings',{method:'POST',body:JSON.stringify({lat:38.545,lon:-121.7394,spanKm:2,aspect:1})});
+ assert.equal((await buildingsEndpoint(request(),fetcher)).status,200);assert.equal((await buildingsEndpoint(request(),fetcher)).status,200);assert.equal(calls,1);
+});
+test('obsolete building requests abort before accessing the provider',async()=>{
+ const controller=new AbortController();controller.abort();await assert.rejects(()=>fetchBuildingsWithRetry({},controller.signal),{name:'AbortError'});
+});
+test('Microsoft fallback preserves unknown materials and explicit source attribution',async()=>{
+ const view=makeTerrainView(38.55,-121.74,2.4,700,360);
+ const result=await microsoftBuildings(view,async url=>{assert.ok(url.startsWith('https://services.arcgis.com/P3ePLMYs2RVChkJx/'));return Response.json({features:[{properties:{OBJECTID:1},geometry:{type:'Polygon',coordinates:[[[-121.74,38.55],[-121.739,38.55],[-121.739,38.551],[-121.74,38.55]]]}}]});});
+ assert.equal(result.features[0].material,'unknown');assert.match(result.source.name,/Microsoft/);assert.match(result.note,/historical/);
+});

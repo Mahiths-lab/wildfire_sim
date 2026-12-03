@@ -7,10 +7,12 @@ import { terrainTileEndpoint } from "../lib/terrain-service.mjs";
 import { openMeteoEndpoint } from "../lib/open-meteo-service.mjs";
 import { landCoverEndpoint } from "../lib/land-cover-service.mjs";
 import { landCoverGridEndpoint } from "../lib/land-cover-grid-service.mjs";
+import { buildingsEndpoint } from "../lib/building-service.mjs";
 import { landfireEndpoint } from "../lib/landfire-service.mjs";
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    if (new URL(request.url).pathname === "/api/buildings") return buildingsEndpoint(request);
     if (new URL(request.url).pathname === "/api/land-cover/grid") return landCoverGridEndpoint(request);
     if (new URL(request.url).pathname === "/api/land-cover") return landCoverEndpoint(request);
     if (new URL(request.url).pathname === "/api/landfire") return landfireEndpoint(request);
