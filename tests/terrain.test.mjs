@@ -54,3 +54,8 @@ test('place labels are recolored to one shared color with a dark halo',async()=>
  assert.deepEqual(Array.from(out.slice(12,16)),[0,0,0,200]);assert.deepEqual(Array.from(out.slice(16,20)),[0,0,0,160]);
  assert.equal(out[23],0);
 });
+test('display units: km/h ↔ mph and °C ↔ °F round-trip',async()=>{
+ const {kphToMph,mphToKph,cToF,fToC}=await import('../lib/units.mjs');
+ assert.ok(Math.abs(kphToMph(100)-62.137)<.001);assert.ok(Math.abs(mphToKph(kphToMph(37))-37)<1e-9);
+ assert.equal(cToF(0),32);assert.equal(cToF(100),212);assert.ok(Math.abs(fToC(cToF(29))-29)<1e-9);
+});
