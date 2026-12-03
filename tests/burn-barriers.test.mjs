@@ -74,3 +74,15 @@ test('bad or rate-limited raster responses never become an unrestricted land mas
  assert.equal(limited.status,429);assert.equal(limited.headers.get('Retry-After'),'90');
  let called=false;assert.equal((await landCoverGridEndpoint(request(other),async()=>{called=true;},now+1)).status,429);assert.equal(called,false);
 });
+test('a cell is a water barrier only when water covers at least half of it; a pond pixel only thins its fuel',()=>{
+ const wide=barrierView({lat:38.545,lon:-121.7394,spanKm:40,aspect:.5}),dims=barrierDimensions(wide);
+ const p=new Uint8ClampedArray(dims.width*dims.height*4);for(let i=0;i<p.length;i+=4)p.set([42,42,42,255],i);
+ const cellPixels=(cx,cy,fn)=>{for(let y=Math.floor(cy*dims.height/GRID);y<Math.ceil((cy+1)*dims.height/GRID);y++)for(let x=Math.floor(cx*dims.width/GRID);x<Math.ceil((cx+1)*dims.width/GRID);x++)fn(x,y);};
+ // One water pixel (a farm pond or canal) in cell (100,100); cell (150,120) entirely water.
+ let first=true;cellPixels(100,100,(x,y)=>{if(first){p.set([11,11,11,255],(y*dims.width+x)*4);first=false;}});
+ cellPixels(150,120,(x,y)=>p.set([11,11,11,255],(y*dims.width+x)*4));
+ const cover=decodeBurnBarriers(p,dims.width,dims.height,wide),pond=100*GRID+100,lake=120*GRID+150;
+ assert.equal(cover.burnable[pond],1);assert.equal(cover.classes[pond],42);
+ assert.ok(cover.waterFractions[pond]>0&&cover.waterFractions[pond]<.5);
+ assert.equal(cover.burnable[lake],0);assert.equal(cover.kinds[lake],2);assert.equal(cover.waterCells,1);
+});
