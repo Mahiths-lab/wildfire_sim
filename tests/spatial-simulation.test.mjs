@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {GRID,makeDemoWeather,buildArrivalTimes} from '../lib/fire-model.mjs';
 import {makeTerrainView,locationAt,panTerrainCenter,resizeTerrainCenter} from '../lib/terrain-geo.mjs';
-import {movePointBetweenViews,viewRectangle} from '../lib/simulation-camera.mjs';
+import {movePointBetweenViews,viewRectangle,expandSimulationView,burnedBounds} from '../lib/simulation-camera.mjs';
 import {makeSpatialFuel,fuelCellAt,neuralFuelProfile,spatialFuelState} from '../lib/spatial-fuel.mjs';
 import {normalizeBuildings,rasterizeBuildings} from '../lib/buildings.mjs';
 import {buildingsEndpoint,microsoftBuildings} from '../lib/building-service.mjs';
@@ -76,4 +76,17 @@ test('fire crosses between developed (urban) and forest cells in both directions
  const town=layout(22,22),forest=layout(42,42);
  const t=buildArrivalTimes(w,65,12,start,null,terrain,1,town.burnable,town),f=buildArrivalTimes(w,65,12,start,null,terrain,1,forest.burnable,forest);
  assert.ok(burned(t,'west')<burned(f,'west')&&burned(t,'west')>burned(f,'west')*.2);
+});
+test('a fire that reaches the domain edge gets a larger domain instead of a hard border',()=>{
+ const w={...makeDemoWeather(),hours:[]},small=makeTerrainView(38.545,-121.7394,2,700,360),ignition={x:.6,y:.5};
+ const arrivals=buildArrivalTimes(w,65,12,ignition,null,small);assert.ok(burnedBounds(arrivals,GRID).touchesEdge);
+ const big=expandSimulationView(small,arrivals,GRID);assert.ok(big&&Math.abs(big.spanKm-4)<1e-9);
+ assert.ok(Math.abs(big.heightMeters/big.widthMeters-small.heightMeters/small.widthMeters)<1e-9);
+ // Every burned cell of the clipped run lies inside the new domain.
+ for(const corner of [[0,0],[1,0],[0,1],[1,1]]){const p=movePointBetweenViews(small,big,{x:corner[0],y:corner[1]});const box=burnedBounds(arrivals,GRID);
+  if((corner[0]?box.maxX===GRID-1:box.minX===0)||(corner[1]?box.maxY===GRID-1:box.minY===0))assert.ok(p.x>=-1e-9&&p.x<=1+1e-9&&p.y>=-1e-9&&p.y<=1+1e-9);}
+ const moved=movePointBetweenViews(small,big,ignition),again=buildArrivalTimes(w,65,12,moved,null,big);
+ assert.ok(again.filter(Number.isFinite).length*4>arrivals.filter(Number.isFinite).length,'the larger domain carries the fire past the old edge');
+ const quiet=new Float32Array(GRID*GRID).fill(Infinity);quiet[(GRID-1)/2*(GRID+1)]=0;assert.equal(expandSimulationView(small,quiet,GRID),null);
+ assert.equal(expandSimulationView(makeTerrainView(38.545,-121.7394,80,700,360),arrivals,GRID),null);
 });

@@ -4,7 +4,7 @@ Run with the existing `pnpm install` and `pnpm dev`; no new runtime dependency o
 
 ## Camera and ignition
 
-The simulation has a fixed geographic domain and 241 × 241 cells. Zoom, trackpad pinch, right-button drag, arrow-key pan and browser resizing change the camera only. Arrival times, fuel state, ignition coordinates, the running flag and the clock survive camera movement. The overlay and ignition are projected from the fixed domain into the current camera, including date-line wrapping.
+The simulation has a geographic domain and 241 × 241 cells. When the fire reaches the domain edge, the domain automatically doubles in size around the burned area (up to 80 km) and the run is recomputed there, so the fire is not clipped by a border; the previous result stays visible while land cover for the larger area loads. Zoom, trackpad pinch, right-button drag, arrow-key pan and browser resizing change the camera only. Arrival times, fuel state, ignition coordinates, the running flag and the clock survive camera movement. The overlay and ignition are projected from the fixed domain into the current camera, including date-line wrapping.
 
 The dashed rectangle marks the simulation domain. Exploration outside it does not invent fire or environmental coverage. **Use visible area** explicitly starts a new domain at time zero; weather remains at its selected location. To simulate a different weather location, select it in Weather. The clock is retained while new domain data load, but propagation requires the verified NLCD mask. Camera tile failures do not discard the loaded simulation domain.
 
