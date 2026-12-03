@@ -1,17 +1,18 @@
 'use client';
 import {memo,useEffect,useMemo,useRef,useState} from 'react';
 import {GRID,sampleWeather,windVector} from '../../lib/fire-model.mjs';
+import {arrivalField} from '../../lib/fire-render.mjs';
 import {makeTerrainView,paddedView,panTerrainCenter,zoomTerrainSpan,MIN_SPAN_KM,MAX_SPAN_KM,locationAt,elevationAt} from '../../lib/terrain-geo.mjs';
 import {viewRectangle,pointInView} from '../../lib/simulation-camera.mjs';
 import {paintWeatherLayer} from '../../lib/weather-layer.mjs';
 import {loadBasemap,preloadBasemap,MAP_PRELOAD_PAD,loadElevation,paintBasemap,makeHillshade} from '../../lib/terrain-client.mjs';
 
 const wrap=v=>((v%1.18)+1.18)%1.18-.09;
-export default memo(function Terrain({arrivals,minute,weather,center,onCenterChange,windVisible,fireVisible,ignition,onIgnite,prediction,spanKm,onSpanChange,onViewChange,onTerrainChange,theme,weatherOverlay=null,selectionLabel='Ignition',fireView=null,cellState=null,cellLayer='fire',buildingData=null}){
+export default memo(function Terrain({arrivals,minute,weather,center,onCenterChange,windVisible,fireVisible,ignition,onIgnite,prediction,spanKm,onSpanChange,onViewChange,onTerrainChange,theme,weatherOverlay=null,selectionLabel='Ignition',fireView=null,cellState=null,cellLayer='fire',buildingData=null,roadData=null}){
  const canvasRef=useRef(null),baseRef=useRef(null),latest=useRef({}),zoomRef=useRef(spanKm),zoomTimer=useRef(null),wheelAt=useRef(0);
  const [size,setSize]=useState({width:0,height:0}),[maps,setMaps]=useState([]),[terrain,setTerrain]=useState(null),[mapError,setMapError]=useState(''),[elevationError,setElevationError]=useState(''),[retry,setRetry]=useState(0),[previewSpan,setPreviewSpan]=useState(spanKm),[zooming,setZooming]=useState(false);
  const dragRef=useRef(null),panEndedAt=useRef(-Infinity),mapStyleLoaded=useRef(null);
- const [panning,setPanning]=useState(false),[draggingIgnition,setDraggingIgnition]=useState(false),[mapStyle,setMapStyle]=useState('satellite');const buildingCanvas=useRef(null);
+ const [panning,setPanning]=useState(false),[draggingIgnition,setDraggingIgnition]=useState(false),[mapStyle,setMapStyle]=useState('satellite');const buildingCanvas=useRef(null),roadCanvas=useRef(null);
  const {lat,lon}=center;
  const viewResult=useMemo(()=>{if(!size.width||!size.height)return {};try{return {view:makeTerrainView(lat,lon,spanKm,size.width,size.height)};}catch(error){return {error:error.message};}},[lat,lon,spanKm,size.width,size.height]);
  const view=viewResult.view;
@@ -53,9 +54,19 @@ export default memo(function Terrain({arrivals,minute,weather,center,onCenterCha
   for(const feature of buildingData.bundle.features){ctx.beginPath();feature.coordinates.forEach(([lon,lat],i)=>{const p=pointInView(view,{lat,lon});if(i===0)ctx.moveTo(p.x*size.width,p.y*size.height);else ctx.lineTo(p.x*size.width,p.y*size.height);});ctx.closePath();ctx.fill();ctx.stroke();}
   buildingCanvas.current=layer;
  },[view,buildingData,size,theme]);
+ // Road pavement mask in camera coordinates: fire is erased where roads run,
+ // because pavement does not burn even when its simulation cell does.
+ useEffect(()=>{
+  roadCanvas.current=null;if(!view||!roadData?.bundle)return;
+  const layer=document.createElement('canvas');layer.width=size.width;layer.height=size.height;const ctx=layer.getContext('2d'),mpp=view.widthMeters/size.width;
+  ctx.strokeStyle='#000';ctx.lineCap='round';ctx.lineJoin='round';
+  for(const feature of roadData.bundle.features){ctx.lineWidth=Math.max(1,feature.widthM/mpp);ctx.beginPath();feature.coordinates.forEach(([lon,lat],i)=>{const p=pointInView(view,{lat,lon});if(i===0)ctx.moveTo(p.x*size.width,p.y*size.height);else ctx.lineTo(p.x*size.width,p.y*size.height);});ctx.stroke();}
+  roadCanvas.current=layer;
+ },[view,roadData,size]);
  useEffect(()=>{
   const canvas=canvasRef.current,ctx=canvas.getContext('2d');let frame=0,previous=0,lastArrival=null,lastMinute=-1,lastCellState=null,lastLayer=null;
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,burn=document.createElement('canvas'),resolution=GRID*2;burn.width=resolution;burn.height=resolution;const bc=burn.getContext('2d');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,burn=document.createElement('canvas'),fireLayer=document.createElement('canvas');const bc=burn.getContext('2d');
+  let field=null,fieldKey='',nearest=new Int32Array(0);
   function draw(timestamp){
    if(timestamp-previous<35){frame=requestAnimationFrame(draw);return;}previous=timestamp;
    const width=canvas.clientWidth,height=canvas.clientHeight;
@@ -65,22 +76,34 @@ export default memo(function Terrain({arrivals,minute,weather,center,onCenterCha
    if(buildingCanvas.current)ctx.drawImage(buildingCanvas.current,0,0,width,height);
    const rect=fireView&&view?viewRectangle(fireView,view,width,height):{x:0,y:0,width,height};
    if(fireVisible&&arrivals){
+    // The fire is sampled at screen resolution for the visible part of the domain only,
+    // so zooming in on a large (long-run) domain shows a smooth front instead of enlarged cells.
+    const key=`${Math.round(rect.x)},${Math.round(rect.y)},${Math.round(rect.width)},${Math.round(rect.height)},${width},${height}`;
+    if(lastArrival!==arrivals||fieldKey!==key){
+     if(burn.width!==width||burn.height!==height){burn.width=width;burn.height=height;}
+     if(nearest.length!==width*height)nearest=new Int32Array(width*height);
+     field=arrivalField(arrivals,width,height,rect,nearest);fieldKey=key;lastArrival=null;
+    }
     if(lastArrival!==arrivals||lastMinute!==Math.floor(minute*2)||lastCellState!==cellState||lastLayer!==cellLayer){
-     const pixels=bc.createImageData(resolution,resolution);
-     for(let py=0;py<resolution;py++)for(let px=0;px<resolution;px++){
-      const gx=Math.min(GRID-1,Math.floor(px/resolution*GRID)),gy=Math.min(GRID-1,Math.floor(py/resolution*GRID)),i=gy*GRID+gx,j=(py*resolution+px)*4;
+     const pixels=bc.createImageData(width,height);
+     for(let k=0;k<nearest.length;k++){
+      const i=nearest[k],j=k*4;if(i<0)continue;
       if(cellState&&cellLayer!=='fire'){
        if(!cellState.burnable[i])continue;
        const v=Math.max(0,Math.min(1,cellLayer==='fuel'?cellState.remaining[i]/100:cellState.moisture[i]/50));
        pixels.data[j]=Math.round(220*(1-v)+35*v);pixels.data[j+1]=Math.round(130*(1-v)+(cellLayer==='fuel'?145:110)*v);pixels.data[j+2]=Math.round(50*(1-v)+(cellLayer==='fuel'?65:235)*v);pixels.data[j+3]=110;continue;
       }
-      const t=arrivals[i];if(!Number.isFinite(t)||t>minute)continue;
+      const t=field[k];if(!(t<=minute))continue;
       const age=minute-t,residence=cellState?cellState.residence[i]:6,active=age<(cellState?residence*3:18);
       pixels.data[j]=active?255:125;pixels.data[j+1]=active?Math.round(100+50*Math.exp(-age/residence)):72;pixels.data[j+2]=active?32:43;pixels.data[j+3]=active?210:145;
      }
      bc.putImageData(pixels,0,0);lastArrival=arrivals;lastMinute=Math.floor(minute*2);lastCellState=cellState;lastLayer=cellLayer;
     }
-    ctx.drawImage(burn,rect.x,rect.y,rect.width,rect.height);
+    if(roadCanvas.current&&cellLayer==='fire'){
+     if(fireLayer.width!==width||fireLayer.height!==height){fireLayer.width=width;fireLayer.height=height;}
+     const fc=fireLayer.getContext('2d');fc.globalCompositeOperation='source-over';fc.clearRect(0,0,width,height);fc.drawImage(burn,0,0);
+     fc.globalCompositeOperation='destination-out';fc.drawImage(roadCanvas.current,0,0,width,height);fc.globalCompositeOperation='source-over';ctx.drawImage(fireLayer,0,0,width,height);
+    }else ctx.drawImage(burn,0,0,width,height);
    }
    if(fireView){ctx.save();ctx.strokeStyle=dark?'#d6d9e0':'#343943';ctx.lineWidth=1;ctx.setLineDash([6,4]);ctx.strokeRect(rect.x,rect.y,rect.width,rect.height);ctx.restore();}
    paintWeatherLayer(ctx,weatherOverlay,width,height);

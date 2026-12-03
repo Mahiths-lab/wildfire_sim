@@ -46,3 +46,16 @@ test('satellite place-name labels come only from the fixed Esri reference layer'
  const r=await terrainTileEndpoint(new Request('https://local.example/api/terrain/labels/12/661/1571'),fetcher);assert.equal(r.status,200);
  assert.equal(requested,'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/12/1571/661');
  assert.equal((await terrainTileEndpoint(new Request('https://local.example/api/terrain/labels/17/1/1'),fetcher)).status,400);});
+test('place labels are recolored to one shared color with a dark halo',async()=>{
+ const {uniformLabelColors}=await import('../lib/terrain-client.mjs');
+ const px=[[255,255,255,255],[255,235,150,255],[230,200,120,255],[20,20,20,200],[60,50,40,160],[0,0,0,0]];
+ const out=uniformLabelColors(new Uint8ClampedArray(px.flat()));
+ for(let k=0;k<3;k++)assert.deepEqual(Array.from(out.slice(k*4,k*4+3)),[255,255,255]);
+ assert.deepEqual(Array.from(out.slice(12,16)),[0,0,0,200]);assert.deepEqual(Array.from(out.slice(16,20)),[0,0,0,160]);
+ assert.equal(out[23],0);
+});
+test('display units: km/h ↔ mph and °C ↔ °F round-trip',async()=>{
+ const {kphToMph,mphToKph,cToF,fToC}=await import('../lib/units.mjs');
+ assert.ok(Math.abs(kphToMph(100)-62.137)<.001);assert.ok(Math.abs(mphToKph(kphToMph(37))-37)<1e-9);
+ assert.equal(cToF(0),32);assert.equal(cToF(100),212);assert.ok(Math.abs(fToC(cToF(29))-29)<1e-9);
+});
