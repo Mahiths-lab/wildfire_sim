@@ -64,7 +64,7 @@ export default memo(function Terrain({arrivals,minute,weather,center,onCenterCha
  },[view,roadData,size]);
  useEffect(()=>{
   const canvas=canvasRef.current,ctx=canvas.getContext('2d');let frame=0,previous=0,lastArrival=null,lastMinute=-1,lastCellState=null,lastLayer=null;
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,burn=document.createElement('canvas'),fireLayer=document.createElement('canvas'),resolution=GRID*2;burn.width=resolution;burn.height=resolution;const bc=burn.getContext('2d');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,burn=document.createElement('canvas'),fireLayer=document.createElement('canvas'),resolution=GRID*3;burn.width=resolution;burn.height=resolution;const bc=burn.getContext('2d');
   function draw(timestamp){
    if(timestamp-previous<35){frame=requestAnimationFrame(draw);return;}previous=timestamp;
    const width=canvas.clientWidth,height=canvas.clientHeight;
@@ -83,7 +83,15 @@ export default memo(function Terrain({arrivals,minute,weather,center,onCenterCha
        const v=Math.max(0,Math.min(1,cellLayer==='fuel'?cellState.remaining[i]/100:cellState.moisture[i]/50));
        pixels.data[j]=Math.round(220*(1-v)+35*v);pixels.data[j+1]=Math.round(130*(1-v)+(cellLayer==='fuel'?145:110)*v);pixels.data[j+2]=Math.round(50*(1-v)+(cellLayer==='fuel'?65:235)*v);pixels.data[j+3]=110;continue;
       }
-      const t=arrivals[i];if(!Number.isFinite(t)||t>minute)continue;
+      // Arrival time between cell centres is interpolated bilinearly, so the drawn
+      // perimeter is the smooth "arrived by now" contour rather than square cells.
+      // Cells that never burn (barriers, past the run) stay unburned at cell level.
+      if(!Number.isFinite(arrivals[i]))continue;
+      const u=Math.max(0,Math.min(GRID-1,(px+.5)/resolution*GRID-.5)),v=Math.max(0,Math.min(GRID-1,(py+.5)/resolution*GRID-.5));
+      const x0=Math.floor(u),y0=Math.floor(v),x1=Math.min(GRID-1,x0+1),y1=Math.min(GRID-1,y0+1),fx=u-x0,fy=v-y0;
+      const at=k=>{const value=arrivals[k];return Number.isFinite(value)?value:minute+30;};
+      const t=(at(y0*GRID+x0)*(1-fx)+at(y0*GRID+x1)*fx)*(1-fy)+(at(y1*GRID+x0)*(1-fx)+at(y1*GRID+x1)*fx)*fy;
+      if(t>minute)continue;
       const age=minute-t,residence=cellState?cellState.residence[i]:6,active=age<(cellState?residence*3:18);
       pixels.data[j]=active?255:125;pixels.data[j+1]=active?Math.round(100+50*Math.exp(-age/residence)):72;pixels.data[j+2]=active?32:43;pixels.data[j+3]=active?210:145;
      }
