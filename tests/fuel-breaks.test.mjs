@@ -1,3 +1,4 @@
+import {overpassQuery,OVERPASS_ENDPOINTS,resetOverpassCooldown} from '../lib/overpass.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {GRID,makeDemoWeather,buildArrivalTimes,MAX_MINUTES} from '../lib/fire-model.mjs';
@@ -44,7 +45,17 @@ test('longer run lengths keep spreading past three hours',()=>{
 });
 test('road endpoint validates the footprint and queries only the fixed Overpass highway filter',async()=>{
  assert.equal((await roadsEndpoint(new Request('https://t/api/roads',{method:'POST',body:JSON.stringify({lat:38,lon:-121,spanKm:50,aspect:1})}))).status,400);
- let body;const fetcher=async(url,options)=>{assert.equal(url,'https://overpass-api.de/api/interpreter');body=decodeURIComponent(options.body);return Response.json({elements:[]});};
+ let body;resetOverpassCooldown();const fetcher=async(url,options)=>{assert.equal(url,OVERPASS_ENDPOINTS[0]);body=decodeURIComponent(options.body);return Response.json({elements:[]});};
  const r=await roadsEndpoint(new Request('https://t/api/roads',{method:'POST',body:JSON.stringify({lat:38.545,lon:-121.7394,spanKm:3,aspect:1})}),fetcher);
  assert.equal(r.status,200);assert.match(body,/highway"~"\^\(motorway\|/);assert.deepEqual((await r.json()).features,[]);
+});
+test('Overpass queries fall back to another server when one refuses automated requests',async()=>{
+ resetOverpassCooldown();const urls=[];
+ const fetcher=async url=>{urls.push(url);return url===OVERPASS_ENDPOINTS[0]?new Response('<html>Automated access not allowed</html>',{status:200,headers:{'Content-Type':'text/html'}}):Response.json({elements:[{type:'way',id:1,tags:{highway:'primary'},geometry:[{lat:38.5,lon:-121.7},{lat:38.51,lon:-121.7}]}]});};
+ const read=async r=>JSON.parse(await r.text());
+ const data=await overpassQuery('[out:json];way(1);out geom;',{fetcher,read});
+ assert.equal(data.elements.length,1);assert.deepEqual(urls,OVERPASS_ENDPOINTS.slice(0,2));
+ urls.length=0;await overpassQuery('[out:json];way(1);out geom;',{fetcher,read});assert.deepEqual(urls,[OVERPASS_ENDPOINTS[1]]);
+ resetOverpassCooldown();await assert.rejects(overpassQuery('x',{fetcher:async()=>new Response('no',{status:429}),read:async r=>{if(!r.ok)throw new Error('refused');}}));
+ resetOverpassCooldown();
 });
