@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {blendMaterialResponse,interiorMean,validateForestCard} from '../lib/forest-ml.mjs';
-import {buildArrivalTimes,makeDemoWeather} from '../lib/fire-model.mjs';
+import {GRID,buildArrivalTimes,makeDemoWeather} from '../lib/fire-model.mjs';
 
 test('zero CNN growth stays zero at full contribution and returns baseline at zero contribution',()=>{
  assert.equal(blendMaterialResponse(0,100).factor,0);
@@ -19,7 +19,7 @@ test('a real neural modifier changes propagation without altering the default ba
  const baseline=buildArrivalTimes(weather,65,12,ignition,null,terrain,1);
  assert.deepEqual(baseline,original);
  const slower=buildArrivalTimes(weather,65,12,ignition,null,terrain,.75);
- const neighbor=60*121+61;
+ const mid=(GRID-1)/2,neighbor=mid*GRID+mid+1;
  assert.ok(slower[neighbor]>baseline[neighbor]);
  const stopped=buildArrivalTimes(weather,65,12,ignition,null,terrain,0);
  assert.equal(stopped.filter(Number.isFinite).length,1);

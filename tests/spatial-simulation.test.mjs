@@ -35,7 +35,7 @@ test('cell fuel depletes, heat dries dead fuel, and scrub/tree/grass states diff
 test('spatial fuel changes actual arrivals and never overrides water barriers',()=>{
  const w=makeDemoWeather(),grass=cover(71),tree=cover(42),terrain={widthMeters:2000,heightMeters:2000},start={x:.5,y:.5};
  const g=buildArrivalTimes(w,65,12,start,null,terrain,1,grass.burnable,makeSpatialFuel(grass));
- const t=buildArrivalTimes(w,65,12,start,null,terrain,1,tree.burnable,makeSpatialFuel(tree));assert.notEqual(g[60*GRID+62],t[60*GRID+62]);
+ const t=buildArrivalTimes(w,65,12,start,null,terrain,1,tree.burnable,makeSpatialFuel(tree));const c=(GRID-1)/2*(GRID+1);assert.notEqual(g[c+2],t[c+2]);
  const water=cover(11),a=buildArrivalTimes(w,65,12,start,null,terrain,1,water.burnable,makeSpatialFuel(water));assert.ok(a.every(v=>v===Infinity));
 });
 test('building footprint subcell area is preserved even when no cell center is inside',()=>{
@@ -57,4 +57,23 @@ test('Microsoft fallback preserves unknown materials and explicit source attribu
  const view=makeTerrainView(38.55,-121.74,2.4,700,360);
  const result=await microsoftBuildings(view,async url=>{assert.ok(url.startsWith('https://services.arcgis.com/P3ePLMYs2RVChkJx/'));return Response.json({features:[{properties:{OBJECTID:1},geometry:{type:'Polygon',coordinates:[[[-121.74,38.55],[-121.739,38.55],[-121.739,38.551],[-121.74,38.55]]]}}]});});
  assert.equal(result.features[0].material,'unknown');assert.match(result.source.name,/Microsoft/);assert.match(result.note,/historical/);
+});
+test('fire crosses between developed (urban) and forest cells in both directions',()=>{
+ // West half forest, east half developed with mapped houses; the reverse layout checks the other direction.
+ const w={...makeDemoWeather(),hours:[]},terrain={widthMeters:3000,heightMeters:3000},east=Math.floor(GRID/2);
+ w.current={...w.current,windDegree:270};
+ const layout=(left,right)=>{const classes=new Uint8Array(GRID*GRID),burnable=new Uint8Array(GRID*GRID).fill(1),buildings={fractions:new Float32Array(GRID*GRID),materials:new Uint8Array(GRID*GRID)};
+  for(let i=0;i<classes.length;i++){classes[i]=i%GRID<east?left:right;if(classes[i]===22)buildings.fractions[i]=.2;}
+  return makeSpatialFuel({classes,burnable},buildings,w);};
+ const burned=(arrivals,side)=>{let n=0;for(let i=0;i<arrivals.length;i++)if(arrivals[i]<=180&&(side==='east'?i%GRID>=east:i%GRID<east))n++;return n;};
+ const start={x:.3,y:.5};
+ for(const [from,to] of [[42,22],[22,42]]){
+  const fuel=layout(from,to),arrivals=buildArrivalTimes(w,65,12,start,null,terrain,1,fuel.burnable,fuel);
+  const reference=layout(from,from),uniform=buildArrivalTimes(w,65,12,start,null,terrain,1,reference.burnable,reference);
+  assert.ok(burned(arrivals,'east')>burned(uniform,'east')*.3,`fire from ${from} must carry into ${to}`);
+ }
+ // Developed land is slower than forest, but not an implicit fire break.
+ const town=layout(22,22),forest=layout(42,42);
+ const t=buildArrivalTimes(w,65,12,start,null,terrain,1,town.burnable,town),f=buildArrivalTimes(w,65,12,start,null,terrain,1,forest.burnable,forest);
+ assert.ok(burned(t,'west')<burned(f,'west')&&burned(t,'west')>burned(f,'west')*.2);
 });
